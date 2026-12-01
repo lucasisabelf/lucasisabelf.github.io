@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>TechEcode | Aplicações</title>
-    <meta name="description" content="Central de aplicações da TechEcode: painel de mercado (Carteira), painel de concursos públicos e quadro de tarefas.">
+    <meta name="description" content="Central de aplicações da TechEcode: painel de mercado (Carteira), e painel de concursos públicos.">
     <meta property="og:title" content="TechEcode | Aplicações">
-    <meta property="og:description" content="Central de aplicações da TechEcode: Carteira, Concursos e Tarefas.">
+    <meta property="og:description" content="Central de aplicações da TechEcode: Carteira e Concursos.">
     <meta property="og:type" content="website">
     <link rel="icon" href="carteira/carteira.svg" type="image/svg+xml">
     <style>
@@ -39,7 +39,7 @@
         .page-heading h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.045em; line-height: 1.1; margin: 0 0 10px; }
         .page-heading p { color: var(--muted); margin: 0; max-width: 60ch; }
         .hero { border: 1px solid var(--line); border-radius: 18px; padding: clamp(24px, 5vw, 48px); background: linear-gradient(115deg, #182c45, var(--surface) 72%); }
-        .market-grid { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .market-grid { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .market-card { display: flex; flex-direction: column; gap: 12px; border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 19px; min-width: 0; }
         .market-card h2 { font-size: 1.25rem; margin: 0; }
         .market-card p { color: var(--muted); margin: 0; }
@@ -62,14 +62,13 @@
                 <a href="./index.html" aria-current="page">Início</a>
                 <a href="./carteira/index.html">Carteira</a>
                 <a href="./concursos/index.html">Concursos</a>
-                <a href="./tarefas/index.html">Tarefas</a>
             </nav>
         </div>
     </header>
     <main class="page">
         <div class="page-heading hero">
             <h1>Soluções em automação</h1>
-            <p>Um ponto de partida para as aplicações da TechEcode: painel de mercado, painel de concursos públicos e quadro de tarefas.</p>
+            <p>Um ponto de partida para as aplicações da TechEcode: painel de mercado e painel de concursos públicos.</p>
         </div>
         <div class="market-grid">
             <section class="market-card">
@@ -86,13 +85,6 @@
                 <p>Painel centralizado de concursos públicos de várias fontes, com filtros por situação, salário e UF.</p>
                 <div class="card-actions">
                     <a class="card-link" href="./concursos/index.html">Abrir os Concursos →</a>
-                </div>
-            </section>
-            <section class="market-card">
-                <h2>Tarefas</h2>
-                <p>Sprint Board: quadro de tarefas para acompanhar o que está em andamento, o que está pronto e o que vem a seguir.</p>
-                <div class="card-actions">
-                    <a class="card-link" href="./tarefas/index.html">Abrir o Sprint Board →</a>
                 </div>
             </section>
         </div>
