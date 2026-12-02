@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "market": "US",
+  "currency": "USD",
+  "status": "pilot",
+  "available": {
+    "adjusted_daily_prices_and_source_volume": {
+      "file": "cotacoes-piloto.json",
+      "coverage": "10 ações; 2014-11-03 a 2017-11-10"
+    },
+    "sp500_membership": {
+      "file": "sp500-composicao.json",
+      "coverage": "fotografias não oficiais; 1996-01-02 a 2025-08-23"
+    }
+  },
+  "requiredForConstruction": {
+    "IBOV": [
+      "security_history",
+      "daily_trading",
+      "capitalization_and_float"
+    ],
+    "IAFD": [
+      "security_history",
+      "daily_trading",
+      "capitalization_and_float",
+      "industry_history",
+      "financial_filings"
+    ],
+    "IDIV": [
+      "security_history",
+      "daily_trading",
+      "cash_distributions"
+    ],
+    "MVBEST": [
+      "security_history",
+      "daily_trading",
+      "capitalization_and_float",
+      "industry_history",
+      "cash_distributions",
+      "financial_filings",
+      "sp500_membership"
+    ],
+    "SMLL": [
+      "security_history",
+      "daily_trading",
+      "capitalization_and_float"
+    ],
+    "UTIL": [
+      "security_history",
+      "daily_trading",
+      "industry_history",
+      "capitalization_and_float"
+    ]
+  },
+  "missing": {
+    "security_history": [
+      "security_id",
+      "issuer_id",
+      "symbol",
+      "security_type",
+      "exchange",
+      "listed_from",
+      "listed_through",
+      "trading_status"
+    ],
+    "daily_trading": [
+      "security_id",
+      "trade_date",
+      "unadjusted_close",
+      "raw_shares_traded",
+      "notional_traded",
+      "trade_count",
+      "exchange_sessions"
+    ],
+    "capitalization_and_float": [
+      "security_id",
+      "as_of",
+      "available_on",
+      "shares_outstanding",
+      "float_shares"
+    ],
+    "industry_history": [
+      "issuer_id",
+      "effective_from",
+      "available_on",
+      "industry_code",
+      "subindustry_code",
+      "segment_revenue"
+    ],
+    "cash_distributions": [
+      "security_id",
+      "ex_date",
+      "available_on",
+      "cash_per_share",
+      "currency",
+      "distribution_type"
+    ],
+    "financial_filings": [
+      "issuer_id",
+      "period_start",
+      "period_end",
+      "filed_on",
+      "filing_id",
+      "revenue",
+      "net_income",
+      "equity",
+      "operating_income",
+      "debt",
+      "cash"
+    ],
+    "other_corporate_actions": [
+      "security_id",
+      "effective_on",
+      "action_type",
+      "split_ratio",
+      "delisting_cash_or_return"
+    ]
+  },
+  "methodologyNotes": {
+    "UTIL": "UTIL B3 é a referência do UTLL11.",
+    "MVBEST": "Histórico de composição do S&P 500 serve ao recorte adotado na simulação inicial do BESST EUA.",
+    "IBOV": "O cálculo oficial de negociabilidade exige número de negócios e volume financeiro. Usar preço ajustado multiplicado por volume é uma aproximação diferente."
+  }
+}
