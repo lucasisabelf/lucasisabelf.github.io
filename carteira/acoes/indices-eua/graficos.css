@@ -1,0 +1,6 @@
+.grafico-cotacao {
+    display: block;
+    width: 100%;
+    height: clamp(190px, 32vw, 300px);
+    margin-bottom: 18px;
+}
