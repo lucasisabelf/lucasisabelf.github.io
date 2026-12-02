@@ -6,6 +6,7 @@
 <title>Índices nos EUA | Carteira</title>
 <link rel="icon" href="../../carteira.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../painel.css">
+<link rel="stylesheet" href="graficos.css">
 <script src="base-publica.js" defer></script>
 </head>
 <body>
@@ -51,6 +52,12 @@
             </div>
         </div>
         <p id="cobertura" class="meta" role="status">Carregando cotações…</p>
+        <div id="graficos-cotacoes" hidden>
+            <h3>Fechamento ajustado (USD)</h3>
+            <canvas id="grafico-preco" class="grafico-cotacao" role="img"></canvas>
+            <h3>Volume diário (ações)</h3>
+            <canvas id="grafico-volume" class="grafico-cotacao" role="img"></canvas>
+        </div>
         <div class="table-scroll" id="tabela-cotacoes" tabindex="0" role="region" aria-label="Últimos pregões da amostra" hidden>
             <table>
                 <caption>Últimos 10 pregões da amostra</caption>
