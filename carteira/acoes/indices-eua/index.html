@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Índices nos EUA | Carteira</title>
+<link rel="icon" href="../../carteira.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../painel.css">
+<script src="base-publica.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="site-header-inner">
+        <a class="site-brand" href="../../"><span aria-hidden="true">▰</span> Carteira</a>
+        <nav class="site-nav" aria-label="Navegação principal">
+            <a href="../../">Visão geral</a>
+            <a href="../../fiis/">FIIs</a>
+            <a href="../insiders/">Ações e shorts</a>
+            <a href="./" aria-current="page">Índices nos EUA</a>
+        </nav>
+    </div>
+</header>
+<main class="page">
+    <header class="page-heading">
+        <h1>Índices nos EUA</h1>
+        <p>Estudo de como seis metodologias brasileiras se comportam quando aplicadas a ações americanas. Nesta etapa, a base-piloto permite consultar os dados de entrada. A composição e o retorno das carteiras adaptadas ainda estão pendentes.</p>
+    </header>
+    <section class="chart-panel" aria-labelledby="metodologias">
+        <h2 id="metodologias">Metodologias do estudo</h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Metodologias">
+            <table>
+                <thead><tr><th scope="col">Índice</th><th scope="col">Critério em estudo</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Ibovespa</th><td>Negociabilidade e peso por valor de mercado em circulação</td></tr>
+                    <tr><th scope="row">IAFD (AUVP11)</th><td>Lucro, margem, ROE e endividamento</td></tr>
+                    <tr><th scope="row">IDIV</th><td>Histórico de dividendos</td></tr>
+                    <tr><th scope="row">BESST</th><td>Qualidade financeira em cinco setores</td></tr>
+                    <tr><th scope="row">SMLL</th><td>Capitalização menor e liquidez</td></tr>
+                    <tr><th scope="row">UTIL (UTLL11)</th><td>Energia elétrica, água, saneamento e gás</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <section class="chart-panel" aria-labelledby="cotacoes">
+        <h2 id="cotacoes">Consultar cotações da base-piloto</h2>
+        <p class="meta">Fechamentos em dólares ajustados por splits e dividendos. O volume é o informado pela fonte.</p>
+        <div class="filtros">
+            <div class="filtro">
+                <label for="ativo">Ação</label>
+                <select id="ativo" disabled></select>
+            </div>
+        </div>
+        <p id="cobertura" class="meta" role="status">Carregando cotações…</p>
+        <div class="table-scroll" id="tabela-cotacoes" tabindex="0" role="region" aria-label="Últimos pregões da amostra" hidden>
+            <table>
+                <caption>Últimos 10 pregões da amostra</caption>
+                <thead><tr><th scope="col">Data</th><th scope="col">Fechamento ajustado (USD)</th><th scope="col">Volume (ações)</th></tr></thead>
+                <tbody id="pregoes"></tbody>
+            </table>
+        </div>
+    </section>
+    <section class="chart-panel" aria-labelledby="dados">
+        <h2 id="dados">Arquivos da base compartilhada</h2>
+        <ul>
+            <li><a href="../../dados/historico-eua/cotacoes-piloto.json">Cotações e volume das dez ações (JSON)</a></li>
+            <li><a href="../../dados/historico-eua/sp500-composicao.json">Composição histórica do S&amp;P 500 (JSON)</a></li>
+            <li><a href="../../dados/historico-eua/catalogo.json">Catálogo de campos e cobertura (JSON)</a></li>
+        </ul>
+        <p class="meta">A composição histórica do S&amp;P 500 é uma reconstrução não oficial e serve ao recorte inicial do BESST. Uma simulação dos seis índices exige também dados de ações deslistadas, negociabilidade, free float, proventos e fundamentos disponíveis a cada rebalanceamento.</p>
+    </section>
+</main>
+</body>
+</html>
