@@ -12,7 +12,7 @@
     sono: [125, 140, 235], chat: [242, 139, 130], voce: [201, 212, 227], conhecimento: [70, 220, 240],
   };
   const ADR = [255, 209, 102];
-  const CAMADA = { conhecimento: -0.55, trabalho: -0.32, estudos: -0.1, dia: 0.05, hobby: 0.22, chat: 0.32, voce: 0.32, sono: 0.5 };
+  const CAMADA = { conhecimento: -0.85, trabalho: -0.5, estudos: -0.16, dia: 0.08, hobby: 0.34, chat: 0.5, voce: 0.5, sono: 0.8 };
   const PERIODO = 2.4; // s: o mesmo intervalo para todas as sinapses
   const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
   const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return ((h >>> 0) % 1000) / 1000; };
@@ -24,7 +24,7 @@
       this.ctx = canvas.getContext('2d');
       this.onSelect = onSelect || (() => {});
       this.nos = []; this.sin = []; this.por = {};
-      this.yaw = -0.35; this.pitch = 0.3; this.dist = 2.3; this.alvoDist = 2.3;
+      this.yaw = -0.45; this.pitch = 0.42; this.dist = 2.3; this.alvoDist = 2.3;
       this.sel = null; this.hover = null;
       this.ultimaMexida = 0;
       this.reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -61,7 +61,7 @@
     }
     select(id) { this.sel = id; }
     zoom(f) { this.alvoDist = Math.min(9, Math.max(0.8, this.alvoDist * f)); this.ultimaMexida = performance.now(); }
-    fit() { this.alvoDist = 2.3; this.yaw = -0.35; this.pitch = 0.3; this.ultimaMexida = 0; }
+    fit() { this.alvoDist = 2.3; this.yaw = -0.45; this.pitch = 0.42; this.ultimaMexida = 0; }
 
     // -- câmera -----------------------------------------------------------------------------------
     _tamanho() {
@@ -239,7 +239,7 @@
         ctx.setLineDash([]);
         // texto, só de perto
         const fs = (13 * h) / 48;
-        if (fs >= 6.5) {
+        if (fs >= 4.2) {
           ctx.save();
           this._ret(x, y, w, h, raio); ctx.clip();
           ctx.fillStyle = rgba([236, 244, 252], 0.95 * a);
