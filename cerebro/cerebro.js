@@ -5,7 +5,7 @@
   const DIAS_CARREGADOS = 10;
   const ATUALIZAR_MS = 10_000; // recarrega o diário a cada 10 s (o GitHub Pages é estático: sem SSE)
   const AREA = {
-    trabalho: 'Trabalho', estudos: 'Estudos', hobby: 'Hobby', dia: 'Dia', sono: 'Sonho', chat: 'Conversa', voce: 'Você',
+    trabalho: 'Trabalho', estudos: 'Estudos', hobby: 'Hobby', dia: 'Dia', sono: 'Sonho', chat: 'Conversa', voce: 'Você', conhecimento: 'Conhecimento',
   };
   const FASE = { leve: 'sono leve', rem: 'sono REM', 'rem-fim': 'sono REM', profundo: 'sono profundo', 'profundo-fim': 'sono profundo' };
 
@@ -174,6 +174,10 @@
       const lim = S.cab && S.cab.orcamento ? S.cab.orcamento.pesquisas_dia : null;
       linhas.push(['Autorreflexão hoje', `${hoje.length} pergunta${hoje.length === 1 ? '' : 's'}, ${hoje.filter((l) => l.sei).length} sabia, ${pesq} pesquisa${pesq === 1 ? '' : 's'}${lim != null ? ` (limite ${lim})` : ''}`]);
     }
+    const fila = todas().filter((l) => l.t === 'fila').pop();
+    if (fila) linhas.push(['Fila de workflows', `${esc(fila.titulo)} · rodada ${fila.rodada}: ${fila.total - fila.restam} de ${fila.total} feitos`]);
+    const vel = S.cab && S.cab.relogio ? S.cab.relogio.vel : 1;
+    if (vel !== 1) linhas.push(['Relógio', `${vel === 2 ? '2 dias' : `${vel} dias`} do cérebro por dia real · as horas aqui são as do cérebro`]);
     const iss = (S.arquivos[p.data] || []).filter((l) => l.t === 'issue');
     if (iss.length) linhas.push(['Issues hoje', iss.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">#${l.numero}</a> ${esc(l.categoria)}`).join(' · ')]);
     const ag = S.cab && S.cab.agenda;
@@ -198,6 +202,8 @@
           chips(l.itens) + l.itens.map((i) => (S.textos[i.id] && S.textos[i.id].texto ? `<p>${esc(S.textos[i.id].texto)}</p>` : '')).join('')];
         if (l.evento === 'pausa') return [c('var(--hobby)'), 'Pausa: hobby', chips(l.itens) + (l.itens[0] && S.textos[l.itens[0].id] ? `<p>${esc(S.textos[l.itens[0].id].texto)}</p>` : '')];
         return null;
+      case 'fila':
+        return [c('var(--trabalho)'), `Pesquisa de mercado: ${esc(l.titulo)}`, `<p>Workflow <code>${esc(l.workflow)}</code> · fila da rodada ${l.rodada}: faltam ${l.restam} de ${l.total}.</p>`];
       case 'issue': {
         const tipo = { bug: 'um bug', feature: 'uma feature', melhoria: 'uma melhoria', tarefa: 'uma tarefa' }[l.categoria] || 'uma issue';
         const corpo = S.textos[l.id] && S.textos[l.id].texto ? `<p>${esc(S.textos[l.id].texto.split('\n').filter((x) => x && !x.startsWith('http')).slice(0, 3).join(' ')).slice(0, 400)}</p>` : '';
