@@ -113,7 +113,7 @@
     const area = s.area === 'trabalho' ? 'trabalho' : 'estudos';
     return {
       sono: 'Dormindo', acordar: 'Acordando: o que vou fazer hoje?', livre: 'Tempo livre',
-      foco: `${s.area === 'trabalho' ? 'Trabalhando' : 'Estudando'} · foco ${s.n}/${s.total}`,
+      foco: s.area === 'hobby' ? `Treinando (hobby) · parte ${s.n}/${s.total}` : `${s.area === 'trabalho' ? 'Trabalhando' : 'Estudando'} · foco ${s.n}/${s.total}`,
       pausa: `Pausa do ${area}: hobby`, longa: `Pausa longa do ${area}: hobby`,
     }[s.tipo] || s.tipo;
   }
@@ -153,7 +153,7 @@
     h += `<text class="ativ" y="18">${esc(ativ)}</text>`;
     h += `<text y="38">dia ${S.retrato ? S.retrato.dia : '–'}</text>`;
     $('anel').innerHTML = h;
-    const leg = [['Sono', 'var(--sono)'], ['Acordar', 'var(--dia)'], ['Trabalho', 'var(--trabalho)'], ['Estudos', 'var(--estudos)'], ['Pausa: hobby', 'var(--hobby)'], ['Livre', 'var(--livre)']];
+    const leg = [['Sono', 'var(--sono)'], ['Acordar', 'var(--dia)'], ['Trabalho', 'var(--trabalho)'], ['Estudos', 'var(--estudos)'], ['Hobby (treino e pausas)', 'var(--hobby)'], ['Livre', 'var(--livre)']];
     $('legenda').innerHTML = leg.map(([n, c]) => `<span style="--c:${c}">${n}</span>`).join('');
   }
   function status() {
@@ -175,7 +175,7 @@
       linhas.push(['Autorreflexão hoje', `${hoje.length} pergunta${hoje.length === 1 ? '' : 's'}, ${hoje.filter((l) => l.sei).length} sabia, ${pesq} pesquisa${pesq === 1 ? '' : 's'}${lim != null ? ` (limite ${lim})` : ''}`]);
     }
     const ag = S.cab && S.cab.agenda;
-    if (ag) linhas.push(['Agenda', `acorda ${ag.acorda}h · trabalho ${ag.trabalho_inicio}h (${ag.trabalho_horas} h) · estudos ${ag.estudos_inicio}h (${ag.estudos_horas} h) · dorme ${ag.dorme}h`]);
+    if (ag) linhas.push(['Agenda', `acorda ${ag.acorda}h · trabalho ${ag.trabalho_inicio}h (${ag.trabalho_horas} h) · estudos ${ag.estudos_inicio}h (${ag.estudos_horas} h)${ag.hobby_horas ? ` · hobby ${ag.hobby_inicio}h (${ag.hobby_horas} h)` : ''} · dorme ${ag.dorme}h`]);
     const pm = S.cab && S.cab.pomodoro;
     if (pm) linhas.push(['Pomodoros', `trabalho ${pm.trabalho.foco}/${pm.trabalho.pausa} (longa ${pm.trabalho.longa} a cada ${pm.trabalho.ciclo}) · estudos ${pm.estudos.foco}/${pm.estudos.pausa} (longa ${pm.estudos.longa} a cada ${pm.estudos.ciclo})`]);
     $('status').innerHTML = linhas.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
@@ -192,7 +192,8 @@
     switch (l.t) {
       case 'dia':
         if (l.evento === 'acordar') return [c('var(--dia)'), `O que vou fazer hoje? (dia ${l.n})`, `<p>${esc(l.pensamento)}</p>${chips(l.itens.filter((i) => i.chave !== 'raiz'))}`];
-        if (l.evento === 'foco') return [c(cor(l.area)), `Foco de ${l.area === 'trabalho' ? 'trabalho' : 'estudos'}`, chips(l.itens)];
+        if (l.evento === 'foco') return [c(cor(l.area)), l.area === 'hobby' ? 'Treino (hobby)' : `Foco de ${l.area === 'trabalho' ? 'trabalho' : 'estudos'}`,
+          chips(l.itens) + l.itens.map((i) => (S.textos[i.id] && S.textos[i.id].texto ? `<p>${esc(S.textos[i.id].texto)}</p>` : '')).join('')];
         if (l.evento === 'pausa') return [c('var(--hobby)'), 'Pausa: hobby', chips(l.itens) + (l.itens[0] && S.textos[l.itens[0].id] ? `<p>${esc(S.textos[l.itens[0].id].texto)}</p>` : '')];
         return null;
       case 'reflexao': {
