@@ -11,3 +11,5 @@
 {"t":"sono","em":1797059461,"hora":"04:11","dia":0,"fase":"rem","noite":1}
 {"t":"sono","em":1797059461,"hora":"04:11","dia":0,"fase":"rem-fim","noite":1}
 {"t":"pulso","em":1797062400,"hora":"05:00","dia":0,"sono":{"dormindo":true,"fase":"rem-fim","noite":1}}
+{"t":"sono","em":1797065376,"hora":"05:49","dia":0,"fase":"profundo","noite":1}
+{"t":"sono","em":1797065376,"hora":"05:49","dia":0,"fase":"profundo-fim","noite":1}
