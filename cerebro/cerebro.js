@@ -189,6 +189,14 @@
         if (l.evento === 'foco') return [c(cor(l.area)), `Foco de ${l.area === 'trabalho' ? 'trabalho' : 'estudos'}`, chips(l.itens)];
         if (l.evento === 'pausa') return [c('var(--hobby)'), 'Pausa: hobby', chips(l.itens) + (l.itens[0] && S.textos[l.itens[0].id] ? `<p>${esc(S.textos[l.itens[0].id].texto)}</p>` : '')];
         return null;
+      case 'reflexao': {
+        const t = l.titulos || {};
+        const pergunta = `<p><i>“${esc(l.pergunta)}”</i></p>`;
+        if (l.sei) return [c(cor(l.area)), 'Autorreflexão: eu sei isso', `${pergunta}<p>Sim: ${esc(l.porque)}</p>${chips((l.fontes || []).map((i) => ({ id: i, titulo: t[i] })))}`];
+        const pesq = l.pesquisa ? `<p>Não sabia (${esc(l.porque)}), então pesquisou na web e aprendeu:</p>${chips([{ id: l.pesquisa, titulo: t[l.pesquisa] }])}`
+          : `<p>Não sabia (${esc(l.porque)}). ${l.sem_pesquisa ? `Não pesquisou: ${esc(l.sem_pesquisa)}.` : l.erro ? 'A pesquisa falhou.' : ''}</p>`;
+        return [c('#ffb86b'), 'Autorreflexão: eu sei isso? Não', pergunta + pesq];
+      }
       case 'sono':
         if (l.fase === 'leve') return [c('var(--sono)'), `Foi dormir (noite ${l.noite})`, '<p>Sono leve: poda o que venceu e enfraquece as sinapses que não foram usadas.</p>'];
         if (l.fase === 'rem') return [c('var(--sono)'), 'Sono REM: começou a sonhar', ''];
