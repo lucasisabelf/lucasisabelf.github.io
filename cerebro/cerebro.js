@@ -282,77 +282,18 @@
     }).join('');
   }
 
-  // -- grafo ----------------------------------------------------------------------------------
-  const caixa = (n) => [Math.max(120, 7.4 * n.titulo.length + 48), 48];
-  function limites(ns) {
-    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    for (const n of ns) {
-      const [w, h] = caixa(n);
-      x0 = Math.min(x0, n.x - w / 2); x1 = Math.max(x1, n.x + w / 2); y0 = Math.min(y0, n.y - h / 2); y1 = Math.max(y1, n.y + h / 2);
-    }
-    return { x0, y0, x1, y1 };
-  }
+  // -- grafo 3D (cerebro3d.js) -------------------------------------------------------------------
+  let cer3d = null;
   function grafo() {
     const r = S.retrato;
-    const svg = $('grafo');
-    if (!r) { svg.innerHTML = ''; return; }
-    const por = Object.fromEntries(r.neuronios.map((n) => [n.id, n]));
-    const grupos = Object.fromEntries((r.grupos || []).map((g) => [g.id, g]));
-    const membros = (gid, vistos = new Set()) => {
-      if (vistos.has(gid)) return [];
-      vistos.add(gid);
-      return (grupos[gid] ? grupos[gid].membros : []).flatMap((m) => (por[m] ? [por[m]] : membros(m, vistos)));
-    };
-    const agora = agoraCerebro();
-    let h = '';
-    for (const g of r.grupos || []) {
-      const ns = membros(g.id);
-      if (!ns.length) continue;
-      const b = limites(ns);
-      h += `<g class="grupo"><rect x="${b.x0 - 24}" y="${b.y0 - 40}" width="${b.x1 - b.x0 + 48}" height="${b.y1 - b.y0 + 64}" rx="16"/><text x="${b.x0 - 12}" y="${b.y0 - 18}">${esc(g.titulo)}</text></g>`;
-    }
-    for (const [a, b, f] of r.sinapses) {
-      if (!por[a] || !por[b]) continue;
-      h += `<line x1="${por[a].x}" y1="${por[a].y}" x2="${por[b].x}" y2="${por[b].y}" stroke-width="${(1 + 5 * f).toFixed(1)}" opacity="${(0.35 + 0.6 * f).toFixed(2)}"/>`;
-    }
-    for (const n of r.neuronios) {
-      const [w, hh] = caixa(n);
-      const resta = n.expira ? duracao(n.expira - agora) : '∞';
-      const meta = `${AREA[n.area] || n.area || ''} · Py ${pct(n.py)} · ${n.kind === 'adr' ? 'para sempre' : resta}`;
-      const cls = ['no', n.kind === 'adr' ? 'adr' : '', n.hipotese ? 'hipotese' : '', S.sel === n.id ? 'sel' : ''].join(' ');
-      h += `<g class="${cls}" data-id="${esc(n.id)}" transform="translate(${n.x - w / 2},${n.y - hh / 2})"><rect width="${w}" height="${hh}" rx="10" stroke="${n.kind === 'adr' ? 'var(--adr)' : cor(n.area)}"/>`
-        + `<text x="14" y="17">${esc(n.titulo)}</text><text class="meta" x="14" y="35">${esc(meta)}</text></g>`;
-    }
-    svg.innerHTML = h;
-    if (!S.view) verTudo();
-    else aplicarView();
-    $('grafo-info').textContent = `Retrato das ${r.hora} (dia ${r.dia}): ${r.neuronios.length} neurônios e ${r.sinapses.length} sinapses. Arraste para mover, use a roda do mouse para aproximar e clique num neurônio para ver o documento. Linhas mais grossas são sinapses mais fortes; borda tracejada é ideia de sonho.`;
+    if (!cer3d) cer3d = new window.Cerebro3D($('grafo'), { onSelect: (id) => { S.sel = id; if (id) painel(id); else $('painel').hidden = true; } });
+    cer3d.setRetrato(r);
+    if (!r) return;
+    const fortes = r.sinapses.filter((x) => x[2] >= 0.5).length;
+    $('grafo-info').textContent = `Retrato das ${r.hora} (dia ${r.dia}): ${r.neuronios.length} neurônios e ${r.sinapses.length} sinapses (${fortes} fortes). `
+      + 'Cada retângulo é um neurônio e cada linha é uma sinapse. A luz corre na sinapse: quanto mais forte, mais pulsos no mesmo intervalo. '
+      + 'Arraste para girar, use a roda ou a pinça para aproximar e toque num neurônio para abrir o documento.';
     if (S.sel) painel(S.sel);
-  }
-  function verTudo() {
-    const r = S.retrato;
-    if (!r || !r.neuronios.length) return;
-    const b = limites(r.neuronios);
-    S.view = { x: b.x0 - 80, y: b.y0 - 80, w: b.x1 - b.x0 + 160, h: b.y1 - b.y0 + 160 };
-    aplicarView();
-  }
-  function aplicarView() {
-    const v = S.view;
-    $('grafo').setAttribute('viewBox', `${v.x} ${v.y} ${v.w} ${v.h}`);
-  }
-  function zoom(f, cx, cy) {
-    const v = S.view;
-    if (!v) return;
-    cx ??= v.x + v.w / 2; cy ??= v.y + v.h / 2;
-    const w = Math.min(40000, Math.max(200, v.w * f)), k = w / v.w;
-    S.view = { x: cx - (cx - v.x) * k, y: cy - (cy - v.y) * k, w, h: v.h * k };
-    aplicarView();
-  }
-  function ponto(e) {
-    const svg = $('grafo'), r = svg.getBoundingClientRect(), v = S.view;
-    const s = Math.max(v.w / r.width, v.h / r.height);
-    const ox = (r.width * s - v.w) / 2, oy = (r.height * s - v.h) / 2;
-    return [v.x - ox + (e.clientX - r.left) * s, v.y - oy + (e.clientY - r.top) * s, s];
   }
   function painel(id) {
     const n = S.retrato && S.retrato.neuronios.find((x) => x.id === id);
@@ -371,44 +312,12 @@
     p.hidden = false;
   }
   function ligarGrafo() {
-    const svg = $('grafo');
-    let arr = null;
-    svg.addEventListener('pointerdown', (e) => {
-      const no = e.target.closest('.no');
-      if (no) return;
-      arr = { x: e.clientX, y: e.clientY, v: { ...S.view } };
-      svg.setPointerCapture(e.pointerId);
-      svg.classList.add('arrastando');
-    });
-    svg.addEventListener('pointermove', (e) => {
-      if (!arr || !S.view) return;
-      const r = svg.getBoundingClientRect(), s = Math.max(arr.v.w / r.width, arr.v.h / r.height);
-      S.view = { ...arr.v, x: arr.v.x - (e.clientX - arr.x) * s, y: arr.v.y - (e.clientY - arr.y) * s };
-      aplicarView();
-    });
-    const soltar = () => { arr = null; svg.classList.remove('arrastando'); };
-    svg.addEventListener('pointerup', soltar);
-    svg.addEventListener('pointercancel', soltar);
-    svg.addEventListener('wheel', (e) => {
-      if (!S.view) return;
-      e.preventDefault();
-      const [x, y] = ponto(e);
-      zoom(e.deltaY > 0 ? 1.15 : 1 / 1.15, x, y);
-    }, { passive: false });
-    svg.addEventListener('click', (e) => {
-      const no = e.target.closest('.no');
-      if (!no) return;
-      S.sel = no.dataset.id;
-      svg.querySelectorAll('.no.sel').forEach((x) => x.classList.remove('sel'));
-      no.classList.add('sel');
-      painel(S.sel);
-    });
     $('painel').addEventListener('click', (e) => {
-      if (e.target.closest('.fechar')) { S.sel = null; $('painel').hidden = true; svg.querySelectorAll('.no.sel').forEach((x) => x.classList.remove('sel')); }
+      if (e.target.closest('.fechar')) { S.sel = null; $('painel').hidden = true; if (cer3d) cer3d.select(null); }
     });
-    $('zoom-mais').onclick = () => zoom(1 / 1.3);
-    $('zoom-menos').onclick = () => zoom(1.3);
-    $('zoom-tudo').onclick = verTudo;
+    $('zoom-mais').onclick = () => cer3d && cer3d.zoom(1 / 1.3);
+    $('zoom-menos').onclick = () => cer3d && cer3d.zoom(1.3);
+    $('zoom-tudo').onclick = () => cer3d && cer3d.fit();
   }
 
   // -- ADRs -----------------------------------------------------------------------------------
