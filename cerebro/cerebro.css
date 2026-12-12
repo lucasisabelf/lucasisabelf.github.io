@@ -109,6 +109,7 @@ details summary { cursor: pointer; color: var(--accent); margin-top: 8px; }
 .grafo-botoes { display: flex; gap: 6px; }
 .grafo-area { position: relative; border: 1px solid color-mix(in oklab, var(--accent) 18%, transparent); border-radius: 16px; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, oklch(0.2 0.03 250), oklch(0.11 0.01 240)); box-shadow: 0 0 80px -40px var(--electric), inset 0 0 60px -30px var(--accent); }
 #grafo { width: 100%; height: min(74vh, 780px); display: block; cursor: grab; }
+@media (max-width: 600px) { #grafo { height: 62vh; } }
 .painel { position: absolute; top: 12px; right: 12px; width: min(360px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto; background: color-mix(in oklab, var(--bg) 78%, transparent); backdrop-filter: blur(18px); border: 1px solid color-mix(in oklab, var(--accent) 22%, transparent); border-radius: 12px; padding: 16px; }
 .painel h3 { margin: 0 0 6px; font-size: 1.05rem; }
 .painel .fechar { float: right; background: none; border: 0; color: var(--muted); font-size: 1.2rem; cursor: pointer; }
