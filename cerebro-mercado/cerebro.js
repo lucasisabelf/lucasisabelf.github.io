@@ -290,15 +290,21 @@
 
   // -- grafo orgânico (neuronios.js) ------------------------------------------------------------
   let cer3d = null;
+  const ROT = { ...AREA, adr: 'ADRs' };
+  window.__agoraCerebro = () => agoraCerebro();
   function grafo() {
     const r = S.retrato;
     if (!cer3d) cer3d = new window.Neuronios($('grafo'), { onSelect: (id) => { S.sel = id; if (id) painel(id); else $('painel').hidden = true; } });
     cer3d.setRetrato(r);
     if (!r) return;
     const fortes = r.sinapses.filter((x) => x[2] >= 0.5).length;
-    $('grafo-info').textContent = `Retrato das ${r.hora} (dia ${r.dia}): ${r.neuronios.length} neurônios e ${r.sinapses.length} sinapses (${fortes} fortes). `
-      + 'Cada célula é um neurônio (corpo, núcleo e dendritos, na cor da área) e cada axônio curvo é uma sinapse, terminando num botão. '
-      + 'A luz corre pelo axônio: quanto mais forte a sinapse, mais pulsos no mesmo intervalo. As áreas ficam em camadas de profundidade: arraste para girar, use a roda ou a pinça para aproximar e toque num neurônio para abrir o documento.';
+    $('grafo-info').textContent = `Retrato das ${r.hora} (dia ${r.dia}): ${r.neuronios.length} neurônios e ${r.sinapses.length} sinapses (${fortes} fortes, com mielina). `
+      + 'Cada célula é um neurônio; cada axônio, uma sinapse que afina até o botão. A luz corre pelo axônio: quanto mais forte, mais pulsos no mesmo intervalo, e a célula acende quando um chega. '
+      + 'Arraste para mover; com dois dedos, pinça aproxima, torcer gira e subir ou descer inclina. Toque abre o neurônio; toque duplo voa até ele.';
+    // a busca e os filtros acompanham o retrato
+    $('nr-lista').innerHTML = r.neuronios.map((n) => `<option value="${esc(n.titulo)}">`).join('');
+    const areas = cer3d.areas().sort();
+    $('nr-areas').innerHTML = areas.map((a) => `<button type="button" class="chip-area" data-area="${esc(a)}" aria-pressed="${!cer3d.ocultas.has(a)}" style="--c:${a === 'adr' ? 'var(--adr)' : cor(a)}">${esc(ROT[a] || a)}</button>`).join('');
     if (S.sel) painel(S.sel);
   }
   function painel(id) {
@@ -308,22 +314,56 @@
     const t = S.textos[id];
     const pais = n.pais.map((i) => S.retrato.neuronios.find((x) => x.id === i)).filter(Boolean);
     const resta = n.expira ? duracao(n.expira - agoraCerebro()) : 'para sempre';
+    const viz = cer3d ? cer3d.vizinhos(id).map(([vid, f]) => [S.retrato.neuronios.find((x) => x.id === vid), f]).filter(([v]) => v) : [];
     p.innerHTML = `<button class="fechar" type="button" aria-label="Fechar">×</button><h3>${esc(n.titulo)}</h3>
       <dl><dt>Área</dt><dd style="color:${cor(n.area)}">${esc(AREA[n.area] || n.area || '')}${n.papel ? ` · ${esc(n.papel)}` : ''}</dd>
       <dt>Composição</dt><dd>Python ${pct(n.py)} · IA ${pct(1 - n.py)}<div class="barra" style="--py:${pct(n.py)}"></div></dd>
       <dt>Impacto</dt><dd>${pct(n.impacto)}</dd><dt>Vida</dt><dd>${resta}</dd><dt>Usos</dt><dd>${n.usos}</dd>
       ${n.adr ? `<dt>ADR</dt><dd style="color:var(--adr)">${esc(n.adr)}</dd>` : ''}
       ${pais.length ? `<dt>Nasceu de</dt><dd>${pais.map((x) => esc(x.titulo)).join(', ')}</dd>` : ''}</dl>
+      ${viz.length ? `<div class="vizinhos"><b>Vizinhos</b>${viz.map(([v, f]) => `<button type="button" data-ir="${esc(v.id)}" style="--c:${v.kind === 'adr' ? 'var(--adr)' : cor(v.area)}"><span>${esc(v.titulo)}</span><small>${Math.round(f * 100)}%</small></button>`).join('')}</div>` : ''}
       ${t && t.texto ? `<div class="texto">${esc(t.texto)}</div>` : t && t.privado ? '<div class="texto">Conversa privada.</div>' : ''}`;
     p.hidden = false;
   }
   function ligarGrafo() {
     $('painel').addEventListener('click', (e) => {
-      if (e.target.closest('.fechar')) { S.sel = null; $('painel').hidden = true; if (cer3d) cer3d.select(null); }
+      if (e.target.closest('.fechar')) { S.sel = null; $('painel').hidden = true; if (cer3d) cer3d.soltarFoco(); return; }
+      const ir = e.target.closest('[data-ir]');
+      if (ir && cer3d) cer3d.focar(ir.dataset.ir);
     });
     $('zoom-mais').onclick = () => cer3d && cer3d.zoom(1 / 1.3);
     $('zoom-menos').onclick = () => cer3d && cer3d.zoom(1.3);
     $('zoom-tudo').onclick = () => cer3d && cer3d.fit();
+    $('nr-girar').onclick = () => cer3d && cer3d.girar();
+    $('nr-tela').onclick = () => {
+      const area = document.querySelector('.grafo-area');
+      if (document.fullscreenElement) document.exitFullscreen(); else if (area.requestFullscreen) area.requestFullscreen();
+    };
+    $('nr-passeio').onclick = () => {
+      if (!cer3d) return;
+      const on = cer3d.alternarPasseio();
+      $('nr-passeio').setAttribute('aria-pressed', String(on));
+    };
+    setInterval(() => { if (cer3d && $('nr-passeio').getAttribute('aria-pressed') === 'true' && !cer3d.passeio) $('nr-passeio').setAttribute('aria-pressed', 'false'); }, 500);
+    const buscar = () => {
+      const q = $('nr-busca').value.trim().toLowerCase();
+      if (!q || !S.retrato || !cer3d) return;
+      const n = S.retrato.neuronios.find((x) => x.titulo.toLowerCase() === q) || S.retrato.neuronios.find((x) => x.titulo.toLowerCase().includes(q));
+      if (n) { cer3d.focar(n.id); $('nr-busca').blur(); }
+    };
+    $('nr-busca').addEventListener('change', buscar);
+    $('nr-busca').addEventListener('keydown', (e) => { if (e.key === 'Enter') buscar(); });
+    $('nr-areas').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-area]');
+      if (!b || !cer3d) return;
+      const ocultas = new Set(cer3d.ocultas);
+      if (ocultas.has(b.dataset.area)) ocultas.delete(b.dataset.area); else ocultas.add(b.dataset.area);
+      cer3d.filtrar(ocultas);
+      b.setAttribute('aria-pressed', String(!ocultas.has(b.dataset.area)));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && S.vista === 'cerebro' && cer3d && S.sel) { S.sel = null; $('painel').hidden = true; cer3d.soltarFoco(); }
+    });
   }
 
   // -- ADRs -----------------------------------------------------------------------------------

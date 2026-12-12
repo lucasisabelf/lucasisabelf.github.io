@@ -9,9 +9,9 @@
     <meta property="og:description" content="O ciclo circadiano, os sonhos e os neurônios de um cérebro artificial.">
     <meta property="og:type" content="website">
     <link rel="icon" href="cerebro.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="cerebro.css?v=5d4d5f9d49">
-    <script src="neuronios.js?v=81269ff1e0" defer></script>
-    <script src="cerebro.js?v=6d5c02350d" defer></script>
+    <link rel="stylesheet" href="cerebro.css?v=b36d9a2c27">
+    <script src="neuronios.js?v=714504eff3" defer></script>
+    <script src="cerebro.js?v=3b53e5f1ea" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -60,13 +60,23 @@
             <div class="grafo-topo">
                 <p class="intro" id="grafo-info"></p>
                 <div class="grafo-botoes">
-                    <button type="button" id="zoom-mais" aria-label="Aproximar">+</button>
+                    <button type="button" id="zoom-mais" aria-label="Aproximar" title="Aproximar">+</button>
                     <button type="button" id="zoom-menos" aria-label="Afastar">−</button>
                     <button type="button" id="zoom-tudo">Ver tudo</button>
                 </div>
             </div>
             <div class="grafo-area">
                 <canvas id="grafo" role="img" aria-label="Os neurônios e as sinapses do cérebro"></canvas>
+                <div class="nr-ferramentas">
+                    <input id="nr-busca" type="search" list="nr-lista" placeholder="Buscar neurônio…" aria-label="Buscar neurônio" autocomplete="off">
+                    <datalist id="nr-lista"></datalist>
+                    <div class="nr-areas" id="nr-areas" role="group" aria-label="Mostrar ou esconder áreas"></div>
+                </div>
+                <div class="nr-botoes" role="toolbar" aria-label="Vista">
+                    <button type="button" id="nr-passeio" aria-pressed="false" title="Passeio: de neurônio em neurônio pela sinapse mais forte">▶</button>
+                    <button type="button" id="nr-girar" title="Dar uma volta">⟳</button>
+                    <button type="button" id="nr-tela" title="Tela cheia">⛶</button>
+                </div>
                 <aside class="painel" id="painel" hidden></aside>
             </div>
         </section>
