@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cérebro | TechEcode</title>
+    <meta name="description" content="THE BRAIN: o ciclo circadiano, os sonhos e os neurônios de um cérebro que vive no meu PC.">
+    <meta property="og:title" content="Cérebro | TechEcode">
+    <meta property="og:description" content="O ciclo circadiano, os sonhos e os neurônios de um cérebro artificial.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="cerebro.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="cerebro.css?v=5d4d5f9d49">
+    <script src="neuronios.js?v=81269ff1e0" defer></script>
+    <script src="cerebro.js?v=6d5c02350d" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a class="site-brand" href="../index.html"><span aria-hidden="true">▰</span> TechEcode</a>
+            <nav class="site-nav" aria-label="Navegação">
+                <a href="#agora" data-vista="agora">Ciclo circadiano</a>
+                <a href="#sonhos" data-vista="sonhos">Sonhos</a>
+                <a href="#cerebro" data-vista="cerebro">Neurônios</a>
+                <a href="#adrs" data-vista="adrs">ADRs</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page">
+        <div class="page-heading hero">
+            <h1 id="titulo">Cérebro</h1>
+            <p id="subtitulo">Carregando o diário…</p>
+            <ul class="areas" id="areas"></ul>
+        </div>
+        <p class="aviso" id="aviso" hidden></p>
+
+        <section class="vista" id="vista-agora" aria-label="Ciclo circadiano">
+            <div class="ciclo">
+                <figure class="relogio-card">
+                    <svg id="anel" viewBox="-160 -160 320 320" role="img" aria-label="O dia do cérebro em 24 horas"></svg>
+                    <figcaption class="legenda" id="legenda"></figcaption>
+                </figure>
+                <div class="agora-card">
+                    <h2>Agora</h2>
+                    <dl class="status" id="status"></dl>
+                </div>
+            </div>
+            <div class="linha-topo">
+                <h2>O dia</h2>
+                <div class="dias" id="dias" role="tablist" aria-label="Dias do diário"></div>
+            </div>
+            <ol class="linha" id="linha"></ol>
+        </section>
+
+        <section class="vista" id="vista-sonhos" aria-label="Sonhos" hidden>
+            <p class="intro">No sono REM o cérebro escolhe um neurônio do dia e sonha com ele em cenas. Cada cena faz nascer ideias de vida curta; no fim do REM, um sorteio decide o que vira ADR (memória para sempre).</p>
+            <div id="sonhos"></div>
+        </section>
+
+        <section class="vista" id="vista-cerebro" aria-label="Neurônios" hidden>
+            <div class="grafo-topo">
+                <p class="intro" id="grafo-info"></p>
+                <div class="grafo-botoes">
+                    <button type="button" id="zoom-mais" aria-label="Aproximar">+</button>
+                    <button type="button" id="zoom-menos" aria-label="Afastar">−</button>
+                    <button type="button" id="zoom-tudo">Ver tudo</button>
+                </div>
+            </div>
+            <div class="grafo-area">
+                <canvas id="grafo" role="img" aria-label="Os neurônios e as sinapses do cérebro"></canvas>
+                <aside class="painel" id="painel" hidden></aside>
+            </div>
+        </section>
+
+        <section class="vista" id="vista-adrs" aria-label="ADRs" hidden>
+            <p class="intro">ADRs são as marcas para sempre: neurônios que, no sono, foram sorteados para nunca mais morrer. São imutáveis e encadeados por hash.</p>
+            <div id="adrs"></div>
+        </section>
+
+        <footer class="site-footer">
+            <p>THE BRAIN roda no meu PC; este painel lê o diário que ele replica para cá. <span id="atualizado"></span></p>
+            <p>As conversas do chat também aparecem aqui, com a pergunta e a resposta.</p>
+        </footer>
+    </main>
+</body>
+</html>
