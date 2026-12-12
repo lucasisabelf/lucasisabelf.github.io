@@ -1,0 +1,19 @@
+{
+ "versao": 1,
+ "atual": "lucas-1797052699",
+ "cerebros": [
+  {
+   "id": "lucas-1797052699",
+   "nome": "Lucas",
+   "areas": {
+    "trabalho": "programação",
+    "estudos": "investimentos",
+    "hobby": "treino de musculação baseado em ciência"
+   },
+   "criado_em": "2026-12-12T05:18:19+00:00"
+  }
+ ],
+ "dias": [
+  "2026-12-12"
+ ]
+}
