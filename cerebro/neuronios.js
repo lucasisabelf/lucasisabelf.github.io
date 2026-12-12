@@ -69,7 +69,7 @@
       this.alvo = { x: 0, y: 0, z: 0 }; this.yaw = -0.4; this.pitch = 0.35; this.dist = 2.1;
       this.voo = null; this.inercia = null; this.passeio = null; this.giro = null;
       this.reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      this.t0 = performance.now(); this.last = this.t0; this.quadros = 0; this.fps = 60; this.fpsT = this.t0; this.leve = false;
+      this.t0 = performance.now(); this.last = this.t0; this.quadros = 0; this.fps = 60; this.fpsT = this.t0; this.leve = false; this.quadrosLeves = 0;
       this._formas = {}; this.P = {};
       this._ligar();
       new ResizeObserver(() => this._tamanho()).observe(canvas);
@@ -108,9 +108,14 @@
       window.__neuronios = {
         tela: (id) => (this.P[id] ? [this.P[id].x, this.P[id].y] : null), ids: this.nos.map((n) => n.id),
         neuronios: this.nos.length, visiveis: this.nos.filter((n) => !this.ocultas.has(this._area(n))).length,
-        sinapses: this.sin.map(({ a, b, forca, k }) => ({ a, b, forca, k })), periodo: PERIODO, fps: this.fps,
-        alvo: { ...this.alvo }, dist: this.dist, yaw: this.yaw, pitch: this.pitch, selecionado: this.sel, passeio: Boolean(this.passeio),
+        sinapses: this.sin.map(({ a, b, forca, k }) => ({ a, b, forca, k })), periodo: PERIODO,
       };
+      // a câmera e a seleção, sempre do momento da leitura
+      const eu = this;
+      Object.defineProperties(window.__neuronios, {
+        alvo: { get: () => ({ ...eu.alvo }), enumerable: true }, dist: { get: () => eu.dist, enumerable: true }, yaw: { get: () => eu.yaw, enumerable: true }, pitch: { get: () => eu.pitch, enumerable: true },
+        selecionado: { get: () => eu.sel, enumerable: true }, passeio: { get: () => Boolean(eu.passeio), enumerable: true }, fps: { get: () => eu.fps, enumerable: true },
+      });
     }
     _area(n) { return n.kind === 'adr' ? 'adr' : n.area; }
     vizinhos(id) { return (this.viz[id] || []).slice().sort((x, y) => y[1] - x[1]); }
@@ -119,7 +124,8 @@
 
     // -- câmera ---------------------------------------------------------------------------------------
     _tamanho() {
-      const r = this.cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // aparelho lento: desenha com menos pixels (o navegador amplia), o que mais pesa no canvas sem placa de vídeo
+      const r = this.cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2) * (this.leve ? 0.55 : 1);
       this.W = Math.max(1, r.width); this.H = Math.max(1, r.height); this.dpr = dpr;
       this.cv.width = Math.round(this.W * dpr); this.cv.height = Math.round(this.H * dpr);
       if (!this._ajustou && this.W > 1) { this._ajustou = true; this.dist = this.distInicial(); }
@@ -326,7 +332,10 @@
       this.quadros++;
       if (now - this.fpsT > 1000) {
         this.fps = Math.round((this.quadros * 1000) / (now - this.fpsT)); this.quadros = 0; this.fpsT = now;
-        if (this.fps < 30) this.leve = true; else if (this.fps > 50) this.leve = false;
+        const antes = this.leve;
+        if (this.fps < 30) this.leve = true; else if (this.fps > 55 && this.quadrosLeves++ > 4) this.leve = false;
+        if (!this.leve) this.quadrosLeves = 0;
+        if (antes !== this.leve) this._tamanho();
         this._expor();
       }
       // câmera: voo animado, giro de 360°, inércia, passeio
@@ -344,7 +353,8 @@
         if (Math.hypot(this.inercia.vx, this.inercia.vy) < 0.2) this.inercia = null;
       }
       this._passo(now);
-      if (!this.debug.semFisica) this._fisica(dt);
+      // física a cada dois quadros (com o dobro do passo): o movimento é lento, ninguém nota
+      if (!this.debug.semFisica && (this.quadros % 2 === 0)) this._fisica(dt * 2);
 
       const ctx = this.ctx, dpr = this.dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -380,7 +390,12 @@
         const uFim = Math.max(0.55, 1 - (SOMA * NS * 1.45 * b.k) / Math.max(1, Math.hypot(b.x - a.x, b.y - a.y)));
         curvas.push({ s, A, B, ponto, uFim, km, al });
         const w0 = Math.max(0.8, (1.2 + 4.2 * s.forca) * km) * (lig ? 1.35 : 1);
-        if (s.forca < 0.15) { // fraca: tracejada e fina
+        if (this.leve) { // aparelho lento: um traço só, cor sólida, afinando pela largura média
+          ctx.strokeStyle = rgba(mix(A.cor, B.cor, 0.4), ((lig ? 0.75 : 0.32) + 0.35 * s.forca) * al);
+          ctx.lineWidth = Math.max(0.7, w0 * 0.6);
+          const [ex, ey] = ponto(uFim), [mx, my] = ponto(uFim / 2);
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(2 * mx - (a.x + ex) / 2, 2 * my - (a.y + ey) / 2, ex, ey); ctx.stroke();
+        } else if (s.forca < 0.15) { // fraca: tracejada e fina
           ctx.setLineDash([4, 5]); ctx.lineWidth = Math.max(0.6, w0 * 0.4); ctx.strokeStyle = rgba(A.cor, 0.35 * al);
           ctx.beginPath(); ctx.moveTo(a.x, a.y);
           for (let i = 1; i <= N; i++) { const [x, y] = ponto((i / N) * uFim); ctx.lineTo(x, y); }
@@ -401,7 +416,7 @@
           for (let i = 1; i <= N; i++) ctx.lineTo(esq[i][0], esq[i][1]);
           for (let i = N; i >= 0; i--) ctx.lineTo(dir[i][0], dir[i][1]);
           ctx.closePath(); ctx.fill();
-          if (s.forca >= 0.5 && !this.leve) { // mielina: cápsulas claras com nós de Ranvier (um traço tracejado)
+          if (s.forca >= 0.5 && !this.leve && !this.debug.semMielina) { // mielina: cápsulas claras com nós de Ranvier (um traço tracejado)
             const [m0x, m0y] = ponto(0.14), comp = Math.hypot(pts[N][0] - a.x, pts[N][1] - a.y);
             const passo = Math.max(6, comp * 0.12);
             ctx.setLineDash([passo * 0.62, passo * 0.38]); ctx.lineCap = 'round';
@@ -413,6 +428,7 @@
           }
         }
         // botão sináptico, fenda e receptor na membrana de B
+        if (this.debug.semBotao) continue;
         const [bx, by] = ponto(uFim), [qx, qy] = ponto(uFim - 0.04);
         const rb = Math.max(1.4, (2.4 + 3 * s.forca) * km * 0.75);
         ctx.fillStyle = rgba(mix(A.cor, B.cor, 0.85), (0.6 + 0.35 * s.forca) * al);
@@ -515,9 +531,12 @@
       const ocup = [];
       rotulos.sort((x, y) => y.pri - x.pri);
       for (const { n, p, k, al } of this.debug.semRotulos ? [] : rotulos) {
-        const fs = Math.min(15, Math.max(10, 13 * k * 1.2));
-        ctx.font = `600 ${fs.toFixed(1)}px 'Segoe UI', system-ui, sans-serif`;
-        const w = ctx.measureText(n.titulo).width + 8, h = fs + 5;
+        const fs = Math.round(Math.min(15, Math.max(10, 13 * k * 1.2)));
+        ctx.font = `600 ${fs}px 'Segoe UI', system-ui, sans-serif`;
+        this._larg ||= new Map();
+        const ch = fs + '|' + n.titulo;
+        if (!this._larg.has(ch)) this._larg.set(ch, ctx.measureText(n.titulo).width);
+        const w = this._larg.get(ch) + 8, h = fs + 5;
         const x = p.x - w / 2, y = p.y + SOMA * 2.3 * k;
         if (ocup.some((o) => x < o.x + o.w && x + w > o.x && y < o.y + o.h && y + h > o.y)) continue;
         ocup.push({ x, y, w, h });
