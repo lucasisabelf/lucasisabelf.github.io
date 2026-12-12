@@ -1,0 +1,19 @@
+{
+ "versao": 1,
+ "atual": "pesquisador-1797099409",
+ "cerebros": [
+  {
+   "id": "pesquisador-1797099409",
+   "nome": "Pesquisador",
+   "areas": {
+    "trabalho": "pesquisa de mercado dos workflows da Techcode",
+    "estudos": "academia e investimentos",
+    "hobby": "processos estocásticos"
+   },
+   "criado_em": "2026-12-12T18:16:49+00:00"
+  }
+ ],
+ "dias": [
+  "2026-12-12"
+ ]
+}
