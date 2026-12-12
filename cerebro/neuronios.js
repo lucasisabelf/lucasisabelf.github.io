@@ -1,9 +1,9 @@
-/* THE BRAIN · o grafo desenhado como tecido nervoso (canvas 2D, plano, sem dependências).
+/* THE BRAIN · o grafo desenhado como tecido nervoso, em 3D (canvas 2D com perspectiva, sem dependências).
  *
  * Neurônio: corpo celular irregular com núcleo e dendritos ramificados (forma estável por id), na cor da área.
  * Sinapse: um axônio curvo de um neurônio ao outro, terminando num botão sináptico.
  * Luz: pulsos correm pelo axônio com período fixo; quanto mais forte a sinapse, mais pulsos no mesmo intervalo
- * (k = 1 + round(5·força)). Arraste para mover, roda/pinça para aproximar, toque num neurônio para abrir o documento.
+ * (k = 1 + round(5·força)). As áreas ficam em camadas de profundidade; arraste para girar, roda/pinça para aproximar.
  */
 (() => {
   'use strict';
@@ -51,14 +51,19 @@
     return { soma, dend, nucleo: SOMA * (0.32 + 0.08 * r()) };
   }
 
+  // camadas de profundidade por área (o eixo Z do 3D)
+  const CAMADA = { conhecimento: -0.85, trabalho: -0.5, estudos: -0.16, dia: 0.08, hobby: 0.34, chat: 0.5, voce: 0.5, sono: 0.8 };
+  const NS = 1.7; // as células são desenhadas maiores que no layout, para ler de perto
+
   class Neuronios {
     constructor(canvas, { onSelect } = {}) {
       this.cv = canvas; this.ctx = canvas.getContext('2d');
       this.onSelect = onSelect || (() => {});
-      this.nos = []; this.por = {}; this.sin = []; this.sel = null; this.hover = null; this.view = null;
+      this.nos = []; this.por = {}; this.sin = []; this.sel = null; this.hover = null;
+      this.yaw = -0.4; this.pitch = 0.35; this.dist = 2.1; this.alvoDist = 2.1; this.mexeu = 0;
       this.reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      this.t0 = performance.now(); this.quadros = 0; this.fps = 0; this.fpsT = this.t0;
-      this._formas = {};
+      this.t0 = performance.now(); this.last = this.t0; this.quadros = 0; this.fps = 0; this.fpsT = this.t0;
+      this._formas = {}; this.P = {};
       this._ligar();
       new ResizeObserver(() => this._tamanho()).observe(canvas);
       this._tamanho();
@@ -67,48 +72,50 @@
     }
 
     setRetrato(r) {
-      this.nos = r ? r.neuronios.map((n) => ({ ...n, cor: n.kind === 'adr' ? ADR : COR[n.area] || COR.voce })) : [];
+      const ns = r ? r.neuronios : [];
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      for (const n of ns) { x0 = Math.min(x0, n.x); x1 = Math.max(x1, n.x); y0 = Math.min(y0, n.y); y1 = Math.max(y1, n.y); }
+      const span = (this.span = Math.max(600, x1 - x0, y1 - y0)), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      this.nos = ns.map((n) => ({ ...n, cor: n.kind === 'adr' ? ADR : COR[n.area] || COR.voce,
+        wx: ((n.x - cx) / span) * 2, wy: ((n.y - cy) / span) * 2, wz: (CAMADA[n.area] ?? 0) + (rnd(n.id)() - 0.5) * 0.14 }));
       this.por = Object.fromEntries(this.nos.map((n) => [n.id, n]));
       for (const n of this.nos) if (!this._formas[n.id]) this._formas[n.id] = forma(n);
       this.sin = r ? r.sinapses.filter(([a, b]) => this.por[a] && this.por[b]).map(([a, b, f]) => {
         const A = this.por[a], B = this.por[b], g = rnd(a + b);
-        const dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy) || 1;
-        const curva = (g() - 0.5) * 0.5 * L; // axônio curvo, para um lado ou para o outro
-        return { a, b, forca: f, k: pulsos(f), fase: g(), cx: (A.x + B.x) / 2 - (dy / L) * curva, cy: (A.y + B.y) / 2 + (dx / L) * curva };
+        const dx = B.wx - A.wx, dy = B.wy - A.wy, L = Math.hypot(dx, dy) || 1, curva = (g() - 0.5) * 0.5 * L;
+        // o axônio curva num plano: o ponto de controle sai do meio, de lado e um pouco em profundidade
+        return { a, b, forca: f, k: pulsos(f), fase: g(), cx: (A.wx + B.wx) / 2 - (dy / L) * curva, cy: (A.wy + B.wy) / 2 + (dx / L) * curva,
+          cz: (A.wz + B.wz) / 2 + (g() - 0.5) * 0.25 };
       }) : [];
-      if (!this.view) this.fit();
-      window.__neuronios = { tela: (id) => { const n = this.por[id], v = this.view; return n && v ? [(n.x - v.x) * v.s, (n.y - v.y) * v.s] : null; },
-        ids: this.nos.map((n) => n.id), neuronios: this.nos.length, sinapses: this.sin.map(({ a, b, forca, k }) => ({ a, b, forca, k })), periodo: PERIODO, fps: this.fps };
+      window.__neuronios = { tela: (id) => (this.P[id] ? [this.P[id].x, this.P[id].y] : null), ids: this.nos.map((n) => n.id),
+        neuronios: this.nos.length, sinapses: this.sin.map(({ a, b, forca, k }) => ({ a, b, forca, k })), periodo: PERIODO, fps: this.fps };
     }
     select(id) { this.sel = id; }
-    fit() {
-      if (!this.nos.length) return;
-      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-      for (const n of this.nos) { x0 = Math.min(x0, n.x); x1 = Math.max(x1, n.x); y0 = Math.min(y0, n.y); y1 = Math.max(y1, n.y); }
-      const mx = SOMA * 5 + 120, my = SOMA * 5; // de lado sobra espaço para os nomes
-      const s = Math.min(this.W / (x1 - x0 + 2 * mx), this.H / (y1 - y0 + 2 * my), 1.6);
-      this.view = { s, x: (x0 + x1) / 2 - this.W / 2 / s, y: (y0 + y1) / 2 - this.H / 2 / s };
-    }
-    zoom(f, px = this.W / 2, py = this.H / 2) {
-      const v = this.view; if (!v) return;
-      const s = Math.min(6, Math.max(0.08, v.s / f));
-      const wx = v.x + px / v.s, wy = v.y + py / v.s;
-      this.view = { s, x: wx - px / s, y: wy - py / s };
-    }
+    distInicial() { return this.W < 600 ? 3.3 : 2.1; } // tela estreita: começa mais longe para caber tudo
+    fit() { this.alvoDist = this.distInicial(); this.yaw = -0.4; this.pitch = 0.35; this.mexeu = 0; }
+    zoom(f) { this.alvoDist = Math.min(8, Math.max(0.6, this.alvoDist * f)); this.mexeu = performance.now(); }
 
     _tamanho() {
       const r = this.cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const antes = this.W;
       this.W = Math.max(1, r.width); this.H = Math.max(1, r.height); this.dpr = dpr;
       this.cv.width = Math.round(this.W * dpr); this.cv.height = Math.round(this.H * dpr);
-      if (!antes || antes < 2) this.view = null, this.nos.length && this.fit();
+      if (!this._ajustou && this.W > 1) { this._ajustou = true; this.dist = this.alvoDist = this.distInicial(); }
     }
-    _mundo(px, py) { return [this.view.x + px / this.view.s, this.view.y + py / this.view.s]; }
+    _proj(x, y, z) {
+      const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw), cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
+      const x1 = x * cy - z * sy, z1 = x * sy + z * cy, y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+      const d = this.dist - z2;
+      if (d <= 0.12) return null;
+      const f = (Math.min(this.W, this.H) * 1.25) / d;
+      return { x: this.W / 2 + x1 * f, y: this.H / 2 + y2 * f, d, k: (f * 2) / this.span }; // k: pixels por unidade do layout
+    }
     _achar(px, py) {
-      if (!this.view) return null;
-      const [x, y] = this._mundo(px, py);
-      let melhor = null, d0 = (SOMA * 1.6) ** 2;
-      for (const n of this.nos) { const d = (n.x - x) ** 2 + (n.y - y) ** 2; if (d < d0) { d0 = d; melhor = n; } }
+      let melhor = null, d0 = Infinity;
+      for (const n of this.nos) {
+        const p = this.P[n.id]; if (!p) continue;
+        const d = Math.hypot(p.x - px, p.y - py), lim = Math.max(10, SOMA * NS * p.k * 1.6);
+        if (d < lim && p.d < d0) { d0 = p.d; melhor = n; }
+      }
       return melhor;
     }
     _ligar() {
@@ -116,9 +123,9 @@
       let arr = null, pinca = null;
       cv.addEventListener('pointerdown', (e) => {
         ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); cv.setPointerCapture(e.pointerId);
-        if (ptrs.size === 1 && this.view) arr = { x: e.clientX, y: e.clientY, v: { ...this.view }, moveu: 0 };
-        if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinca = { d: Math.hypot(a.x - b.x, a.y - b.y), v: { ...this.view } }; arr = null; }
-        cv.classList.add('arrastando');
+        if (ptrs.size === 1) arr = { x: e.clientX, y: e.clientY, yaw: this.yaw, pitch: this.pitch, moveu: 0 };
+        if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinca = { d: Math.hypot(a.x - b.x, a.y - b.y), dist: this.alvoDist }; arr = null; }
+        cv.classList.add('arrastando'); this.mexeu = performance.now();
       });
       cv.addEventListener('pointermove', (e) => {
         const r = cv.getBoundingClientRect();
@@ -126,13 +133,13 @@
         ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
         if (pinca && ptrs.size === 2) {
           const [a, b] = [...ptrs.values()];
-          this.view = { ...pinca.v };
-          this.zoom(pinca.d / Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
+          this.alvoDist = Math.min(8, Math.max(0.6, pinca.dist * (pinca.d / Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)))));
         } else if (arr) {
           const dx = e.clientX - arr.x, dy = e.clientY - arr.y;
           arr.moveu = Math.max(arr.moveu, Math.hypot(dx, dy));
-          this.view = { ...arr.v, x: arr.v.x - dx / arr.v.s, y: arr.v.y - dy / arr.v.s };
+          this.yaw = arr.yaw + dx * 0.006; this.pitch = Math.max(-1.2, Math.min(1.2, arr.pitch + dy * 0.005));
         }
+        this.mexeu = performance.now();
       });
       const solta = (e) => {
         const r = cv.getBoundingClientRect();
@@ -143,7 +150,7 @@
       };
       cv.addEventListener('pointerup', solta);
       cv.addEventListener('pointercancel', (e) => { ptrs.delete(e.pointerId); arr = null; pinca = null; cv.classList.remove('arrastando'); });
-      cv.addEventListener('wheel', (e) => { e.preventDefault(); const r = cv.getBoundingClientRect(); this.zoom(e.deltaY > 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+      cv.addEventListener('wheel', (e) => { e.preventDefault(); this.zoom(e.deltaY > 0 ? 1.12 : 1 / 1.12); }, { passive: false });
     }
     _brilho(c) {
       const k = c.join(','); this._sprites ||= {};
@@ -157,76 +164,82 @@
     }
 
     _quadro(now) {
-      if (document.hidden || !this.cv.offsetParent || !this.view) return;
+      if (document.hidden || !this.cv.offsetParent) { this.last = now; return; }
+      const dt = Math.min(0.05, (now - this.last) / 1000); this.last = now;
       const t = (now - this.t0) / 1000;
       this.quadros++;
       if (now - this.fpsT > 1000) { this.fps = Math.round((this.quadros * 1000) / (now - this.fpsT)); this.quadros = 0; this.fpsT = now; if (window.__neuronios) window.__neuronios.fps = this.fps; }
-      const ctx = this.ctx, v = this.view;
-      ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      if (!this.reduz && now - this.mexeu > 3500) this.yaw += dt * 0.05; // gira devagar sozinho
+      this.dist += (this.alvoDist - this.dist) * (1 - Math.pow(0.001, dt));
+      const ctx = this.ctx, dpr = this.dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, this.W, this.H);
-      ctx.setTransform(this.dpr * v.s, 0, 0, this.dpr * v.s, -v.x * v.s * this.dpr, -v.y * v.s * this.dpr);
-      const px = 1 / v.s; // um pixel da tela, em unidades do mundo
+      const P = (this.P = {});
+      for (const n of this.nos) { const p = this._proj(n.wx, n.wy, n.wz); if (p) P[n.id] = p; }
+      const prof = (p) => Math.max(0.3, Math.min(1, 2.2 / p.d)); // o que está longe esmaece
 
-      // axônios (sinapses): curva + botão sináptico na chegada
+      // axônios: curva projetada + botão sináptico na chegada
       ctx.lineCap = 'round';
+      const curvas = [];
       for (const s of this.sin) {
-        const A = this.por[s.a], B = this.por[s.b];
+        const a = P[s.a], b = P[s.b], c = this._proj(s.cx, s.cy, s.cz);
+        if (!a || !b || !c) continue;
+        const A = this.por[s.a], km = (a.k + b.k) / 2 * NS, al = Math.min(prof(a), prof(b));
         const lig = this.sel && (s.a === this.sel || s.b === this.sel);
-        ctx.strokeStyle = rgba(A.cor, (lig ? 0.7 : 0.28) + 0.3 * s.forca);
-        ctx.lineWidth = Math.max(px, (1 + 4 * s.forca) * (lig ? 1.4 : 1));
-        ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.quadraticCurveTo(s.cx, s.cy, B.x, B.y); ctx.stroke();
-        // botão sináptico: um pouco antes do corpo de B, na direção da curva
-        const u = 1 - (SOMA * 1.35) / Math.max(SOMA * 3, Math.hypot(B.x - A.x, B.y - A.y));
-        const bx = (1 - u) ** 2 * A.x + 2 * (1 - u) * u * s.cx + u * u * B.x, by = (1 - u) ** 2 * A.y + 2 * (1 - u) * u * s.cy + u * u * B.y;
-        ctx.fillStyle = rgba(A.cor, 0.55 + 0.4 * s.forca);
-        ctx.beginPath(); ctx.arc(bx, by, 2.5 + 3 * s.forca, 0, Math.PI * 2); ctx.fill();
+        curvas.push([s, a, b, c, A.cor, km]);
+        ctx.strokeStyle = rgba(A.cor, ((lig ? 0.7 : 0.28) + 0.3 * s.forca) * al);
+        ctx.lineWidth = Math.max(0.6, (1 + 4 * s.forca) * km * 0.9 * (lig ? 1.4 : 1));
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(c.x, c.y, b.x, b.y); ctx.stroke();
+        const u = 1 - (SOMA * NS * 1.35 * b.k) / Math.max(1, Math.hypot(b.x - a.x, b.y - a.y));
+        if (u > 0.5) {
+          const bx = (1 - u) ** 2 * a.x + 2 * (1 - u) * u * c.x + u * u * b.x, by = (1 - u) ** 2 * a.y + 2 * (1 - u) * u * c.y + u * u * b.y;
+          ctx.fillStyle = rgba(A.cor, (0.55 + 0.4 * s.forca) * al);
+          ctx.beginPath(); ctx.arc(bx, by, Math.max(1.2, (2.5 + 3 * s.forca) * km * 0.8), 0, Math.PI * 2); ctx.fill();
+        }
       }
-      // pulsos de luz pelo axônio
+      // pulsos de luz: mais forte, mais pulsos no mesmo intervalo
       ctx.globalCompositeOperation = 'lighter';
       const vel = this.reduz ? 0.35 : 1;
-      for (const s of this.sin) {
-        const A = this.por[s.a], B = this.por[s.b];
+      for (const [s, a, b, c, cor, km] of curvas) {
         for (let j = 0; j < s.k; j++) {
           const u = ((t * vel) / PERIODO + s.fase + j / s.k) % 1;
-          const x = (1 - u) ** 2 * A.x + 2 * (1 - u) * u * s.cx + u * u * B.x, y = (1 - u) ** 2 * A.y + 2 * (1 - u) * u * s.cy + u * u * B.y;
-          const r = Math.max(2.4 * px, 2);
-          ctx.drawImage(this._brilho(A.cor), x - r * 4, y - r * 4, r * 8, r * 8);
-          ctx.fillStyle = 'rgba(255,255,255,0.9)';
-          ctx.beginPath(); ctx.arc(x, y, r * 0.55, 0, Math.PI * 2); ctx.fill();
+          const x = (1 - u) ** 2 * a.x + 2 * (1 - u) * u * c.x + u * u * b.x, y = (1 - u) ** 2 * a.y + 2 * (1 - u) * u * c.y + u * u * b.y;
+          const r = Math.max(1.6, 3 * km);
+          ctx.drawImage(this._brilho(cor), x - r * 4, y - r * 4, r * 8, r * 8);
+          ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.beginPath(); ctx.arc(x, y, r * 0.55, 0, Math.PI * 2); ctx.fill();
         }
       }
       ctx.globalCompositeOperation = 'source-over';
 
-      // neurônios: dendritos, corpo celular, núcleo e o nome
-      for (const n of this.nos) {
-        const f = this._formas[n.id];
+      // células, do fundo para a frente
+      const ord = this.nos.filter((n) => P[n.id]).sort((x, y) => P[y.id].d - P[x.id].d);
+      for (const n of ord) {
+        const p = P[n.id], f = this._formas[n.id], k = p.k * NS, al = prof(p);
         const sel = n.id === this.sel, hov = this.hover && this.hover.id === n.id;
-        ctx.save(); ctx.translate(n.x, n.y);
-        if (n.kind === 'adr' || sel) { ctx.drawImage(this._brilho(n.cor), -SOMA * 3, -SOMA * 3, SOMA * 6, SOMA * 6); }
+        ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * p.x, dpr * p.y);
+        ctx.globalAlpha = al;
+        if (n.kind === 'adr' || sel) ctx.drawImage(this._brilho(n.cor), -SOMA * 3, -SOMA * 3, SOMA * 6, SOMA * 6);
         ctx.setLineDash(n.hipotese ? [4, 4] : []);
-        ctx.strokeStyle = rgba(n.cor, 0.75); ctx.lineWidth = Math.max(px, 2.2);
-        ctx.stroke(f.dend);
+        ctx.strokeStyle = rgba(n.cor, 0.75); ctx.lineWidth = Math.max(1 / k, 2.2); ctx.stroke(f.dend);
         ctx.setLineDash([]);
         ctx.fillStyle = rgba(n.cor, sel || hov ? 0.55 : 0.32); ctx.fill(f.soma);
-        ctx.strokeStyle = sel ? '#fff' : rgba(n.cor, 0.95); ctx.lineWidth = Math.max(px, sel ? 3 : 2); ctx.stroke(f.soma);
-        ctx.fillStyle = rgba(n.kind === 'adr' ? [60, 40, 0] : [12, 17, 27], 0.85);
-        ctx.beginPath(); ctx.arc(0, 0, f.nucleo, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = sel ? '#fff' : rgba(n.cor, 0.95); ctx.lineWidth = Math.max(1 / k, sel ? 3 : 2); ctx.stroke(f.soma);
+        ctx.fillStyle = rgba(n.kind === 'adr' ? [60, 40, 0] : [12, 17, 27], 0.85); ctx.beginPath(); ctx.arc(0, 0, f.nucleo, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = rgba(n.cor, 0.9); ctx.beginPath(); ctx.arc(0, 0, f.nucleo * 0.45, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-      }
-      // nomes por cima de tudo (só de perto o bastante para ler)
-      if (v.s > 0.27) {
-        ctx.font = `600 ${13 * px}px 'Segoe UI', system-ui, sans-serif`;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-        for (const n of this.nos) {
-          const y = n.y + SOMA * 2.9;
-          const w = ctx.measureText(n.titulo).width;
-          ctx.fillStyle = 'rgba(12,17,27,0.78)';
-          ctx.fillRect(n.x - w / 2 - 4 * px, y - 2 * px, w + 8 * px, 17 * px);
-          ctx.fillStyle = n.id === this.sel ? '#fff' : n.kind === 'adr' ? rgba(ADR, 1) : '#dfe8f3';
-          ctx.fillText(n.titulo, n.x, y);
+        // o nome, em pixels de tela, só quando a célula está perto o bastante
+        const fs = Math.min(15, 13 * k * 1.6);
+        if (fs >= 8.5) {
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.font = `600 ${fs.toFixed(1)}px 'Segoe UI', system-ui, sans-serif`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+          const y = p.y + SOMA * 2.7 * k, w = ctx.measureText(n.titulo).width;
+          ctx.fillStyle = 'rgba(12,17,27,0.75)'; ctx.fillRect(p.x - w / 2 - 4, y - 2, w + 8, fs + 5);
+          ctx.fillStyle = sel ? '#fff' : n.kind === 'adr' ? rgba(ADR, 1) : '#dfe8f3';
+          ctx.fillText(n.titulo, p.x, y);
         }
+        ctx.globalAlpha = 1;
       }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
   }
 
