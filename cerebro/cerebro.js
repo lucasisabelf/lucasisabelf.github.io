@@ -168,6 +168,12 @@
       ['Neurônios', `${vivos} vivos, ${r.adrs || 0} ADR${r.adrs === 1 ? '' : 's'}, ${r.sinapses.length} sinapses`],
       ['Noites dormidas', String(S.noites.length)],
     ];
+    const hoje = (S.arquivos[p.data] || []).filter((l) => l.t === 'reflexao');
+    if (hoje.length) {
+      const pesq = hoje.filter((l) => l.pesquisa).length;
+      const lim = S.cab && S.cab.orcamento ? S.cab.orcamento.pesquisas_dia : null;
+      linhas.push(['Autorreflexão hoje', `${hoje.length} pergunta${hoje.length === 1 ? '' : 's'}, ${hoje.filter((l) => l.sei).length} sabia, ${pesq} pesquisa${pesq === 1 ? '' : 's'}${lim != null ? ` (limite ${lim})` : ''}`]);
+    }
     const ag = S.cab && S.cab.agenda;
     if (ag) linhas.push(['Agenda', `acorda ${ag.acorda}h · trabalho ${ag.trabalho_inicio}h (${ag.trabalho_horas} h) · estudos ${ag.estudos_inicio}h (${ag.estudos_horas} h) · dorme ${ag.dorme}h`]);
     const pm = S.cab && S.cab.pomodoro;
