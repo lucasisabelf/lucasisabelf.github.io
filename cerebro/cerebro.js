@@ -174,6 +174,8 @@
       const lim = S.cab && S.cab.orcamento ? S.cab.orcamento.pesquisas_dia : null;
       linhas.push(['Autorreflexão hoje', `${hoje.length} pergunta${hoje.length === 1 ? '' : 's'}, ${hoje.filter((l) => l.sei).length} sabia, ${pesq} pesquisa${pesq === 1 ? '' : 's'}${lim != null ? ` (limite ${lim})` : ''}`]);
     }
+    const iss = (S.arquivos[p.data] || []).filter((l) => l.t === 'issue');
+    if (iss.length) linhas.push(['Issues hoje', iss.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">#${l.numero}</a> ${esc(l.categoria)}`).join(' · ')]);
     const ag = S.cab && S.cab.agenda;
     if (ag) linhas.push(['Agenda', `acorda ${ag.acorda}h · trabalho ${ag.trabalho_inicio}h (${ag.trabalho_horas} h) · estudos ${ag.estudos_inicio}h (${ag.estudos_horas} h)${ag.hobby_horas ? ` · hobby ${ag.hobby_inicio}h (${ag.hobby_horas} h)` : ''} · dorme ${ag.dorme}h`]);
     const pm = S.cab && S.cab.pomodoro;
@@ -196,6 +198,11 @@
           chips(l.itens) + l.itens.map((i) => (S.textos[i.id] && S.textos[i.id].texto ? `<p>${esc(S.textos[i.id].texto)}</p>` : '')).join('')];
         if (l.evento === 'pausa') return [c('var(--hobby)'), 'Pausa: hobby', chips(l.itens) + (l.itens[0] && S.textos[l.itens[0].id] ? `<p>${esc(S.textos[l.itens[0].id].texto)}</p>` : '')];
         return null;
+      case 'issue': {
+        const tipo = { bug: 'um bug', feature: 'uma feature', melhoria: 'uma melhoria', tarefa: 'uma tarefa' }[l.categoria] || 'uma issue';
+        const corpo = S.textos[l.id] && S.textos[l.id].texto ? `<p>${esc(S.textos[l.id].texto.split('\n').filter((x) => x && !x.startsWith('http')).slice(0, 3).join(' ')).slice(0, 400)}</p>` : '';
+        return [c('#c792ea'), `Abriu ${tipo}: issue #${l.numero}`, `<p><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.titulo)}</a></p>${corpo}`];
+      }
       case 'reflexao': {
         const t = l.titulos || {};
         const pergunta = `<p><i>“${esc(l.pergunta)}”</i></p>`;
