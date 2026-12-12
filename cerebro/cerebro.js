@@ -288,17 +288,17 @@
     }).join('');
   }
 
-  // -- grafo 3D (cerebro3d.js) -------------------------------------------------------------------
+  // -- grafo orgânico (neuronios.js) ------------------------------------------------------------
   let cer3d = null;
   function grafo() {
     const r = S.retrato;
-    if (!cer3d) cer3d = new window.Cerebro3D($('grafo'), { onSelect: (id) => { S.sel = id; if (id) painel(id); else $('painel').hidden = true; } });
+    if (!cer3d) cer3d = new window.Neuronios($('grafo'), { onSelect: (id) => { S.sel = id; if (id) painel(id); else $('painel').hidden = true; } });
     cer3d.setRetrato(r);
     if (!r) return;
     const fortes = r.sinapses.filter((x) => x[2] >= 0.5).length;
     $('grafo-info').textContent = `Retrato das ${r.hora} (dia ${r.dia}): ${r.neuronios.length} neurônios e ${r.sinapses.length} sinapses (${fortes} fortes). `
-      + 'Cada retângulo é um neurônio e cada linha é uma sinapse. A luz corre na sinapse: quanto mais forte, mais pulsos no mesmo intervalo. '
-      + 'Arraste para girar, use a roda ou a pinça para aproximar e toque num neurônio para abrir o documento.';
+      + 'Cada célula é um neurônio (corpo, núcleo e dendritos, na cor da área) e cada axônio curvo é uma sinapse, terminando num botão. '
+      + 'A luz corre pelo axônio: quanto mais forte a sinapse, mais pulsos no mesmo intervalo. Arraste para mover, use a roda ou a pinça para aproximar e toque num neurônio para abrir o documento.';
     if (S.sel) painel(S.sel);
   }
   function painel(id) {
