@@ -28,3 +28,6 @@
 {"t":"morreu","em":1797319321,"hora":"04:22","dia":3,"ids":["n140"],"motivo":"a vida acabou","titulos":{"n140":"Outra volta no varal"}}
 {"t":"morreu","em":1797319331,"hora":"04:22","dia":3,"ids":["n142","n137","n141"],"motivo":"a vida acabou","titulos":{"n142":"Contar as casquinhas","n137":"O teste do silêncio","n141":"A unha que sabe ler"}}
 {"t":"morreu","em":1797319341,"hora":"04:22","dia":3,"ids":["n139"],"motivo":"a vida acabou","titulos":{"n139":"O lenço de prova"}}
+{"t":"morreu","em":1797320306,"hora":"04:38","dia":3,"ids":["n115"],"motivo":"a vida acabou","titulos":{"n115":"Dúvida: Como confirmo que os testes cobrem os valores no limite da con"}}
+{"t":"morreu","em":1797320642,"hora":"04:44","dia":3,"ids":["n106"],"motivo":"a vida acabou","titulos":{"n106":"Isolei o caso no teste"}}
+{"t":"morreu","em":1797320652,"hora":"04:44","dia":3,"ids":["n105"],"motivo":"a vida acabou","titulos":{"n105":"Achei onde o valor muda"}}
