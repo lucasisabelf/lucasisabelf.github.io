@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Métricas | TechEcode</title>
+    <meta name="description" content="Métricas dos workflows automáticos: vídeos publicados, views por termo e por canal de origem, links e envios de afiliados, execuções e falhas. Atualizado uma vez por dia.">
+    <meta property="og:title" content="Métricas | TechEcode">
+    <meta property="og:description" content="O que os workflows automáticos fizeram: vídeos, views, afiliados, execuções.">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="metricas.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a class="site-brand" href="../index.html"><span aria-hidden="true">▰</span> TechEcode</a>
+            <nav class="site-nav" aria-label="Navegação">
+                <a href="#resumo">Resumo</a>
+                <a href="#videos">Vídeos</a>
+                <a href="#views">Views</a>
+                <a href="#afiliados">Afiliados</a>
+                <a href="#workflows">Workflows</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page">
+        <section class="page-heading" id="resumo">
+            <h1>Métricas dos workflows</h1>
+            <p>O que a automação fez: vídeos publicados, views, afiliados e a saúde das execuções. Todas as plataformas somadas,
+                só números. <span id="atualizado">Carregando…</span></p>
+            <p class="aviso">O registro centralizado das execuções começou em 13/12/2026: os dias anteriores aparecem quase vazios, e o histórico cresce um dia por vez.</p>
+        </section>
+
+        <div class="filtro" role="group" aria-label="Período">
+            <span>Período:</span>
+            <button type="button" data-dias="7">7 dias</button>
+            <button type="button" data-dias="30" aria-pressed="true">30 dias</button>
+            <button type="button" data-dias="90">90 dias</button>
+        </div>
+
+        <section class="tiles" id="tiles" aria-label="Números do período"></section>
+
+        <section class="painel" id="videos">
+            <h2>Vídeos publicados por dia</h2>
+            <p class="nota">YouTube, por canal.</p>
+            <div class="legenda" id="leg-videos"></div>
+            <div class="grafico" id="g-videos"></div>
+            <details><summary>Ver a tabela</summary><div id="t-videos"></div></details>
+        </section>
+
+        <section class="painel" id="views">
+            <h2>Views ganhas por dia</h2>
+            <p class="nota">Canal de tecnologia: soma do que os vídeos acompanhados ganharam entre uma coleta e outra.</p>
+            <div class="grafico" id="g-views"></div>
+            <details><summary>Ver a tabela</summary><div id="t-views"></div></details>
+        </section>
+
+        <div class="duas">
+            <section class="painel">
+                <h2>Views por termo de busca</h2>
+                <p class="nota">Total acumulado dos vídeos de cada termo (os 15 maiores).</p>
+                <div class="barras-h" id="g-termos"></div>
+            </section>
+            <section class="painel">
+                <h2>Views por canal de origem</h2>
+                <p class="nota">De quem veio o corte (os 15 maiores).</p>
+                <div class="barras-h" id="g-canais"></div>
+            </section>
+        </div>
+
+        <section class="painel" id="afiliados">
+            <h2>Afiliados por dia</h2>
+            <p class="nota">Links gerados para pedidos e envios de ofertas aos grupos.</p>
+            <div class="legenda" id="leg-afiliados"></div>
+            <div class="grafico" id="g-afiliados"></div>
+            <details><summary>Ver a tabela</summary><div id="t-afiliados"></div></details>
+        </section>
+
+        <section class="painel" id="execucoes">
+            <h2>Execuções por dia</h2>
+            <p class="nota">Todas as execuções de workflows, com as que falharam ou pararam esperando uma pessoa.</p>
+            <div class="legenda" id="leg-execucoes"></div>
+            <div class="grafico" id="g-execucoes"></div>
+            <details><summary>Ver a tabela</summary><div id="t-execucoes"></div></details>
+        </section>
+
+        <section class="painel" id="workflows">
+            <h2>Workflows no período</h2>
+            <p class="nota">Os 25 que mais rodaram.</p>
+            <div class="rolar"><table class="tabela" id="t-workflows"></table></div>
+        </section>
+
+        <p class="rodape" id="fontes"></p>
+    </main>
+    <div class="dica" id="dica" role="tooltip" hidden></div>
+    <script src="metricas.js"></script>
+</body>
+</html>
