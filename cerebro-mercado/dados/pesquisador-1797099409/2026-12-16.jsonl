@@ -129,3 +129,7 @@
 {"t":"morreu","em":1797435092,"hora":"12:31","dia":5,"ids":["n172"],"motivo":"a vida acabou","titulos":{"n172":"Cinco anos de tendências"}}
 {"t":"morreu","em":1797435103,"hora":"12:31","dia":5,"ids":["n173"],"motivo":"a vida acabou","titulos":{"n173":"Retomada pelo token do Drive"}}
 {"t":"morreu","em":1797435623,"hora":"12:40","dia":5,"ids":["n209"],"motivo":"a vida acabou","titulos":{"n209":"Dúvida: Como eu verifico pela matriz de transição se a distribuição co"}}
+{"t":"morreu","em":1797436081,"hora":"12:48","dia":5,"ids":["n182"],"motivo":"a vida acabou","titulos":{"n182":"Publicação diária pesa na Netlify"}}
+{"t":"morreu","em":1797436094,"hora":"12:48","dia":5,"ids":["n183","n181"],"motivo":"a vida acabou","titulos":{"n183":"GitHub Pages separa build e deploy","n181":"Cloudflare gera prévia por PR"}}
+{"t":"morreu","em":1797436328,"hora":"12:52","dia":5,"ids":["n176"],"motivo":"a vida acabou","titulos":{"n176":"Frame.io guarda as versões"}}
+{"t":"morreu","em":1797436338,"hora":"12:52","dia":5,"ids":["n178","n177"],"motivo":"a vida acabou","titulos":{"n178":"SQS devolve mensagens à origem","n177":"Filestage vende automação de revisão"}}
