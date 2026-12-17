@@ -50,3 +50,6 @@
 {"t":"morreu","em":1797507381,"hora":"08:36","dia":6,"ids":["n199"],"motivo":"a vida acabou","titulos":{"n199":"Isolei o caso que passou"}}
 {"t":"morreu","em":1797507604,"hora":"08:40","dia":6,"ids":["n204"],"motivo":"a vida acabou","titulos":{"n204":"Rodei a suíte de testes"}}
 {"t":"morreu","em":1797507615,"hora":"08:40","dia":6,"ids":["n203"],"motivo":"a vida acabou","titulos":{"n203":"Testei o caso que escapava"}}
+{"t":"morreu","em":1797507832,"hora":"08:43","dia":6,"ids":["n193"],"motivo":"a vida acabou","titulos":{"n193":"Corrigi a validação"}}
+{"t":"morreu","em":1797507841,"hora":"08:44","dia":6,"ids":["n196"],"motivo":"a vida acabou","titulos":{"n196":"Escrevi testes para a validação"}}
+{"t":"morreu","em":1797507853,"hora":"08:44","dia":6,"ids":["n197"],"motivo":"a vida acabou","titulos":{"n197":"Encontrei um caso que passou pela validação"}}
