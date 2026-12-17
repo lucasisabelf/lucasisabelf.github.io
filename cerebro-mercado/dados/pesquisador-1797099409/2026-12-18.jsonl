@@ -83,3 +83,6 @@
 {"t":"pulso","em":1797601501,"hora":"10:45","dia":7,"sono":{"dormindo":false,"fase":"acordado","noite":6}}
 {"t":"pulso","em":1797602401,"hora":"11:00","dia":7,"sono":{"dormindo":false,"fase":"acordado","noite":6}}
 {"t":"morreu","em":1797602531,"hora":"11:02","dia":7,"ids":["n307"],"motivo":"a vida acabou","titulos":{"n307":"Café coado"}}
+{"t":"morreu","em":1797602922,"hora":"11:08","dia":7,"ids":["n276"],"motivo":"a vida acabou","titulos":{"n276":"Automação por créditos"}}
+{"t":"morreu","em":1797602933,"hora":"11:08","dia":7,"ids":["n275"],"motivo":"a vida acabou","titulos":{"n275":"Concorrente automatiza cortes"}}
+{"t":"morreu","em":1797602944,"hora":"11:09","dia":7,"ids":["n274"],"motivo":"a vida acabou","titulos":{"n274":"Limite do título no YouTube"}}
