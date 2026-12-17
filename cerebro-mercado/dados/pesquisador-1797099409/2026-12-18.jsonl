@@ -26,3 +26,7 @@
 {"t":"morreu","em":1797578534,"hora":"04:22","dia":6,"ids":["n309"],"motivo":"a vida acabou","titulos":{"n309":"Volta à costureira"}}
 {"t":"morreu","em":1797578544,"hora":"04:22","dia":6,"ids":["n306","n311","n310"],"motivo":"a vida acabou","titulos":{"n306":"A cadeira que sobrou","n311":"De volta ao JSON","n310":"O grão a mais"}}
 {"t":"morreu","em":1797578555,"hora":"04:22","dia":6,"ids":["n308"],"motivo":"a vida acabou","titulos":{"n308":"Espelho do excesso"}}
+{"t":"morreu","em":1797579533,"hora":"04:38","dia":6,"ids":["n282"],"motivo":"a vida acabou","titulos":{"n282":"Dúvida: Eu sei recuperar uma sessão de upload depois que o workflow re"}}
+{"t":"morreu","em":1797579844,"hora":"04:44","dia":6,"ids":["n261"],"motivo":"a vida acabou","titulos":{"n261":"Preço por execução"}}
+{"t":"morreu","em":1797579855,"hora":"04:44","dia":6,"ids":["n260"],"motivo":"a vida acabou","titulos":{"n260":"Aprovação por par de arquivos"}}
+{"t":"morreu","em":1797579866,"hora":"04:44","dia":6,"ids":["n262"],"motivo":"a vida acabou","titulos":{"n262":"Risco de aprovação parcial"}}
