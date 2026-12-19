@@ -214,3 +214,4 @@
 {"t":"pulso","em":1797807602,"hora":"20:00","dia":9,"sono":{"dormindo":false,"fase":"acordado","noite":8}}
 {"t":"pulso","em":1797811200,"hora":"21:00","dia":9,"sono":{"dormindo":false,"fase":"acordado","noite":8}}
 {"t":"pulso","em":1797814800,"hora":"22:00","dia":9,"sono":{"dormindo":false,"fase":"acordado","noite":8}}
+{"t":"morreu","em":1797815528,"hora":"22:12","dia":9,"ids":["n367"],"motivo":"a vida acabou","titulos":{"n367":"Estudei: Diversificação de investimentos"}}
