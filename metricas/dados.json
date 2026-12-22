@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado_em": "2026-12-21T04:31:45-03:00",
+ "atualizado_em": "2026-12-22T04:32:18-03:00",
  "dias": {
   "2026-11-14": {
    "workflows": {},
@@ -2389,6 +2389,260 @@
     "links": 761,
     "envios": {
      "whatsapp": 163
+    }
+   }
+  },
+  "2026-12-21": {
+   "workflows": {
+    "afiliadosos-pedidos-sb": {
+     "execucoes": 288,
+     "ok": 288,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 8.7
+    },
+    "afiliadosos-pedidos": {
+     "execucoes": 288,
+     "ok": 288,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 33.2
+    },
+    "ci-varredura": {
+     "execucoes": 144,
+     "ok": 144,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 19.3
+    },
+    "media-auto-aprovar": {
+     "execucoes": 149,
+     "ok": 144,
+     "falhas": 5,
+     "paradas": 0,
+     "duracao_mediana_s": 58.7
+    },
+    "mediaos-nichos": {
+     "execucoes": 50,
+     "ok": 48,
+     "falhas": 2,
+     "paradas": 0,
+     "duracao_mediana_s": 46.0
+    },
+    "mediaos-termos": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 156.8
+    },
+    "ml-chrome-consumir": {
+     "execucoes": 288,
+     "ok": 288,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.1
+    },
+    "ml-chrome-drive": {
+     "execucoes": 288,
+     "ok": 288,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.0
+    },
+    "ml-chrome-supabase": {
+     "execucoes": 288,
+     "ok": 288,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.0
+    },
+    "ml-curadoria-consumir": {
+     "execucoes": 290,
+     "ok": 290,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.1
+    },
+    "ponte-supabase": {
+     "execucoes": 288,
+     "ok": 287,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 27.8
+    },
+    "preparar-publicacao": {
+     "execucoes": 310,
+     "ok": 290,
+     "falhas": 20,
+     "paradas": 0,
+     "duracao_mediana_s": 56.4
+    },
+    "mediaos-nicho": {
+     "execucoes": 181,
+     "ok": 166,
+     "falhas": 0,
+     "paradas": 14,
+     "duracao_mediana_s": 19.7
+    },
+    "mediaos-descoberta": {
+     "execucoes": 84,
+     "ok": 84,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 25.8
+    },
+    "limpeza-prontos": {
+     "execucoes": 24,
+     "ok": 24,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 41.6
+    },
+    "youtube-publicar-aprovados": {
+     "execucoes": 6,
+     "ok": 0,
+     "falhas": 6,
+     "paradas": 0
+    },
+    "metricas-site": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 107.8
+    },
+    "mediaos-fabrica-trilhas": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 51.6
+    },
+    "mediaos-trilha": {
+     "execucoes": 2,
+     "ok": 2,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 25.8
+    },
+    "afiliadosos-curar-nichos": {
+     "execucoes": 2,
+     "ok": 2,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 49.6
+    },
+    "afiliadosos-curar": {
+     "execucoes": 6,
+     "ok": 6,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 300.5
+    },
+    "carteira-investimentos": {
+     "execucoes": 16,
+     "ok": 16,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 51.3
+    },
+    "mercado-fiis": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 36.7
+    },
+    "mercado-acoes": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 1955.7
+    },
+    "carteira-site": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 83.6
+    },
+    "afiliadosos-condominio-pedidos-entregar": {
+     "execucoes": 4,
+     "ok": 4,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 5.6
+    },
+    "afiliadosos-publicar-grupos": {
+     "execucoes": 2,
+     "ok": 2,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 55.0
+    },
+    "bob-plantao": {
+     "execucoes": 13,
+     "ok": 13,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 9.0
+    },
+    "mediaos-jornada": {
+     "execucoes": 13,
+     "ok": 1,
+     "falhas": 12,
+     "paradas": 0,
+     "duracao_mediana_s": 1.7
+    },
+    "mediaos-jornada-games": {
+     "execucoes": 17,
+     "ok": 1,
+     "falhas": 16,
+     "paradas": 0,
+     "duracao_mediana_s": 1.9
+    },
+    "afiliadosos-termos-nichos": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 1752.1
+    },
+    "entregar-avisos": {
+     "execucoes": 4,
+     "ok": 3,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.0
+    },
+    "afiliadosos-termos": {
+     "execucoes": 3,
+     "ok": 3,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 571.9
+    },
+    "afiliadosos-condominio-pedidos": {
+     "execucoes": 4,
+     "ok": 4,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.7
+    },
+    "metricas-conteudo": {
+     "execucoes": 1,
+     "ok": 0,
+     "falhas": 1,
+     "paradas": 0
+    }
+   },
+   "publicados": {},
+   "afiliados": {
+    "links": 4,
+    "envios": {
+     "whatsapp": 2
     }
    }
   }
