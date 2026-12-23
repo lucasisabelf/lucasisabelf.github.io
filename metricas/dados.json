@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado_em": "2026-12-22T04:32:18-03:00",
+ "atualizado_em": "2026-12-23T04:31:55-03:00",
  "dias": {
   "2026-11-14": {
    "workflows": {},
@@ -2645,11 +2645,409 @@
      "whatsapp": 2
     }
    }
+  },
+  "2026-12-22": {
+   "workflows": {
+    "afiliadosos-pedidos-sb": {
+     "execucoes": 287,
+     "ok": 287,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 10.6
+    },
+    "afiliadosos-pedidos": {
+     "execucoes": 287,
+     "ok": 287,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 40.2
+    },
+    "ci-varredura": {
+     "execucoes": 143,
+     "ok": 142,
+     "falhas": 1,
+     "paradas": 0,
+     "duracao_mediana_s": 22.3
+    },
+    "media-auto-aprovar": {
+     "execucoes": 252,
+     "ok": 250,
+     "falhas": 1,
+     "paradas": 0,
+     "duracao_mediana_s": 58.2
+    },
+    "mediaos-nichos": {
+     "execucoes": 83,
+     "ok": 67,
+     "falhas": 15,
+     "paradas": 0,
+     "duracao_mediana_s": 57.5
+    },
+    "mediaos-termos": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 163.5
+    },
+    "ml-chrome-consumir": {
+     "execucoes": 287,
+     "ok": 287,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.1
+    },
+    "ml-chrome-drive": {
+     "execucoes": 287,
+     "ok": 287,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.1
+    },
+    "ml-chrome-supabase": {
+     "execucoes": 287,
+     "ok": 287,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.1
+    },
+    "ml-curadoria-consumir": {
+     "execucoes": 289,
+     "ok": 289,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.2
+    },
+    "ponte-supabase": {
+     "execucoes": 287,
+     "ok": 283,
+     "falhas": 0,
+     "paradas": 3,
+     "duracao_mediana_s": 41.3
+    },
+    "preparar-publicacao": {
+     "execucoes": 720,
+     "ok": 702,
+     "falhas": 4,
+     "paradas": 3,
+     "duracao_mediana_s": 2.1
+    },
+    "mediaos-nicho": {
+     "execucoes": 263,
+     "ok": 245,
+     "falhas": 4,
+     "paradas": 11,
+     "duracao_mediana_s": 1.9
+    },
+    "mediaos-jornada-games": {
+     "execucoes": 366,
+     "ok": 348,
+     "falhas": 14,
+     "paradas": 0,
+     "duracao_mediana_s": 1.5
+    },
+    "bob-plantao": {
+     "execucoes": 257,
+     "ok": 253,
+     "falhas": 0,
+     "paradas": 4,
+     "duracao_mediana_s": 7.3
+    },
+    "mediaos-jornada": {
+     "execucoes": 251,
+     "ok": 228,
+     "falhas": 20,
+     "paradas": 0,
+     "duracao_mediana_s": 1.6
+    },
+    "mediaos-descoberta": {
+     "execucoes": 132,
+     "ok": 132,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 27.7
+    },
+    "limpeza-prontos": {
+     "execucoes": 23,
+     "ok": 22,
+     "falhas": 0,
+     "paradas": 1,
+     "duracao_mediana_s": 50.7
+    },
+    "entregar-avisos": {
+     "execucoes": 36,
+     "ok": 36,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.0
+    },
+    "youtube-publicar-aprovados": {
+     "execucoes": 6,
+     "ok": 0,
+     "falhas": 6,
+     "paradas": 0
+    },
+    "youtube-publicar-aprovados-games": {
+     "execucoes": 5,
+     "ok": 3,
+     "falhas": 1,
+     "paradas": 0,
+     "duracao_mediana_s": 55.3
+    },
+    "metricas-site": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 148.7
+    },
+    "mediaos-fabrica-trilhas": {
+     "execucoes": 2,
+     "ok": 2,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 36.4
+    },
+    "mediaos-trilha": {
+     "execucoes": 4,
+     "ok": 4,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 12.0
+    },
+    "afiliadosos-curar-nichos": {
+     "execucoes": 2,
+     "ok": 2,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 754.9
+    },
+    "afiliadosos-curar": {
+     "execucoes": 13,
+     "ok": 4,
+     "falhas": 2,
+     "paradas": 0,
+     "duracao_mediana_s": 325.9
+    },
+    "carteira-investimentos": {
+     "execucoes": 16,
+     "ok": 16,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 43.8
+    },
+    "rotina-resumo-diario": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 43881.9
+    },
+    "afiliadosos-condominio-pedidos-entregar": {
+     "execucoes": 546,
+     "ok": 525,
+     "falhas": 17,
+     "paradas": 4,
+     "duracao_mediana_s": 5.9
+    },
+    "afiliadosos-publicar-grupos": {
+     "execucoes": 147,
+     "ok": 132,
+     "falhas": 8,
+     "paradas": 7,
+     "duracao_mediana_s": 15.5
+    },
+    "afiliadosos-condominio-pedidos": {
+     "execucoes": 44,
+     "ok": 42,
+     "falhas": 0,
+     "paradas": 2,
+     "duracao_mediana_s": 1.0
+    },
+    "afiliadosos-instagram-stories": {
+     "execucoes": 59,
+     "ok": 59,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 1.0
+    },
+    "afiliadosos-vitrine": {
+     "execucoes": 6,
+     "ok": 4,
+     "falhas": 1,
+     "paradas": 1,
+     "duracao_mediana_s": -3.2
+    },
+    "rotina-saude-esteiras": {
+     "execucoes": 3,
+     "ok": 3,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 14.9
+    },
+    "afiliadosos-reels": {
+     "execucoes": 4,
+     "ok": 4,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 15.3
+    },
+    "aquisicao-laboratorio": {
+     "execucoes": 24,
+     "ok": 11,
+     "falhas": 13,
+     "paradas": 0,
+     "duracao_mediana_s": 78.9
+    },
+    "afiliadosos-instagram-celular": {
+     "execucoes": 11,
+     "ok": 11,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 10.4
+    },
+    "afiliadosos-instagram": {
+     "execucoes": 7,
+     "ok": 7,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 3.7
+    },
+    "bob-caderno": {
+     "execucoes": 2,
+     "ok": 2,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 88.5
+    },
+    "afiliadosos-condominio": {
+     "execucoes": 51,
+     "ok": 47,
+     "falhas": 0,
+     "paradas": 4,
+     "duracao_mediana_s": 21.6
+    },
+    "rotina-vigia-riscos": {
+     "execucoes": 3,
+     "ok": 3,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 24509.2
+    },
+    "mediaos-corte-armazem": {
+     "execucoes": 9,
+     "ok": 9,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 267.6
+    },
+    "mediaos-legenda-ia": {
+     "execucoes": 9,
+     "ok": 2,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 68.0
+    },
+    "rotina-relatorio-afiliados": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 18.6
+    },
+    "rotina-termos": {
+     "execucoes": 2,
+     "ok": 2,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 13974.5
+    },
+    "metricas-conteudo": {
+     "execucoes": 2,
+     "ok": 2,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 390.4
+    },
+    "mercado-fiis": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 503.3
+    },
+    "mercado-acoes": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 2634.9
+    },
+    "bob-ferramentas": {
+     "execucoes": 2,
+     "ok": 1,
+     "falhas": 1,
+     "paradas": 0,
+     "duracao_mediana_s": 1.6
+    },
+    "carteira-site": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 779.4
+    },
+    "liga-do-caos-enviar-drive": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 182.8
+    },
+    "liga-do-caos-video-do-dia": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": -35.9
+    },
+    "afiliadosos-termos-nichos": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 1664.9
+    },
+    "afiliadosos-termos": {
+     "execucoes": 3,
+     "ok": 3,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 587.9
+    },
+    "metricas-conteudo-games": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 358.9
+    }
+   },
+   "publicados": {
+    "games": 3
+   },
+   "afiliados": {
+    "links": 525,
+    "envios": {
+     "whatsapp": 132,
+     "instagram": 1
+    }
+   }
   }
  },
  "views": {
   "videos": 76,
-  "views_total": 4310,
+  "views_total": 4323,
   "por_termo": [
    {
     "nome": "golpe Facebook Marketplace anúncio clonado",
@@ -2665,7 +3063,7 @@
    },
    {
     "nome": "Lucas Montano modelos de linguagem",
-    "views": 325,
+    "views": 329,
     "videos": 9,
     "views_por_hora_mediana": 0.0
    },
@@ -2683,9 +3081,9 @@
    },
    {
     "nome": "lucas montano",
-    "views": 142,
+    "views": 143,
     "videos": 2,
-    "views_por_hora_mediana": 0.0
+    "views_por_hora_mediana": 0.01
    },
    {
     "nome": "mano deyvin",
@@ -2701,7 +3099,7 @@
    },
    {
     "nome": "(sem ficha)",
-    "views": 100,
+    "views": 108,
     "videos": 12,
     "views_por_hora_mediana": 0.0
    },
@@ -2757,7 +3155,7 @@
    },
    {
     "nome": "Lucas Montano",
-    "views": 467,
+    "views": 472,
     "videos": 11,
     "views_por_hora_mediana": 0.0
    },
@@ -2787,7 +3185,7 @@
    },
    {
     "nome": "(sem)",
-    "views": 100,
+    "views": 108,
     "videos": 12,
     "views_por_hora_mediana": 0.0
    },
@@ -2894,6 +3292,10 @@
    {
     "dia": "2026-12-19",
     "views_ganhas": 23
+   },
+   {
+    "dia": "2026-12-22",
+    "views_ganhas": 13
    }
   ]
  },
