@@ -217,3 +217,5 @@
 {"t":"pulso","em":1798153201,"hora":"20:00","dia":13,"sono":{"dormindo":false,"fase":"acordado","noite":12}}
 {"t":"pulso","em":1798156802,"hora":"21:00","dia":13,"sono":{"dormindo":false,"fase":"acordado","noite":12}}
 {"t":"pulso","em":1798160402,"hora":"22:00","dia":13,"sono":{"dormindo":false,"fase":"acordado","noite":12}}
+{"t":"morreu","em":1798163148,"hora":"22:45","dia":13,"ids":["n557"],"motivo":"a vida acabou","titulos":{"n557":"Estudei: Frequência de treino"}}
+{"t":"morreu","em":1798163158,"hora":"22:45","dia":13,"ids":["n558"],"motivo":"a vida acabou","titulos":{"n558":"Estudei: Recuperação muscular"}}
