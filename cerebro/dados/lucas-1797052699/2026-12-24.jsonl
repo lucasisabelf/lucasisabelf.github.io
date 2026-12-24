@@ -31,3 +31,6 @@
 {"t":"morreu","em":1798095881,"hora":"04:04","dia":12,"ids":["n522"],"motivo":"a vida acabou","titulos":{"n522":"Limpeza é dever de quem suja"}}
 {"t":"morreu","em":1798096550,"hora":"04:15","dia":12,"ids":["n485"],"motivo":"a vida acabou","titulos":{"n485":"Isolei o teste que falhou"}}
 {"t":"morreu","em":1798096560,"hora":"04:16","dia":12,"ids":["n486"],"motivo":"a vida acabou","titulos":{"n486":"Achei um dado que sobrou"}}
+{"t":"morreu","em":1798096935,"hora":"04:22","dia":12,"ids":["n524"],"motivo":"a vida acabou","titulos":{"n524":"Limpeza como parte do teste"}}
+{"t":"morreu","em":1798096945,"hora":"04:22","dia":12,"ids":["n526","n521","n525"],"motivo":"a vida acabou","titulos":{"n526":"Ordem não deveria importar","n521":"Ordem como sintoma","n525":"Cada teste limpa o que cria"}}
+{"t":"morreu","em":1798096955,"hora":"04:22","dia":12,"ids":["n523"],"motivo":"a vida acabou","titulos":{"n523":"A sobra tem dono"}}
