@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado_em": "2026-12-23T04:31:55-03:00",
+ "atualizado_em": "2026-12-24T04:31:57-03:00",
  "dias": {
   "2026-11-14": {
    "workflows": {},
@@ -3043,6 +3043,430 @@
      "instagram": 1
     }
    }
+  },
+  "2026-12-23": {
+   "workflows": {
+    "afiliadosos-pedidos-sb": {
+     "execucoes": 288,
+     "ok": 288,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 9.4
+    },
+    "afiliadosos-pedidos": {
+     "execucoes": 288,
+     "ok": 288,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 34.2
+    },
+    "ci-varredura": {
+     "execucoes": 144,
+     "ok": 143,
+     "falhas": 1,
+     "paradas": 0,
+     "duracao_mediana_s": 20.6
+    },
+    "media-auto-aprovar": {
+     "execucoes": 286,
+     "ok": 286,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 38.4
+    },
+    "mediaos-nichos": {
+     "execucoes": 96,
+     "ok": 96,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 25.2
+    },
+    "mediaos-termos": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 180.0
+    },
+    "ml-chrome-consumir": {
+     "execucoes": 291,
+     "ok": 291,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.1
+    },
+    "ml-chrome-drive": {
+     "execucoes": 294,
+     "ok": 294,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.1
+    },
+    "ml-chrome-supabase": {
+     "execucoes": 294,
+     "ok": 294,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.1
+    },
+    "ml-curadoria-consumir": {
+     "execucoes": 290,
+     "ok": 290,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.2
+    },
+    "ponte-supabase": {
+     "execucoes": 288,
+     "ok": 287,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 32.7
+    },
+    "preparar-publicacao": {
+     "execucoes": 862,
+     "ok": 862,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 2.0
+    },
+    "bob-plantao": {
+     "execucoes": 339,
+     "ok": 339,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 8.0
+    },
+    "mediaos-jornada": {
+     "execucoes": 336,
+     "ok": 336,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 1.6
+    },
+    "entregar-avisos": {
+     "execucoes": 51,
+     "ok": 51,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.0
+    },
+    "mediaos-nicho": {
+     "execucoes": 237,
+     "ok": 225,
+     "falhas": 11,
+     "paradas": 0,
+     "duracao_mediana_s": 39.3
+    },
+    "mediaos-jornada-games": {
+     "execucoes": 482,
+     "ok": 477,
+     "falhas": 5,
+     "paradas": 0,
+     "duracao_mediana_s": 1.7
+    },
+    "aquisicao-laboratorio": {
+     "execucoes": 110,
+     "ok": 35,
+     "falhas": 75,
+     "paradas": 0,
+     "duracao_mediana_s": 31.2
+    },
+    "mediaos-descoberta": {
+     "execucoes": 109,
+     "ok": 109,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 1.7
+    },
+    "limpeza-prontos": {
+     "execucoes": 24,
+     "ok": 24,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 48.0
+    },
+    "youtube-publicar-aprovados": {
+     "execucoes": 6,
+     "ok": 0,
+     "falhas": 6,
+     "paradas": 0
+    },
+    "youtube-publicar-aprovados-games": {
+     "execucoes": 6,
+     "ok": 6,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 56.5
+    },
+    "metricas-site": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 136.8
+    },
+    "mediaos-corte-armazem": {
+     "execucoes": 44,
+     "ok": 44,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 124.0
+    },
+    "mediaos-legenda-ia": {
+     "execucoes": 44,
+     "ok": 44,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 14.0
+    },
+    "mediaos-fabrica-trilhas": {
+     "execucoes": 2,
+     "ok": 2,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 37.5
+    },
+    "mediaos-trilha": {
+     "execucoes": 4,
+     "ok": 4,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 5.1
+    },
+    "afiliadosos-curar-nichos": {
+     "execucoes": 2,
+     "ok": 2,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 66.2
+    },
+    "afiliadosos-curar": {
+     "execucoes": 6,
+     "ok": 6,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 415.4
+    },
+    "carteira-investimentos": {
+     "execucoes": 16,
+     "ok": 15,
+     "falhas": 1,
+     "paradas": 0,
+     "duracao_mediana_s": 35.2
+    },
+    "afiliadosos-condominio-pedidos": {
+     "execucoes": 70,
+     "ok": 70,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 1.0
+    },
+    "rotina-resumo-diario": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 128.2
+    },
+    "afiliadosos-condominio-pedidos-entregar": {
+     "execucoes": 838,
+     "ok": 838,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 6.7
+    },
+    "afiliadosos-publicar-grupos": {
+     "execucoes": 167,
+     "ok": 167,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 15.5
+    },
+    "afiliadosos-instagram-stories": {
+     "execucoes": 89,
+     "ok": 89,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 1.0
+    },
+    "afiliadosos-vitrine": {
+     "execucoes": 7,
+     "ok": 7,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 34.2
+    },
+    "rotina-saude-esteiras": {
+     "execucoes": 4,
+     "ok": 4,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 14.3
+    },
+    "afiliadosos-instagram-celular": {
+     "execucoes": 15,
+     "ok": 15,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 15.2
+    },
+    "afiliadosos-condominio": {
+     "execucoes": 60,
+     "ok": 60,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 20.8
+    },
+    "rotina-vigia-riscos": {
+     "execucoes": 3,
+     "ok": 3,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 3.0
+    },
+    "afiliadosos-reels": {
+     "execucoes": 9,
+     "ok": 9,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 1.1
+    },
+    "afiliadosos-instagram": {
+     "execucoes": 9,
+     "ok": 9,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 1.0
+    },
+    "bob-caderno": {
+     "execucoes": 4,
+     "ok": 4,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 17.8
+    },
+    "afiliadosos-pedido-estrado": {
+     "execucoes": 2,
+     "ok": 2,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 57.6
+    },
+    "afiliadosos-pedido-agora": {
+     "execucoes": 3,
+     "ok": 3,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.6
+    },
+    "afiliadosos-pedido-chrome": {
+     "execucoes": 3,
+     "ok": 3,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 202.3
+    },
+    "mediaos-pastas-nichos": {
+     "execucoes": 3,
+     "ok": 2,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 147.4
+    },
+    "debate-buscar": {
+     "execucoes": 4,
+     "ok": 2,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 301.0
+    },
+    "liga-do-caos-video-do-dia": {
+     "execucoes": 2,
+     "ok": 2,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 8.4
+    },
+    "rotina-identidade-ativa": {
+     "execucoes": 3,
+     "ok": 2,
+     "falhas": 1,
+     "paradas": 0,
+     "duracao_mediana_s": 2.3
+    },
+    "mediaos-retro-ia": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 249.6
+    },
+    "afiliadosos-convite-instagram": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 30.2
+    },
+    "mercado-fiis": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 114.6
+    },
+    "mercado-acoes": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 2043.6
+    },
+    "carteira-site": {
+     "execucoes": 1,
+     "ok": 0,
+     "falhas": 1,
+     "paradas": 0
+    },
+    "afiliadosos-termos-nichos": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 9023.8
+    },
+    "afiliadosos-termos": {
+     "execucoes": 2,
+     "ok": 0,
+     "falhas": 0,
+     "paradas": 0
+    },
+    "metricas-conteudo": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 581.7
+    },
+    "metricas-conteudo-games": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 314.2
+    }
+   },
+   "publicados": {
+    "games": 6
+   },
+   "afiliados": {
+    "links": 838,
+    "envios": {
+     "whatsapp": 167,
+     "instagram": 1
+    }
+   }
   }
  },
  "views": {
@@ -3083,7 +3507,13 @@
     "nome": "lucas montano",
     "views": 143,
     "videos": 2,
-    "views_por_hora_mediana": 0.01
+    "views_por_hora_mediana": 0.0
+   },
+   {
+    "nome": "golpe da votação no WhatsApp",
+    "views": 140,
+    "videos": 7,
+    "views_por_hora_mediana": 0.0
    },
    {
     "nome": "mano deyvin",
@@ -3095,12 +3525,6 @@
     "nome": "Jensen Huang volta à Nvidia",
     "views": 119,
     "videos": 3,
-    "views_por_hora_mediana": 0.0
-   },
-   {
-    "nome": "(sem ficha)",
-    "views": 108,
-    "videos": 12,
     "views_por_hora_mediana": 0.0
    },
    {
@@ -3128,15 +3552,15 @@
     "views_por_hora_mediana": 0.0
    },
    {
-    "nome": "golpe da votação no WhatsApp",
-    "views": 77,
-    "videos": 6,
-    "views_por_hora_mediana": 0.0
-   },
-   {
     "nome": "novidades de tecnologia da semana",
     "views": 49,
     "videos": 3,
+    "views_por_hora_mediana": 0.0
+   },
+   {
+    "nome": "(sem ficha)",
+    "views": 45,
+    "videos": 11,
     "views_por_hora_mediana": 0.0
    }
   ],
@@ -3184,12 +3608,6 @@
     "views_por_hora_mediana": 0.0
    },
    {
-    "nome": "(sem)",
-    "views": 108,
-    "videos": 12,
-    "views_por_hora_mediana": 0.0
-   },
-   {
     "nome": "Cortes do Flow [OFICIAL]",
     "views": 99,
     "videos": 2,
@@ -3214,21 +3632,27 @@
     "views_por_hora_mediana": 0.0
    },
    {
+    "nome": "Bruno Siqueira - Simplificando Celular",
+    "views": 63,
+    "videos": 1,
+    "views_por_hora_mediana": 0.0
+   },
+   {
     "nome": "CNN Brasil",
     "views": 47,
     "videos": 1,
     "views_por_hora_mediana": 0.0
    },
    {
-    "nome": "Shenz Technology",
-    "views": 42,
-    "videos": 2,
+    "nome": "(sem)",
+    "views": 45,
+    "videos": 11,
     "views_por_hora_mediana": 0.0
    },
    {
-    "nome": "Hiper Tutoriais",
-    "views": 40,
-    "videos": 1,
+    "nome": "Shenz Technology",
+    "views": 42,
+    "videos": 2,
     "views_por_hora_mediana": 0.0
    }
   ],
@@ -3296,6 +3720,10 @@
    {
     "dia": "2026-12-22",
     "views_ganhas": 13
+   },
+   {
+    "dia": "2026-12-23",
+    "views_ganhas": 0
    }
   ]
  },
