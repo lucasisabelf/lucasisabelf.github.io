@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado_em": "2026-12-24T04:31:57-03:00",
+ "atualizado_em": "2026-12-25T04:32:15-03:00",
  "dias": {
   "2026-11-14": {
    "workflows": {},
@@ -3467,11 +3467,443 @@
      "instagram": 1
     }
    }
+  },
+  "2026-12-24": {
+   "workflows": {
+    "afiliadosos-pedidos-sb": {
+     "execucoes": 284,
+     "ok": 284,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 11.1
+    },
+    "afiliadosos-pedidos": {
+     "execucoes": 284,
+     "ok": 240,
+     "falhas": 0,
+     "paradas": 44,
+     "duracao_mediana_s": 40.5
+    },
+    "ci-varredura": {
+     "execucoes": 142,
+     "ok": 141,
+     "falhas": 1,
+     "paradas": 0,
+     "duracao_mediana_s": 21.3
+    },
+    "media-auto-aprovar": {
+     "execucoes": 285,
+     "ok": 263,
+     "falhas": 22,
+     "paradas": 0,
+     "duracao_mediana_s": 14.0
+    },
+    "mediaos-nichos": {
+     "execucoes": 95,
+     "ok": 88,
+     "falhas": 7,
+     "paradas": 0,
+     "duracao_mediana_s": 7.9
+    },
+    "mediaos-termos": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 169.7
+    },
+    "ml-chrome-consumir": {
+     "execucoes": 286,
+     "ok": 286,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.1
+    },
+    "ml-chrome-drive": {
+     "execucoes": 286,
+     "ok": 286,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.1
+    },
+    "ml-chrome-supabase": {
+     "execucoes": 286,
+     "ok": 286,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.1
+    },
+    "ml-curadoria-consumir": {
+     "execucoes": 286,
+     "ok": 286,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.2
+    },
+    "ponte-supabase": {
+     "execucoes": 284,
+     "ok": 281,
+     "falhas": 0,
+     "paradas": 2,
+     "duracao_mediana_s": 57.7
+    },
+    "preparar-publicacao": {
+     "execucoes": 860,
+     "ok": 814,
+     "falhas": 44,
+     "paradas": 2,
+     "duracao_mediana_s": 1.8
+    },
+    "bob-plantao": {
+     "execucoes": 339,
+     "ok": 336,
+     "falhas": 3,
+     "paradas": 0,
+     "duracao_mediana_s": 9.1
+    },
+    "mediaos-jornada": {
+     "execucoes": 336,
+     "ok": 336,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 1.7
+    },
+    "entregar-avisos": {
+     "execucoes": 55,
+     "ok": 55,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.0
+    },
+    "mediaos-nicho": {
+     "execucoes": 246,
+     "ok": 237,
+     "falhas": 9,
+     "paradas": 0,
+     "duracao_mediana_s": 1.8
+    },
+    "mediaos-jornada-games": {
+     "execucoes": 485,
+     "ok": 485,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 1.7
+    },
+    "aquisicao-laboratorio": {
+     "execucoes": 44,
+     "ok": 38,
+     "falhas": 6,
+     "paradas": 0,
+     "duracao_mediana_s": 121.3
+    },
+    "mediaos-corte-armazem": {
+     "execucoes": 33,
+     "ok": 32,
+     "falhas": 1,
+     "paradas": 0,
+     "duracao_mediana_s": 452.4
+    },
+    "mediaos-legenda-ia": {
+     "execucoes": 32,
+     "ok": 28,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 30.4
+    },
+    "rotina-identidade-ativa": {
+     "execucoes": 6,
+     "ok": 6,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 2.4
+    },
+    "mediaos-descoberta": {
+     "execucoes": 128,
+     "ok": 128,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 12.2
+    },
+    "limpeza-prontos": {
+     "execucoes": 24,
+     "ok": 19,
+     "falhas": 5,
+     "paradas": 0,
+     "duracao_mediana_s": 69.5
+    },
+    "afiliadosos-termos": {
+     "execucoes": 3,
+     "ok": 0,
+     "falhas": 0,
+     "paradas": 0
+    },
+    "debate-baixar": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 702.9
+    },
+    "youtube-publicar-aprovados": {
+     "execucoes": 6,
+     "ok": 0,
+     "falhas": 6,
+     "paradas": 0
+    },
+    "youtube-publicar-aprovados-games": {
+     "execucoes": 6,
+     "ok": 6,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 56.4
+    },
+    "metricas-site": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 138.7
+    },
+    "mediaos-fabrica-trilhas": {
+     "execucoes": 2,
+     "ok": 2,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 46.8
+    },
+    "mediaos-trilha": {
+     "execucoes": 4,
+     "ok": 4,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 4.2
+    },
+    "afiliadosos-curar-nichos": {
+     "execucoes": 2,
+     "ok": 2,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 8328.8
+    },
+    "afiliadosos-curar": {
+     "execucoes": 8,
+     "ok": 6,
+     "falhas": 2,
+     "paradas": 0,
+     "duracao_mediana_s": 369.4
+    },
+    "carteira-investimentos": {
+     "execucoes": 16,
+     "ok": 16,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 61.5
+    },
+    "rotina-resumo-diario": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 62.2
+    },
+    "afiliadosos-condominio-pedidos-entregar": {
+     "execucoes": 840,
+     "ok": 840,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 7.1
+    },
+    "afiliadosos-publicar-grupos": {
+     "execucoes": 168,
+     "ok": 168,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 15.2
+    },
+    "afiliadosos-instagram-stories": {
+     "execucoes": 89,
+     "ok": 89,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 1.0
+    },
+    "afiliadosos-vitrine": {
+     "execucoes": 7,
+     "ok": 7,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 34.1
+    },
+    "rotina-saude-esteiras": {
+     "execucoes": 4,
+     "ok": 4,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 14.2
+    },
+    "afiliadosos-condominio-pedidos": {
+     "execucoes": 79,
+     "ok": 79,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.9
+    },
+    "afiliadosos-condominio": {
+     "execucoes": 60,
+     "ok": 60,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 20.2
+    },
+    "afiliadosos-reels": {
+     "execucoes": 8,
+     "ok": 8,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 1.1
+    },
+    "afiliadosos-instagram-engajamento": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 4.1
+    },
+    "afiliadosos-instagram-status": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 31.2
+    },
+    "afiliadosos-instagram-celular": {
+     "execucoes": 12,
+     "ok": 12,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 11.3
+    },
+    "liga-do-caos-video-do-dia": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 7.8
+    },
+    "rotina-vigia-riscos": {
+     "execucoes": 2,
+     "ok": 2,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 2.7
+    },
+    "celular-contas": {
+     "execucoes": 7,
+     "ok": 7,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 6.7
+    },
+    "afiliadosos-pedido-agora": {
+     "execucoes": 2,
+     "ok": 2,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 0.3
+    },
+    "afiliadosos-pedido-chrome": {
+     "execucoes": 4,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 99.8
+    },
+    "bob-caderno": {
+     "execucoes": 2,
+     "ok": 2,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 15.9
+    },
+    "afiliadosos-instagram": {
+     "execucoes": 7,
+     "ok": 7,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 1.3
+    },
+    "bob-proativo-rodada": {
+     "execucoes": 29,
+     "ok": 29,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 6.3
+    },
+    "mercado-fiis": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 81.6
+    },
+    "mercado-acoes": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 2061.6
+    },
+    "carteira-site": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 322.6
+    },
+    "debate-buscar": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 508.7
+    },
+    "afiliadosos-termos-nichos": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 9082.3
+    },
+    "metricas-conteudo": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 353.4
+    },
+    "metricas-conteudo-games": {
+     "execucoes": 1,
+     "ok": 1,
+     "falhas": 0,
+     "paradas": 0,
+     "duracao_mediana_s": 352.6
+    }
+   },
+   "publicados": {
+    "games": 6
+   },
+   "afiliados": {
+    "links": 840,
+    "envios": {
+     "whatsapp": 168,
+     "instagram": 1
+    }
+   }
   }
  },
  "views": {
-  "videos": 76,
-  "views_total": 4323,
+  "videos": 78,
+  "views_total": 4326,
   "por_termo": [
    {
     "nome": "golpe Facebook Marketplace anúncio clonado",
@@ -3487,7 +3919,7 @@
    },
    {
     "nome": "Lucas Montano modelos de linguagem",
-    "views": 329,
+    "views": 330,
     "videos": 9,
     "views_por_hora_mediana": 0.0
    },
@@ -3559,8 +3991,8 @@
    },
    {
     "nome": "(sem ficha)",
-    "views": 45,
-    "videos": 11,
+    "views": 47,
+    "videos": 13,
     "views_por_hora_mediana": 0.0
    }
   ],
@@ -3579,7 +4011,7 @@
    },
    {
     "nome": "Lucas Montano",
-    "views": 472,
+    "views": 473,
     "videos": 11,
     "views_por_hora_mediana": 0.0
    },
@@ -3638,15 +4070,15 @@
     "views_por_hora_mediana": 0.0
    },
    {
-    "nome": "CNN Brasil",
+    "nome": "(sem)",
     "views": 47,
-    "videos": 1,
+    "videos": 13,
     "views_por_hora_mediana": 0.0
    },
    {
-    "nome": "(sem)",
-    "views": 45,
-    "videos": 11,
+    "nome": "CNN Brasil",
+    "views": 47,
+    "videos": 1,
     "views_por_hora_mediana": 0.0
    },
    {
@@ -3724,6 +4156,10 @@
    {
     "dia": "2026-12-23",
     "views_ganhas": 0
+   },
+   {
+    "dia": "2026-12-24",
+    "views_ganhas": 3
    }
   ]
  },
