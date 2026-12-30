@@ -67,14 +67,13 @@
         .ponto { display: inline-block; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
 
         .cabecalho { position: sticky; top: 0; z-index: 50; height: 78px; border-bottom: 1px solid var(--border); background: color-mix(in oklab, var(--bg) 96%, transparent); backdrop-filter: blur(16px); }
-        .cabecalho > div { display: flex; align-items: center; gap: 38px; max-width: 1440px; height: 100%; margin: auto; padding: 0 40px; }
+        .cabecalho > div { display: flex; align-items: center; gap: 30px; max-width: 1440px; height: 100%; margin: auto; padding: 0 40px; }
         .marca { display: flex; flex-shrink: 0; align-items: center; gap: 11px; font-size: 17px; font-weight: 700; }
         .marca-icone { display: inline-flex; align-items: center; justify-content: center; width: 35px; height: 35px; border: 1px solid color-mix(in oklab, var(--primary) 30%, transparent); border-radius: 8px; background: color-mix(in oklab, var(--primary) 10%, transparent); color: var(--primary); }
         .marca small { display: block; margin-top: 1px; color: var(--muted); font: 11px/14px var(--mono); }
         .navegacao { display: flex; gap: 6px; }
         .navegacao a { display: inline-flex; align-items: center; height: 36px; padding-inline: 12px; border-radius: 6px; color: var(--muted); font-size: 12px; font-weight: 500; }
         .navegacao a:hover { background: var(--secondary); color: var(--text); }
-        .navegacao a[aria-current] { color: var(--text); }
         .cabecalho-direita { display: flex; align-items: center; gap: 18px; margin-left: auto; }
         .busca-topo { display: flex; align-items: center; gap: 8px; color: var(--muted); }
         .busca-topo input { width: 130px; padding: 6px 0; border: 0; background: none; font-size: 11px; }
@@ -186,13 +185,14 @@
             .com-menu .navegacao.aberta { display: grid; grid-template-columns: repeat(3, 1fr); }
             html:not(.com-menu) .abertura { margin-top: 70px; }
             .abertura { height: 530px; }
-            .arte { top: 60px; right: -170px; width: 460px; height: 400px; opacity: .22; }
-            .abertura h1 { font-size: 32px; }
+            .arte { display: none; }
+            .abertura-texto { padding-top: 8px; }
+            .abertura h1 { font-size: 28px; line-height: 40px; }
             .abertura .rotulo { margin-bottom: 16px; }
             .chamada { font-size: 17px; }
             .texto { max-width: 350px; }
             .acoes { flex-direction: column; align-items: flex-start; gap: 9px; }
-            .acoes .botao { height: 40px; padding-inline: 14px; }
+            .acoes .botao { height: 36px; padding-inline: 12px; }
             .resumo { flex-wrap: wrap; gap: 9px; max-width: 340px; margin-top: 20px; }
             .resumo > span:last-child { width: 100%; margin-top: 5px; }
             .resumo > i:nth-of-type(2) { display: none; }
@@ -201,7 +201,8 @@
             .contagem { display: none; }
             .abas button { height: 44px; }
             .busca { height: 44px; }
-            .busca input { font-size: 16px; }
+            .busca input { height: 20px; font-size: 16px; line-height: 20px; } /* 16px: o iPhone não amplia a página ao digitar */
+            .busca input::placeholder { font-size: 11px; }
             .abrir { min-height: 44px; }
             .cartao h3 { font-size: 18px; }
             .cartao .atalhos { line-height: 2.4; }
@@ -224,7 +225,7 @@
     <!-- Ícones: Lucide (licença ISC, © Lucide Contributors; partes Feather, MIT, © Cole Bemis). -->
     <header class="cabecalho">
         <div>
-            <a class="marca" href="./index.html"><span class="marca-icone"><svg class="i" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span><span>TechEcode<small>SOLUÇÕES EM AUTOMAÇÃO</small></span></a>
+            <a class="marca" href="./index.html"><span class="marca-icone"><svg class="i" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span><span>TechEcode<small>AUTOMAÇÃO</small></span></a>
             <nav class="navegacao" id="navegacao" aria-label="Navegação principal">
                 <a href="./index.html" aria-current="page">Início</a>
                 <a href="./carteira/index.html">Carteira</a>
@@ -292,7 +293,7 @@
                     <div class="cartao-topo"><span class="cartao-icone tom-ia2"><svg class="i" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg></span><span class="situacao">Página pública</span></div>
                     <div class="dominio">Inteligência artificial</div>
                     <h3>Pesquisador de mercado</h3>
-                    <p>Um segundo cérebro, que vive dois dias por dia: pesquisa o mercado em volta dos workflows da Techcode, sugere melhorias e nasceu com a base de conhecimento da empresa.</p>
+                    <p>Um segundo cérebro, vizinho do primeiro: pesquisa o mercado em volta dos workflows da Techcode, sugere melhorias e nasceu com a base de conhecimento da empresa.</p>
                     <p class="atalhos">Ir direto: <a href="./cerebro-mercado/index.html#pesquisa">Pesquisas</a> · <a href="./cerebro-mercado/index.html#cerebro">Neurônios</a></p>
                     <div class="cartao-pe"><span class="numero">04 / TECHECODE</span><a class="abrir" href="./cerebro-mercado/index.html">Abrir o Pesquisador<svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
                 </article>
