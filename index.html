@@ -179,6 +179,7 @@
             .cabecalho > div { padding-inline: 18px; }
             .marca { font-size: 15px; }
             .com-menu .botao-menu { display: grid; }
+            .botao-menu .i { width: 16px; height: 16px; }
             .navegacao { position: absolute; top: 65px; left: 0; right: 0; padding: 14px 18px; overflow-x: auto; border-bottom: 1px solid var(--border); background: var(--bg); }
             .navegacao a { flex: none; height: 44px; }
             .com-menu .navegacao { display: none; }
@@ -199,8 +200,6 @@
             .catalogo-topo h2 { font-size: 23px; }
             .catalogo-topo p { max-width: 260px; font-size: 11px; line-height: 1.8; }
             .contagem { display: none; }
-            .abas button { height: 44px; }
-            .busca { height: 44px; }
             .busca input { height: 20px; font-size: 16px; line-height: 20px; } /* 16px: o iPhone não amplia a página ao digitar */
             .busca input::placeholder { font-size: 11px; }
             .abrir { min-height: 44px; }
@@ -211,7 +210,8 @@
             .partes > div { flex: 1; padding-left: 10px; }
             .partes strong { font-size: 12px; }
             .sobre { grid-template-columns: 1fr; gap: 14px; }
-            .rodape { flex-direction: column; align-items: flex-start; }
+            .rodape { min-height: 70px; padding-block: 0; gap: 8px; }
+            .rodape > span:first-child { flex: none; }
         }
         @media (max-width: 560px) { .grade { grid-template-columns: minmax(0, 1fr); } .cartao-topo { margin-bottom: 17px; } }
         @media (prefers-reduced-motion: no-preference) {
@@ -262,7 +262,7 @@
                 <span class="contagem"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg><span id="contagem" role="status">5 de 5 páginas</span></span>
             </div>
             <div id="filtros" hidden>
-                <div class="abas" role="group" aria-label="Assuntos"><button type="button" data-filtro="" aria-pressed="true"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Todas as páginas</button><button type="button" data-filtro="financas" aria-pressed="false">Finanças</button><button type="button" data-filtro="carreira" aria-pressed="false">Educação e carreira</button><button type="button" data-filtro="ia" aria-pressed="false">Inteligência artificial</button><button type="button" data-filtro="operacao" aria-pressed="false">Operação</button></div>
+                <div class="abas" role="group" aria-label="Assuntos"><button type="button" data-filtro="" aria-pressed="true"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Todas as páginas</button><button type="button" data-filtro="financas" aria-pressed="false">Finanças</button><button type="button" data-filtro="carreira" aria-pressed="false">Educação e carreira</button><button type="button" data-filtro="ia" aria-pressed="false">Inteligência artificial</button><button type="button" data-filtro="operacao" aria-pressed="false">Operação</button></div>
                 <label class="busca"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="busca" type="search" placeholder="Busque por página, finalidade ou assunto..." aria-label="Buscar no catálogo" autocomplete="off"></label>
             </div>
             <div class="grade" id="grade">
