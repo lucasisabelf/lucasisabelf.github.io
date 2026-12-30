@@ -1,0 +1,454 @@
+{
+ "contrato": "painel-afiliados/v1",
+ "publico": true,
+ "exemplo": false,
+ "atualizado_em": "2026-12-30T10:46:08-03:00",
+ "sem_leitura": [],
+ "numeros": {
+  "aprovadas": 438,
+  "na_fila": 0,
+  "novas_7d": 133,
+  "pedidos_atendidos": 45
+ },
+ "movimento": [
+  {
+   "id": "R-178",
+   "tipo": "rodada",
+   "titulo": "Beleza e cuidados pessoais",
+   "quando": "2026-12-30T06:00:26-03:00",
+   "estado": "concluida",
+   "minutos": 4,
+   "novas": 5,
+   "tentativas": null
+  },
+  {
+   "id": "R-179",
+   "tipo": "rodada",
+   "titulo": "Pet",
+   "quando": "2026-12-30T06:00:26-03:00",
+   "estado": "concluida",
+   "minutos": 19,
+   "novas": 5,
+   "tentativas": null
+  },
+  {
+   "id": "R-180",
+   "tipo": "rodada",
+   "titulo": "Tecnologia",
+   "quando": "2026-12-30T06:00:26-03:00",
+   "estado": "concluida",
+   "minutos": 14,
+   "novas": 3,
+   "tentativas": null
+  },
+  {
+   "id": "R-172",
+   "tipo": "rodada",
+   "titulo": "Beleza e cuidados pessoais",
+   "quando": "2026-12-29T18:01:00-03:00",
+   "estado": "concluida",
+   "minutos": 5,
+   "novas": 5,
+   "tentativas": null
+  },
+  {
+   "id": "R-173",
+   "tipo": "rodada",
+   "titulo": "Pet",
+   "quando": "2026-12-29T18:01:00-03:00",
+   "estado": "concluida",
+   "minutos": 11,
+   "novas": 5,
+   "tentativas": null
+  },
+  {
+   "id": "R-174",
+   "tipo": "rodada",
+   "titulo": "Tecnologia",
+   "quando": "2026-12-29T18:01:00-03:00",
+   "estado": "concluida",
+   "minutos": 16,
+   "novas": 5,
+   "tentativas": null
+  },
+  {
+   "id": "R-166",
+   "tipo": "rodada",
+   "titulo": "Beleza e cuidados pessoais",
+   "quando": "2026-12-29T11:06:10-03:00",
+   "estado": "concluida",
+   "minutos": 10,
+   "novas": 5,
+   "tentativas": null
+  },
+  {
+   "id": "R-167",
+   "tipo": "rodada",
+   "titulo": "Pet",
+   "quando": "2026-12-29T11:06:10-03:00",
+   "estado": "concluida",
+   "minutos": 16,
+   "novas": 5,
+   "tentativas": null
+  },
+  {
+   "id": "R-168",
+   "tipo": "rodada",
+   "titulo": "Tecnologia",
+   "quando": "2026-12-29T11:06:10-03:00",
+   "estado": "concluida",
+   "minutos": 22,
+   "novas": 5,
+   "tentativas": null
+  },
+  {
+   "id": "R-160",
+   "tipo": "rodada",
+   "titulo": "Beleza e cuidados pessoais",
+   "quando": "2026-12-26T06:00:28-03:00",
+   "estado": "concluida",
+   "minutos": 5,
+   "novas": 5,
+   "tentativas": null
+  },
+  {
+   "id": "R-161",
+   "tipo": "rodada",
+   "titulo": "Pet",
+   "quando": "2026-12-26T06:00:28-03:00",
+   "estado": "concluida",
+   "minutos": 10,
+   "novas": 5,
+   "tentativas": null
+  }
+ ],
+ "nichos": [
+  {
+   "nome": "Pet",
+   "estado": "em-dia",
+   "rodadas": 28,
+   "termos": null,
+   "aprovadas": 168,
+   "ultima": "2026-12-30T06:19:25-03:00"
+  },
+  {
+   "nome": "Tecnologia",
+   "estado": "em-dia",
+   "rodadas": 29,
+   "termos": null,
+   "aprovadas": 166,
+   "ultima": "2026-12-30T06:14:44-03:00"
+  },
+  {
+   "nome": "Beleza e cuidados pessoais",
+   "estado": "em-dia",
+   "rodadas": 21,
+   "termos": null,
+   "aprovadas": 104,
+   "ultima": "2026-12-30T06:04:46-03:00"
+  }
+ ],
+ "ofertas": [
+  {
+   "nicho": "Pet",
+   "titulo": "Petisco Cremoso Wanpy churu de Frango para Gatos de Todas as Idades 350 g 25unid",
+   "preco": 57.99,
+   "preco_de": 185.98,
+   "desconto_pct": 68.8,
+   "nota": 4.9,
+   "quando": "2026-12-30T06:19:25-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Pet",
+   "titulo": "Petisco Cremoso Wanpy Creamy Atum E Salmão Gatos 40x14g 560g",
+   "preco": 89.99,
+   "preco_de": 259.98,
+   "desconto_pct": 65.4,
+   "nota": 5,
+   "quando": "2026-12-30T06:19:25-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Pet",
+   "titulo": "Petisco Gato Cremoso Nutrisco Com Sabores Variados 6 Unidades de 56g",
+   "preco": 69.26,
+   "preco_de": 197.9,
+   "desconto_pct": 65,
+   "nota": 4.9,
+   "quando": "2026-12-30T06:19:25-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Pet",
+   "titulo": "Kit 25 Petisco Cremoso Wanpy Para Gatos Atum 14g",
+   "preco": 57.99,
+   "preco_de": 123.98,
+   "desconto_pct": 53.2,
+   "nota": 4.4,
+   "quando": "2026-12-30T06:19:25-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Pet",
+   "titulo": "Petisco Churu Atum Para Gatos Inaba Cremoso e Nutritivo 4 Tubos",
+   "preco": 27.9,
+   "preco_de": 46.5,
+   "desconto_pct": 40,
+   "nota": 4.9,
+   "quando": "2026-12-30T06:19:25-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Tecnologia",
+   "titulo": "Carregador Portátil 20000mah Turbo 20w Com Display",
+   "preco": 77.43,
+   "preco_de": 175.99,
+   "desconto_pct": 56,
+   "nota": 4.8,
+   "quando": "2026-12-30T06:14:44-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Tecnologia",
+   "titulo": "Carregador Portátil Power Bank Turbo i2GO 20000mah 20w Com Display Digital",
+   "preco": 169.9,
+   "preco_de": 329.9,
+   "desconto_pct": 48.5,
+   "nota": 4.9,
+   "quando": "2026-12-30T06:14:44-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Tecnologia",
+   "titulo": "Power Bank Skaiky 20000mAh 22.5W Carregador Bateria Portátil Turbo Carga Rápida 4 Cabos Embutidos Display LED iPhone Android 2 BANK-31 Preto",
+   "preco": 139.99,
+   "preco_de": 259.99,
+   "desconto_pct": 46.2,
+   "nota": 5,
+   "quando": "2026-12-30T06:14:44-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Tecnologia",
+   "titulo": "Power Bank Portátil JOYECOMM JOY-999 de 60.000mAh para Notebook e Celular Turbo",
+   "preco": 319,
+   "preco_de": 557.14,
+   "desconto_pct": 42.7,
+   "nota": 4.9,
+   "quando": "2026-12-30T06:14:44-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Tecnologia",
+   "titulo": "Power Bank 20000mah Portátil Cabo Embutido Rápida 22.5w Cor Branco",
+   "preco": 130.54,
+   "preco_de": 214,
+   "desconto_pct": 39,
+   "nota": 4.8,
+   "quando": "2026-12-30T06:14:44-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Beleza e cuidados pessoais",
+   "titulo": "Esmalte Unha Gel Polygel Manicure Pedicure Bmed Preto 39 15ml",
+   "preco": 19,
+   "preco_de": 39.9,
+   "desconto_pct": 52.4,
+   "nota": 4.7,
+   "quando": "2026-12-30T06:04:46-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Beleza e cuidados pessoais",
+   "titulo": "Esmalte Em Gel X&d Premium 15ml Alta Pigmentação XD21",
+   "preco": 19.79,
+   "preco_de": 39.99,
+   "desconto_pct": 50.5,
+   "nota": 4.7,
+   "quando": "2026-12-30T06:04:46-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Beleza e cuidados pessoais",
+   "titulo": "Esmalte Em Gel X&d Premium 15ml Alta Pigmentação XD02",
+   "preco": 19.99,
+   "preco_de": 39.39,
+   "desconto_pct": 49.3,
+   "nota": 4.7,
+   "quando": "2026-12-30T06:04:46-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Beleza e cuidados pessoais",
+   "titulo": "Esmalte Em Gel X&d Premium 15ml Alta Pigmentação XD04",
+   "preco": 19.99,
+   "preco_de": 39.39,
+   "desconto_pct": 49.3,
+   "nota": 4.7,
+   "quando": "2026-12-30T06:04:46-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Beleza e cuidados pessoais",
+   "titulo": "Esmalte Em Gel X&d Premium 15ml Alta Pigmentação XD38",
+   "preco": 19.99,
+   "preco_de": 39.39,
+   "desconto_pct": 49.3,
+   "nota": 4.7,
+   "quando": "2026-12-30T06:04:46-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Tecnologia",
+   "titulo": "Suporte Duplo Braço Articulado Fixa Mesa Vesa Para Monitores",
+   "preco": 105,
+   "preco_de": 299,
+   "desconto_pct": 64.9,
+   "nota": 4.9,
+   "quando": "2026-12-29T18:17:12-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Tecnologia",
+   "titulo": "suporte monitor portatil Articulável 360° Para Pedestal Mesa Tablet iPad Pedestal Dobrável Articulado 4.7-17.3 Polegadas",
+   "preco": 129.46,
+   "preco_de": 299,
+   "desconto_pct": 56.7,
+   "nota": 5,
+   "quando": "2026-12-29T18:17:12-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Tecnologia",
+   "titulo": "Suporte Para Monitor de Mesa Articulado Dion Para Telas de 13\" a 27\" com Rotação 360° e Fixação Por Morsa",
+   "preco": 59.17,
+   "preco_de": 133,
+   "desconto_pct": 55.5,
+   "nota": 4.6,
+   "quando": "2026-12-29T18:17:12-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Tecnologia",
+   "titulo": "Suporte Para Monitor Ergonômico De 13 A 27 Brasforma Bm810 C Cor Preto",
+   "preco": 77.57,
+   "preco_de": 161.61,
+   "desconto_pct": 52,
+   "nota": 4.8,
+   "quando": "2026-12-29T18:17:12-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Tecnologia",
+   "titulo": "Suporte de Monitor braço articulado duplo ajustável Preto WK-MSP2",
+   "preco": 237.55,
+   "preco_de": 449.99,
+   "desconto_pct": 47.2,
+   "nota": 4.9,
+   "quando": "2026-12-29T18:17:12-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Pet",
+   "titulo": "Arranhador Gato Papelão Protetor Sofá Unhas Cama Antistress",
+   "preco": 19,
+   "preco_de": 34.99,
+   "desconto_pct": 45.7,
+   "nota": 4.6,
+   "quando": "2026-12-29T18:11:51-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Pet",
+   "titulo": "Kit 2x Arranhador Gato Papelão Protetor Sofá Contra Estresse",
+   "preco": 29.99,
+   "preco_de": 54.99,
+   "desconto_pct": 45.5,
+   "nota": 4.4,
+   "quando": "2026-12-29T18:11:51-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Pet",
+   "titulo": "Arranhador de Papelão para Gatos 42x24x5cm Horizontal Plano Brinquedo Antiestresse para Afiar Unhas Proteger Sofá Móveis Cortinas Ondulapel",
+   "preco": 22.9,
+   "preco_de": 39.9,
+   "desconto_pct": 42.6,
+   "nota": 4.9,
+   "quando": "2026-12-29T18:11:51-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Pet",
+   "titulo": "Arranhador De Papelão Para Gatos Brinquedo Antiestresse Pet",
+   "preco": 22.9,
+   "preco_de": 39.9,
+   "desconto_pct": 42.6,
+   "nota": 4.9,
+   "quando": "2026-12-29T18:11:51-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Pet",
+   "titulo": "Arranhador Dupla Face Papelão Antiestresse Pet Gato Ao Cubo Preto",
+   "preco": 20.89,
+   "preco_de": 33.24,
+   "desconto_pct": 37.2,
+   "nota": 4.6,
+   "quando": "2026-12-29T18:11:51-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Beleza e cuidados pessoais",
+   "titulo": "Hidrabene Protetor facial Solar FPS 70 Toque Seco Antissinais Clareia a pele 50g",
+   "preco": 28.11,
+   "preco_de": 59.9,
+   "desconto_pct": 53.1,
+   "nota": 4.8,
+   "quando": "2026-12-29T18:06:25-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Beleza e cuidados pessoais",
+   "titulo": "Protetor Solar Facial Needs Solar FPS 70 Controle de Oleosidade Toque Seco 40g",
+   "preco": 45.99,
+   "preco_de": 75.9,
+   "desconto_pct": 39.4,
+   "nota": 4.9,
+   "quando": "2026-12-29T18:06:25-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Beleza e cuidados pessoais",
+   "titulo": "Protetor Solar Facial Anti-idade Fps50 Sem Cor 40g La Roche-Posay",
+   "preco": 104.71,
+   "preco_de": 153.9,
+   "desconto_pct": 32,
+   "nota": 4.9,
+   "quando": "2026-12-29T18:06:25-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Beleza e cuidados pessoais",
+   "titulo": "Protetor Solar Facial Com Cor Universal Antioleosidade Darrow Actine FPS60, 40g",
+   "preco": 54.21,
+   "preco_de": 78.99,
+   "desconto_pct": 31.4,
+   "nota": 4.8,
+   "quando": "2026-12-29T18:06:25-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Beleza e cuidados pessoais",
+   "titulo": "Protetor Solar Facial Antioleosidade Darrow Actine FPS60 Sem Cor, 40g",
+   "preco": 54.6,
+   "preco_de": 78.99,
+   "desconto_pct": 30.9,
+   "nota": 4.8,
+   "quando": "2026-12-29T18:06:25-03:00",
+   "com_link": true
+  }
+ ],
+ "fluxos": null
+}
