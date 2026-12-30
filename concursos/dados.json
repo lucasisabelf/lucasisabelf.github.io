@@ -1,12 +1,14 @@
 {
- "atualizado_em": "2026-12-30T13:08:52+00:00",
- "cargos": 342,
- "confirmados": 314,
+ "atualizado_em": "2026-12-30T15:18:14+00:00",
+ "cargos": 373,
+ "confirmados": 345,
  "editais": [
   {
    "id": "94469",
    "titulo": "Prefeitura Municipal de Jandira – SP",
    "uf": "SP",
+   "fonte_nome": null,
+   "publicado_em": null,
    "artigo": "https://www.acheconcursos.com.br/concursos-sao-paulo/concurso-jandira-sp-2026-prefeitura-editais-1380-vagas-94469",
    "pdf": "https://www.acheconcursos.com.br/imagens/anexo/65249/edital-jandira-sp-01.pdf",
    "oficiais": [
@@ -1201,6 +1203,8 @@
    "id": "93944",
    "titulo": "Tribunal de Justiça de Santa Catarina",
    "uf": "SC",
+   "fonte_nome": null,
+   "publicado_em": null,
    "artigo": "https://www.acheconcursos.com.br/concursos-santa-catarina/concurso-tjsc-2026-edital-para-juiz-93944",
    "pdf": "https://www.acheconcursos.com.br/imagens/anexo/64774/edital.pdf",
    "oficiais": [
@@ -1257,6 +1261,8 @@
    "id": "94418",
    "titulo": "Polícia Militar do Estado de São Paulo – Diretoria de Pessoal",
    "uf": "SP",
+   "fonte_nome": null,
+   "publicado_em": null,
    "artigo": "https://www.acheconcursos.com.br/concursos-sao-paulo/concurso-pmsp-2026-2027-edital-inscricao-soldado-94418",
    "pdf": "https://www.acheconcursos.com.br/imagens/anexo/65091/edital-concurso-pm-sp-4-321-2026-soldado.pdf",
    "oficiais": [
@@ -1309,6 +1315,8 @@
    "id": "94582",
    "titulo": "Instituto Federal de Educação, Ciência e Tecnologia Farroupilha (IFFar)",
    "uf": "RS",
+   "fonte_nome": null,
+   "publicado_em": null,
    "artigo": "https://www.acheconcursos.com.br/concursos-rio-grande-do-sul/concurso-iffar-rs-2026-sai-edital-para-tecnicos-administrativos-94582",
    "pdf": "https://www.acheconcursos.com.br/imagens/anexo/65199/edital-iffar-rs-406-2026.pdf",
    "oficiais": [
@@ -1384,6 +1392,8 @@
    "id": "94760",
    "titulo": "Município de Cravinhos – SP",
    "uf": "SP",
+   "fonte_nome": null,
+   "publicado_em": null,
    "artigo": "https://www.acheconcursos.com.br/concursos-sao-paulo/prefeitura-de-cravinhos-sp-abre-vagas-para-professor-94760",
    "pdf": "https://www.acheconcursos.com.br/imagens/anexo/65319/edital.pdf",
    "oficiais": [
@@ -1631,9 +1641,310 @@
    "datas": {}
   },
   {
+   "id": "dom-rio-de-janeiro-2026-12-15-76-1",
+   "titulo": "Companhia Municipal de Transportes Coletivos CMTC - MOBI-Rio",
+   "uf": "RJ",
+   "fonte_nome": "Diário Oficial de Rio de Janeiro",
+   "publicado_em": "2026-12-15",
+   "artigo": "https://doweb.rio.rj.gov.br/portal/edicoes/download/15049",
+   "pdf": "https://doweb.rio.rj.gov.br/portal/edicoes/download/15049",
+   "oficiais": [],
+   "orgao": "Companhia Municipal de Transportes Coletivos CMTC - MOBI-Rio",
+   "banca": "Companhia Municipal de Transportes Coletivos CMTC - MOBI-Rio (Comissão Permanente)",
+   "edital_numero": "CMTC Nº 27/2026",
+   "validade": "12 meses a contar da publicação da homologação, prorrogável uma vez por igual período",
+   "taxas": [],
+   "inscricao_inicio": "15/12/2026",
+   "inscricao_fim": "19/12/2026",
+   "inscricao_inicio_iso": "2026-12-15",
+   "inscricao_fim_iso": "2026-12-19",
+   "data_prova": "15/01/2027, 18/01/2027, 19/01/2027, 21/01/2027 e 22/01/2027 (aplicação do teste teórico/prático)",
+   "cidade_prova": null,
+   "cargos": [
+    {
+     "cargo": "AJUDANTE DE LANTERNEIRO",
+     "salario": 1739.12,
+     "vagas_ac": 1,
+     "vagas_pcd": null,
+     "carga_horaria": "220h mensais",
+     "requisitos": "Ensino Fundamental Incompleto; experiência mínima de 1 ano como ajudante ou jovem aprendiz na área de lanternagem veicular",
+     "cadastro_reserva": false,
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "APONTADOR",
+     "salario": 2287.18,
+     "vagas_ac": 5,
+     "vagas_pcd": 1,
+     "carga_horaria": "220h mensais",
+     "requisitos": "Ensino Médio Completo; experiência mínima de 1 ano em apontamento operacional, controle de frota, logística, transporte coletivo ou manutenção de veículos; conhecimento básico de informática",
+     "cadastro_reserva": false,
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "BORRACHEIRO",
+     "salario": 3176.54,
+     "vagas_ac": 1,
+     "vagas_pcd": null,
+     "carga_horaria": "220h mensais",
+     "requisitos": "Ensino Fundamental Incompleto; experiência mínima de 1 ano em movimentação e aplicação de pneus",
+     "cadastro_reserva": false,
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "ELETRICISTA VEICULAR",
+     "salario": 3025.28,
+     "vagas_ac": 10,
+     "vagas_pcd": 1,
+     "carga_horaria": "220h mensais",
+     "requisitos": "Ensino Fundamental Incompleto; 1 ano como eletricista veicular ou 2 anos como ajudante, em veículos a diesel de linha pesada",
+     "cadastro_reserva": false,
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "ENCARREGADO DE MECÂNICA",
+     "salario": 5960.63,
+     "vagas_ac": 1,
+     "vagas_pcd": null,
+     "carga_horaria": "220h mensais",
+     "requisitos": "Ensino Médio Completo; experiência conforme Anexo II (2 a 5 anos conforme atividade); curso de mecânica de manutenção e/ou elétrica veicular",
+     "cadastro_reserva": false,
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "LANTERNEIRO",
+     "salario": 3025.28,
+     "vagas_ac": 2,
+     "vagas_pcd": null,
+     "carga_horaria": "220h mensais",
+     "requisitos": "Ensino Fundamental Incompleto; 1 ano como lanterneiro veicular ou 2 anos como ajudante de lanterneiro",
+     "cadastro_reserva": false,
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "LUBRIFICADOR",
+     "salario": 2287.18,
+     "vagas_ac": 3,
+     "vagas_pcd": null,
+     "carga_horaria": "220h mensais",
+     "requisitos": "Ensino Fundamental Incompleto; experiência mínima de 1 ano como lubrificador, ajudante de lubrificação ou jovem aprendiz de oficina em veículos diesel de linha pesada",
+     "cadastro_reserva": false,
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "MANOBREIRO",
+     "salario": 3592.09,
+     "vagas_ac": 4,
+     "vagas_pcd": null,
+     "carga_horaria": "220h mensais",
+     "requisitos": "Ensino Fundamental Incompleto; 1 ano como manobreiro ou motorista de linha pesada; CNH categoria E (EAR); curso especializado para transporte coletivo de passageiros",
+     "cadastro_reserva": false,
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "MECÂNICO",
+     "salario": 3335.35,
+     "vagas_ac": 6,
+     "vagas_pcd": 1,
+     "carga_horaria": "220h mensais",
+     "requisitos": "Ensino Fundamental Incompleto; 1 ano como mecânico ou 2 anos como ajudante, em veículos a diesel de linha pesada",
+     "cadastro_reserva": false,
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "MECÂNICO ALINHADOR",
+     "salario": 3592.09,
+     "vagas_ac": 7,
+     "vagas_pcd": 1,
+     "carga_horaria": "220h mensais",
+     "requisitos": "Ensino Fundamental Incompleto; 1 ano como mecânico alinhador, borracheiro ou controlador de pneus; curso de alinhamento eletrônico à laser",
+     "cadastro_reserva": false,
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "MECÂNICO DE REFRIGERAÇÃO VEICULAR",
+     "salario": 3592.09,
+     "vagas_ac": 7,
+     "vagas_pcd": 1,
+     "carga_horaria": "220h mensais",
+     "requisitos": "Ensino Fundamental Incompleto; 1 ano como mecânico de refrigeração ou eletricista veicular a diesel de linha pesada; curso de refrigeração veicular",
+     "cadastro_reserva": false,
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "MECÂNICO SOCORRISTA",
+     "salario": 3592.09,
+     "vagas_ac": 1,
+     "vagas_pcd": null,
+     "carga_horaria": "220h mensais",
+     "requisitos": "Ensino Fundamental Incompleto; 1 ano como mecânico ou eletricista veicular de linha pesada; CNH categoria B (EAR)",
+     "cadastro_reserva": false,
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "PINTOR VEICULAR",
+     "salario": 3025.28,
+     "vagas_ac": 1,
+     "vagas_pcd": null,
+     "carga_horaria": "220h mensais",
+     "requisitos": "Ensino Fundamental Incompleto; 1 ano como pintor veicular",
+     "cadastro_reserva": false,
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    }
+   ],
+   "observacoes": [
+    "As vagas mostradas são o total por função no quadro do edital (49 ao todo) e podem incluir as reservadas a PcD.",
+    "Taxa de inscrição: não consta nas páginas recebidas (inscrição online gratuita não confirmada).",
+    "Data e cidade das provas: só consta o período de aplicação do teste teórico/prático (15/01 a 22/01/2027); cidade/local não informado.",
+    "Inscrições online de 15/12/2026 a 19/12/2026 em https://novo.mobi-rio.rio.br/processoseletivomobirio.",
+    "Carga horária: 220h mensais para todas as funções (item 6.1); vale alimentação de R$ 700,00 (o texto traz 'seiscentos e sessenta reais' por extenso, divergência), plano odontológico e auxílio transporte.",
+    "Contrato por 1 ano, prorrogável até 5 vezes. Percentual PcD de 5% (item 16.1).",
+    "Divergência: item 3.1 lista funções (ex.: MECÂNICO DE REFRIGERAÇÃO) e quadro 5.1/7 usa MECÂNICO DE REFRIGERAÇÃO VEICULAR; usei o nome do quadro de vagas.",
+    "Avaliação: análise curricular (mínimo 10 pontos) e, conforme a função, teste teórico ou prático (mínimo 70 pontos). Início do cronograma (Anexo I) não veio completo nas páginas recebidas."
+   ],
+   "registrado_em": "2026-12-30T14:46:40.339490+00:00",
+   "datas": {
+    "inscricao_inicio": "revisar",
+    "inscricao_fim": "revisar",
+    "data_prova": "revisar"
+   }
+  },
+  {
    "id": "94283",
    "titulo": "Universidade Estadual Paulista (UNESP) – Faculdade de Medicina, Câmpus de Botucatu",
    "uf": "SP",
+   "fonte_nome": null,
+   "publicado_em": null,
    "artigo": "https://www.acheconcursos.com.br/concursos-sao-paulo/unesp-realiza-novo-concurso-de-25-2-botucatu-sp-94283",
    "pdf": "https://www.acheconcursos.com.br/imagens/anexo/65010/edital.pdf",
    "oficiais": [
@@ -1694,6 +2005,8 @@
    "id": "93734",
    "titulo": "Polícia Civil de Pernambuco (SAD/PE e SDS/PE)",
    "uf": "PE",
+   "fonte_nome": null,
+   "publicado_em": null,
    "artigo": "https://www.acheconcursos.com.br/concursos-pernambuco/concurso-policia-civil-pc-pe-2026-edital-inscricao-93734",
    "pdf": "https://www.acheconcursos.com.br/imagens/anexo/64654/edital.pdf",
    "oficiais": [
@@ -1800,9 +2113,406 @@
    "datas": {}
   },
   {
+   "id": "dom-boa-vista-2026-12-11-13-1",
+   "titulo": "Prefeitura Municipal de Boa Vista - Secretaria Municipal de Assistência e Desenvolvimento Social (SEMADS)",
+   "uf": "RR",
+   "fonte_nome": "Diário Oficial de Boa Vista",
+   "publicado_em": "2026-12-11",
+   "artigo": "https://publicacoes.boavista.rr.gov.br/storage/20144/bcad2a73ae815525a717b206ee4f562c.pdf",
+   "pdf": "https://publicacoes.boavista.rr.gov.br/storage/20144/bcad2a73ae815525a717b206ee4f562c.pdf",
+   "oficiais": [],
+   "orgao": "Prefeitura Municipal de Boa Vista - Secretaria Municipal de Assistência e Desenvolvimento Social (SEMADS)",
+   "banca": "Comissão do Processo Seletivo SEMADS (Portaria nº 90/2026/GAB/RH/SEMADS)",
+   "edital_numero": "001/2026/SEMADS/PMBV",
+   "validade": "Contratação por 02 anos, prorrogável uma vez por igual período",
+   "taxas": [],
+   "inscricao_inicio": "12/12/2026",
+   "inscricao_fim": "15/12/2026",
+   "inscricao_inicio_iso": "2026-12-12",
+   "inscricao_fim_iso": "2026-12-15",
+   "data_prova": "22/01/2027 e 23/01/2027 (entrevista)",
+   "cidade_prova": null,
+   "cargos": [
+    {
+     "cargo": "Analista/Consultor Técnico",
+     "area": "Projeto Crescer",
+     "carga_horaria": "40h",
+     "salario": 3496.65,
+     "vagas_ac": 1,
+     "vagas_pcd": null,
+     "escolaridade": "Superior",
+     "requisitos": "Superior completo em Administração ou Economia; registro no órgão da área de atuação",
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "Analista/Gerente de Oficina",
+     "area": "Projeto Crescer",
+     "carga_horaria": "40h",
+     "salario": 3496.65,
+     "vagas_ac": 3,
+     "vagas_pcd": null,
+     "escolaridade": "Superior",
+     "requisitos": "Superior completo em qualquer área; registro no órgão da área (se houver conselho)",
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "Assistente Instrutor de Ofício",
+     "area": "Oficina de Panificação e Culinária / Projeto Crescer",
+     "carga_horaria": "40h",
+     "salario": 2746.46,
+     "vagas_ac": 2,
+     "vagas_pcd": null,
+     "escolaridade": "Médio",
+     "requisitos": "Ensino Médio completo; curso técnico na área e/ou experiência",
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "Assistente Instrutor de Ofício",
+     "area": "Oficina de Beleza / Projeto Crescer",
+     "carga_horaria": "40h",
+     "salario": 2746.46,
+     "vagas_ac": 1,
+     "vagas_pcd": null,
+     "escolaridade": "Médio",
+     "requisitos": "Ensino Médio completo; noções e/ou experiência na área",
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "Assistente Instrutor de Ofício",
+     "area": "Oficina de Barbearia / Projeto Crescer",
+     "carga_horaria": "40h",
+     "salario": 2746.46,
+     "vagas_ac": 1,
+     "vagas_pcd": null,
+     "escolaridade": "Médio",
+     "requisitos": "Ensino Médio completo; noções e/ou experiência na área",
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "Assistente/Instrutor de Ofício",
+     "area": "Oficina de Corte e Costura / Projeto Crescer",
+     "carga_horaria": "40h",
+     "salario": 2746.46,
+     "vagas_ac": 2,
+     "vagas_pcd": null,
+     "escolaridade": "Médio",
+     "requisitos": "Ensino Médio completo; noções e/ou experiência na área",
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "Assistente/Instrutor de Ofício",
+     "area": "Oficina de Artesanatos / Projeto Crescer",
+     "carga_horaria": "40h",
+     "salario": 2746.46,
+     "vagas_ac": 2,
+     "vagas_pcd": null,
+     "escolaridade": "Médio",
+     "requisitos": "Ensino Médio completo; noções e/ou experiência na área",
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "Assistente/Instrutor de Ofício",
+     "area": "Oficina de Acolhimento / Projeto Crescer",
+     "carga_horaria": "40h",
+     "salario": 2746.46,
+     "vagas_ac": 2,
+     "vagas_pcd": null,
+     "escolaridade": "Médio",
+     "requisitos": "Ensino Médio completo; noções e/ou experiência na área",
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "Assistente/Instrutor de Ofício",
+     "area": "Oficina de Esporte, Cultura e Lazer / Projeto Crescer",
+     "carga_horaria": "40h",
+     "salario": 2746.46,
+     "vagas_ac": 2,
+     "vagas_pcd": null,
+     "escolaridade": "Médio",
+     "requisitos": "Ensino Médio completo; curso na área de dança, violão, percussão ou esporte",
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "Assistente/Instrutor de Ofício",
+     "area": "Oficina de Educação Ambiental e Compostagem / Projeto Crescer",
+     "carga_horaria": "40h",
+     "salario": 2746.46,
+     "vagas_ac": 2,
+     "vagas_pcd": null,
+     "escolaridade": "Médio",
+     "requisitos": "Ensino Médio completo; noções e/ou experiência na área",
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "Instrutor de Ofício",
+     "area": "Oficina de Produtos Serigráficos e Personalizados / Projeto Crescer",
+     "carga_horaria": "40h",
+     "salario": 2746.46,
+     "vagas_ac": 2,
+     "vagas_pcd": null,
+     "escolaridade": "Médio",
+     "requisitos": "Ensino Médio completo; curso técnico na área e/ou experiência",
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "Assistente/Instrutor de Ofício",
+     "area": "Oficina de Artefatos de Madeira e MDF / Projeto Crescer",
+     "carga_horaria": "40h",
+     "salario": 2746.46,
+     "vagas_ac": 2,
+     "vagas_pcd": null,
+     "escolaridade": "Médio",
+     "requisitos": "Ensino Médio completo; curso técnico na área e/ou experiência",
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "Assistente Monitor de Oficina",
+     "area": "Projeto Crescer",
+     "carga_horaria": "40h",
+     "salario": 2287.09,
+     "vagas_ac": 9,
+     "vagas_pcd": 1,
+     "escolaridade": "Médio",
+     "requisitos": "Ensino Médio completo; noções e/ou experiência na área",
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "Assistente de Ofício",
+     "area": "Projeto Crescer",
+     "carga_horaria": "40h",
+     "salario": 2287.09,
+     "vagas_ac": 2,
+     "vagas_pcd": null,
+     "escolaridade": "Médio",
+     "requisitos": "Ensino Médio completo; noções e/ou experiência na área",
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "Assistente/Encarregado de Almoxarifado",
+     "area": "Projeto Crescer",
+     "carga_horaria": "40h",
+     "salario": 2287.09,
+     "vagas_ac": 1,
+     "vagas_pcd": null,
+     "escolaridade": "Médio",
+     "requisitos": "Ensino Médio completo; noções e/ou experiência na área",
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "Auxiliar Motorista",
+     "area": "CRESCER/SPSBD-GC",
+     "carga_horaria": "40h",
+     "salario": 2059.85,
+     "vagas_ac": 2,
+     "vagas_pcd": null,
+     "escolaridade": "Fundamental",
+     "requisitos": "Ensino Fundamental completo; CNH categoria mínima B",
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    },
+    {
+     "cargo": "Auxiliar/Trabalhador Braçal",
+     "area": "Oficina de Educação Ambiental e Compostagem / Projeto Crescer",
+     "carga_horaria": "40h",
+     "salario": 2059.85,
+     "vagas_ac": 1,
+     "vagas_pcd": null,
+     "escolaridade": "Fundamental",
+     "requisitos": "Ensino Fundamental completo",
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    }
+   ],
+   "observacoes": [
+    "Taxa de inscrição não consta nas páginas recebidas (inscrição via https://seletivos.boavista.rr.gov.br/).",
+    "Seleção em duas etapas: análise curricular e entrevista (22 e 23/01/2027); não há prova objetiva. Cidade de aplicação não informada.",
+    "Edital reserva 10% das vagas por cargo a PcD (item 8.1), mas o quadro só mostra vagas PcD para Assistente Monitor de Oficina (1); nos demais o quadro traz '-' (null). As vagas do quadro foram lançadas como ampla concorrência.",
+    "O quadro de vagas do Anexo I não informa as vagas de Assistente de Ofício de forma separada além do indicado; o texto do item 1.2 cita a Portaria 90/2026, enquanto a Portaria 91/2026 publicada designa comissão do Processo Seletivo nº 002/2026 (divergência).",
+    "Local de lotação/cidade não informado; presume-se Boa Vista-RR (Projeto Crescer).",
+    "O cargo 'Instrutor de Ofício' (Oficina de Produtos Serigráficos) aparece sem 'Assistente/' no Anexo I.",
+    "Contratação temporária por 02 anos, prorrogável uma vez; apresentação de documentos prevista para 11/02/2027."
+   ],
+   "registrado_em": "2026-12-30T15:02:19.098893+00:00",
+   "datas": {
+    "inscricao_inicio": "revisar",
+    "inscricao_fim": "revisar",
+    "data_prova": "revisar"
+   }
+  },
+  {
    "id": "94603",
    "titulo": "Ministério da Saúde – Secretaria Executiva / Subsecretaria de Assuntos Administrativos",
    "uf": "NACIONAL",
+   "fonte_nome": null,
+   "publicado_em": null,
    "artigo": "https://www.acheconcursos.com.br/concursos-brasil/edital-ministerio-saude-2026-processo-seletivo-94603",
    "pdf": "https://www.acheconcursos.com.br/imagens/anexo/65211/edital-ms-2026.pdf",
    "oficiais": [
@@ -1965,6 +2675,8 @@
    "id": "93667",
    "titulo": "Prefeitura Municipal de Aparecida de Goiânia – GO",
    "uf": "GO",
+   "fonte_nome": null,
+   "publicado_em": null,
    "artigo": "https://www.acheconcursos.com.br/concursos-goias/concurso-aparecida-de-goiania-go-2026-prefeitura-93667",
    "pdf": "https://www.acheconcursos.com.br/imagens/anexo/64612/edital-concurso-publico-da-secretaria-de-educacao-da-prefeitura-municipal-de-aparecida-de-goiania-go.pdf",
    "oficiais": [
@@ -2238,6 +2950,8 @@
    "id": "94637",
    "titulo": "Prefeitura Municipal de Muqui – ES",
    "uf": "ES",
+   "fonte_nome": null,
+   "publicado_em": null,
    "artigo": "https://www.acheconcursos.com.br/concursos-espirito-santo/edital-muqui-es-2026-prefeitura-abre-concurso-157-vagas-94637",
    "pdf": "https://www.acheconcursos.com.br/imagens/anexo/65231/edital-muqui-es.pdf",
    "oficiais": [
@@ -3954,6 +4668,8 @@
    "id": "94657",
    "titulo": "Município de São Miguel do Oeste – SC",
    "uf": "SC",
+   "fonte_nome": null,
+   "publicado_em": null,
    "artigo": "https://www.acheconcursos.com.br/concursos-santa-catarina/edital-sao-miguel-do-oeste-sc-2026-vagas-na-saude-94657",
    "pdf": "https://www.acheconcursos.com.br/imagens/anexo/65248/edital.pdf",
    "oficiais": [
@@ -4091,9 +4807,75 @@
    "datas": {}
   },
   {
+   "id": "dom-rio-de-janeiro-2026-12-10-61-1",
+   "titulo": "Companhia Municipal de Transportes Coletivos CMTC - MOBI-Rio",
+   "uf": "RJ",
+   "fonte_nome": "Diário Oficial de Rio de Janeiro",
+   "publicado_em": "2026-12-10",
+   "artigo": "https://doweb.rio.rj.gov.br/portal/edicoes/download/15045",
+   "pdf": "https://doweb.rio.rj.gov.br/portal/edicoes/download/15045",
+   "oficiais": [],
+   "orgao": "Companhia Municipal de Transportes Coletivos CMTC - MOBI-Rio",
+   "banca": null,
+   "edital_numero": "025/2026",
+   "validade": "12 meses a contar da publicação da homologação, prorrogável uma vez por igual período",
+   "taxas": [],
+   "inscricao_inicio": "30/11/2026",
+   "inscricao_fim": "05/12/2026",
+   "inscricao_inicio_iso": "2026-11-30",
+   "inscricao_fim_iso": "2026-12-05",
+   "data_prova": "04/01/2027 a 08/01/2027",
+   "cidade_prova": null,
+   "cargos": [
+    {
+     "cargo": "MOTORISTA PADRON",
+     "area": null,
+     "especialidade": null,
+     "codigo": null,
+     "escolaridade": "Ensino Fundamental Incompleto",
+     "requisitos": "Ensino Fundamental incompleto; experiência como condutor de veículos Padron, de grande porte ou no transporte coletivo de passageiros; curso especializado para transporte coletivo de passageiros; CNH D/EAR",
+     "carga_horaria": "210 horas mensais",
+     "salario": 3592.09,
+     "vagas_ac": 95,
+     "vagas_pcd": 5,
+     "cadastro_reserva": false,
+     "local": null,
+     "vagas_por_local": [],
+     "situacao": "confirmado",
+     "conferido": [
+      "cargo",
+      "salario"
+     ],
+     "nao_verificado": [
+      "vagas",
+      "requisitos",
+      "carga_horaria"
+     ],
+     "motivos": []
+    }
+   ],
+   "observacoes": [
+    "Total de 100 vagas, das quais 5 para PcD; vagas de ampla concorrência calculadas como 100 - 5 = 95.",
+    "O número do edital (025/2026) vem do título do resultado de recursos na página 61; o início do edital está cortado, então banca e número no texto do edital não foram vistos.",
+    "Taxa de inscrição, local e cidade das provas não constam nas páginas recebidas.",
+    "Data de 04/01/2027 a 08/01/2027 refere-se ao teste prático (2ª etapa); resultado da análise curricular em 17/12/2026 e resultado final em 18/01/2027.",
+    "Vale Alimentação de R$ 700,00, seguro de vida, plano odontológico e passagem, conforme Convenção Coletiva de Trabalho 2025.",
+    "Edital publicado no D.O. Rio de 30/11/2026 (marcado como omitido naquela data, republicado nesta edição).",
+    "Contrato de 1 ano, prorrogável por até 5 vezes."
+   ],
+   "registrado_em": "2026-12-30T14:46:14.563756+00:00",
+   "datas": {
+    "inscricao_inicio": "revisar",
+    "inscricao_fim": "revisar",
+    "data_prova": "revisar"
+   }
+  },
+  {
    "id": "94775",
    "titulo": "Prefeitura Municipal de Montes Claros – MG",
    "uf": "MG",
+   "fonte_nome": null,
+   "publicado_em": null,
    "artigo": "https://www.acheconcursos.com.br/concursos-minas-gerais/prefeitura-de-montes-claros-mg-edital-com-104-vagas-94775",
    "pdf": "https://admin.montesclaros.mg.gov.br/upload/diario-oficial/files/edicoes/2026/nov-26/DiarioOficialEletronico10-11-26.pdf",
    "oficiais": [
@@ -4498,6 +5280,8 @@
    "id": "94707",
    "titulo": "Universidade do Estado de Minas Gerais (UEMG) – Unidade Passos",
    "uf": "MG",
+   "fonte_nome": null,
+   "publicado_em": null,
    "artigo": "https://www.acheconcursos.com.br/concursos-minas-gerais/edital-uemg-41-2026-professores-passos-94707",
    "pdf": "https://www.acheconcursos.com.br/imagens/anexo/65284/edital-processo-seletivo-uemg-41-2026.pdf",
    "oficiais": [
@@ -4768,6 +5552,8 @@
    "id": "94624",
    "titulo": "Prefeitura do Município de Curitibanos – SC",
    "uf": "SC",
+   "fonte_nome": null,
+   "publicado_em": null,
    "artigo": "https://www.acheconcursos.com.br/concursos-santa-catarina/curitibanos-sc-prefeitura-abre-2-processos-seletivos-com-vagas-de-r-26-mil-94624",
    "pdf": "https://anexos-r2.selecao.net.br/uploads/281/concursos/4228/anexos/354bbac7-1acd-4c24-b1d2-95c593be0458.pdf",
    "oficiais": [
@@ -5706,6 +6492,8 @@
    "id": "94196",
    "titulo": "Tribunal Regional Federal da 3.ª Região (TRF-3)",
    "uf": "NACIONAL",
+   "fonte_nome": null,
+   "publicado_em": null,
    "artigo": "https://www.acheconcursos.com.br/concursos-brasil/concurso-trf-3-2026-edital-e-inscricao-94196",
    "pdf": "https://www.acheconcursos.com.br/imagens/anexo/64946/edital-trf-3-2026-vunesp.pdf",
    "oficiais": [
@@ -6010,6 +6798,8 @@
    "id": "94255",
    "titulo": "Prefeitura Municipal de Praia Grande - SP",
    "uf": "SP",
+   "fonte_nome": null,
+   "publicado_em": null,
    "artigo": "https://www.acheconcursos.com.br/concursos-sao-paulo/prefeitura-de-praia-grande-sp-abre-vagas-para-professores-e-agentes-de-saude-94255",
    "pdf": "https://www.acheconcursos.com.br/imagens/anexo/64989/edital-processo-seletivo-prefeitura-de-praia-grande-sp-01-2026.pdf",
    "oficiais": [
@@ -6428,6 +7218,8 @@
    "id": "93845",
    "titulo": "Universidade Estadual Paulista (UNESP) – Câmpus de Marília, Faculdade de Filosofia e Ciências",
    "uf": "SP",
+   "fonte_nome": null,
+   "publicado_em": null,
    "artigo": "https://www.acheconcursos.com.br/concursos-sao-paulo/unesp-abre-concurso-para-professor-em-marilia-sp-e-paga-r-25-mil-93845",
    "pdf": "https://www.acheconcursos.com.br/imagens/anexo/64727/edital.pdf",
    "oficiais": [
@@ -6486,6 +7278,8 @@
    "id": "94627",
    "titulo": "Companhia Municipal de Transportes Coletivos (CMTC) – Mobi-Rio – Rio de Janeiro",
    "uf": "RJ",
+   "fonte_nome": null,
+   "publicado_em": null,
    "artigo": "https://www.acheconcursos.com.br/concursos-rio-de-janeiro/edital-mobi-rio-rj-abre-63-vagas-de-ate-5-960-94627",
    "pdf": "https://www.acheconcursos.com.br/imagens/anexo/65227/edital.pdf",
    "oficiais": [
@@ -6824,6 +7618,8 @@
    "id": "94113",
    "titulo": "Município de Tuiuti - SP",
    "uf": "SP",
+   "fonte_nome": null,
+   "publicado_em": null,
    "artigo": "https://www.acheconcursos.com.br/concursos-sao-paulo/edital-de-tuiuti-sp-2026-abre-concurso-vagas-5-209-94113",
    "pdf": "https://www.acheconcursos.com.br/imagens/anexo/64890/edital.pdf",
    "oficiais": [
@@ -7785,6 +8581,8 @@
    "id": "94656",
    "titulo": "Prefeitura Municipal de Dumont - SP",
    "uf": "SP",
+   "fonte_nome": null,
+   "publicado_em": null,
    "artigo": "https://www.acheconcursos.com.br/concursos-sao-paulo/prefeitura-de-dumont-sp-lanca-edital-com-vagas-de-ate-5-2-mil-94656",
    "pdf": "https://www.acheconcursos.com.br/imagens/anexo/65247/edital.pdf",
    "oficiais": [
@@ -8201,6 +8999,8 @@
    "id": "94104",
    "titulo": "Prefeitura Municipal de Guaporé – RS",
    "uf": "RS",
+   "fonte_nome": null,
+   "publicado_em": null,
    "artigo": "https://www.acheconcursos.com.br/concursos-rio-grande-do-sul/concurso-prefeitura-de-guapore-rs-2026-veja-edital-94104",
    "pdf": "https://www.acheconcursos.com.br/imagens/anexo/64886/edital.pdf",
    "oficiais": [
@@ -8385,6 +9185,8 @@
    "id": "94145",
    "titulo": "Prefeitura da Estância Turística de São Roque - SP",
    "uf": "SP",
+   "fonte_nome": null,
+   "publicado_em": null,
    "artigo": "https://www.acheconcursos.com.br/concursos-sao-paulo/concurso-sao-roque-sp-2026-edital-na-guarda-municipal-94145",
    "pdf": "https://www.acheconcursos.com.br/imagens/anexo/64910/edital-concurso-prefeitura-sao-roque-sp-11-2026.pdf",
    "oficiais": [
