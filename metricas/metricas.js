@@ -14,9 +14,20 @@
   }
 
   function periodo() {
+    // dias do calendário até o último registrado; o dia sem registro aparece vazio, e não some da conta
     const todos = Object.keys(DADOS.dias).sort();
-    return todos.slice(-DIAS);
+    if (!todos.length) return [];
+    const dias = [];
+    const d = new Date(todos[todos.length - 1] + 'T00:00:00Z');
+    for (let i = 0; i < DIAS; i++, d.setUTCDate(d.getUTCDate() - 1)) {
+      const dia = d.toISOString().slice(0, 10);
+      if (dia < todos[0]) break;
+      dias.unshift(dia);
+    }
+    return dias;
   }
+
+  const doDia = (d) => DADOS.dias[d] || {};
 
   function escala(max) {
     if (max <= 0) return [0, 1];
@@ -62,8 +73,9 @@
       + `<div class="eixo-x">${[...new Set(rotulos)].map((d) => `<span>${diaCurto(d)}</span>`).join('')}</div>`;
     el.querySelectorAll('[data-i]').forEach((c) => {
       const i = +c.dataset.i;
-      const html = `<b>${diaCurto(dias[i])}</b>` + series.map((s) => `<div class="l"><span><i style="background:${s.cor}"></i>${esc(s.nome)}</span><span>${n(s.valores[i])}</span></div>`).join('')
+      const html = `<b>${diaCurto(dias[i])}${DADOS.dias[dias[i]] ? '' : ': sem registro'}</b>` + series.map((s) => `<div class="l"><span><i style="background:${s.cor}"></i>${esc(s.nome)}</span><span>${n(s.valores[i])}</span></div>`).join('')
         + (empilhar && series.length > 1 ? `<div class="l"><span>Total</span><span>${n(totais[i])}</span></div>` : '');
+      c.addEventListener('pointerdown', (ev) => mostrarDica(ev, html)); // no toque não há passagem de mouse
       c.addEventListener('mousemove', (ev) => mostrarDica(ev, html));
       c.addEventListener('mouseleave', esconderDica);
     });
@@ -77,7 +89,7 @@
     const cab = '<tr><th>Dia</th>' + series.map((s) => `<th>${esc(s.nome)}</th>`).join('') + '</tr>';
     const linhas = dias.slice().reverse().map((d) => {
       const i = dias.indexOf(d);
-      return `<tr><td>${diaCurto(d)}</td>` + series.map((s) => `<td>${n(s.valores[i])}</td>`).join('') + '</tr>';
+      return `<tr><td>${diaCurto(d)}${DADOS.dias[d] ? '' : ' (sem registro)'}</td>` + series.map((s) => `<td>${n(s.valores[i])}</td>`).join('') + '</tr>';
     }).join('');
     $(id).innerHTML = `<div class="rolar"><table class="tabela">${cab}${linhas}</table></div>`;
   }
@@ -90,12 +102,12 @@
     const max = Math.max(...itens.map((x) => x.views), 1);
     $(id).innerHTML = itens.map((x) => `<div class="bh" title="${esc(x.nome)}: ${n(x.views)} views em ${x.videos} vídeo(s)">
       <span class="nome">${esc(x.nome)}</span>
-      <span class="trilho"><span class="barra" style="display:block;width:${(x.views / max) * 100}%"></span></span>
+      <span class="trilho"><span class="barra-h" style="width:${(x.views / max) * 100}%"></span></span>
       <span class="num">${n(x.views)} · ${x.videos} vídeo${x.videos === 1 ? '' : 's'}</span></div>`).join('');
   }
 
   function tiles(dias) {
-    const d = dias.map((x) => DADOS.dias[x]);
+    const d = dias.map(doDia);
     const soma = (f) => d.reduce((a, x) => a + f(x), 0);
     const pub = soma((x) => Object.values(x.publicados || {}).reduce((a, b) => a + b, 0));
     const links = soma((x) => (x.afiliados || {}).links || 0);
@@ -116,7 +128,7 @@
 
   function workflows(dias) {
     const g = {};
-    dias.forEach((d) => Object.entries(DADOS.dias[d].workflows || {}).forEach(([k, w]) => {
+    dias.forEach((d) => Object.entries(doDia(d).workflows || {}).forEach(([k, w]) => {
       const x = g[k] || (g[k] = { execucoes: 0, ok: 0, falhas: 0, paradas: 0, dur: [] });
       x.execucoes += w.execucoes; x.ok += w.ok; x.falhas += w.falhas; x.paradas += w.paradas;
       if (w.duracao_mediana_s != null) x.dur.push(w.duracao_mediana_s);
@@ -132,7 +144,7 @@
   function desenhar() {
     const dias = periodo();
     tiles(dias);
-    const v = (f) => dias.map((d) => f(DADOS.dias[d]) || 0);
+    const v = (f) => dias.map((d) => f(doDia(d)) || 0);
 
     const sVideos = [
       { nome: 'Tecnologia', cor: COR.s1, valores: v((x) => (x.publicados || {}).tecnologia) },
@@ -156,13 +168,24 @@
 
     const tot = (x, campo) => Object.values(x.workflows || {}).reduce((a, w) => a + (w[campo] || 0), 0);
     const sEx = [
-      { nome: 'Deram certo', cor: COR.s1, valores: v((x) => tot(x, 'ok')) },
+      { nome: 'Deram certo', cor: COR.s2, valores: v((x) => tot(x, 'ok')) },
       { nome: 'Falharam ou pararam', cor: COR.falha, valores: v((x) => tot(x, 'falhas') + tot(x, 'paradas')) },
     ];
     legenda('leg-execucoes', sEx); colunas('g-execucoes', dias, sEx, true); tabela('t-execucoes', dias, sEx);
 
     workflows(dias);
   }
+
+  const menu = $('menu');
+  function abrirMenu(abrir) {
+    $('navegacao').classList.toggle('aberta', abrir);
+    menu.setAttribute('aria-expanded', String(abrir));
+  }
+  menu.addEventListener('click', () => abrirMenu(menu.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { abrirMenu(false); menu.focus(); }
+  });
+  document.addEventListener('scroll', esconderDica, { passive: true });
 
   document.querySelectorAll('.filtro button').forEach((b) => b.addEventListener('click', () => {
     DIAS = +b.dataset.dias;
