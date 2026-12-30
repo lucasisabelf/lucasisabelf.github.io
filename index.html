@@ -3,62 +3,156 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>TechEcode | Aplicações</title>
-    <meta name="description" content="Central de aplicações da TechEcode: painel de mercado (Carteira), e painel de concursos públicos.">
-    <meta property="og:title" content="TechEcode | Aplicações">
-    <meta property="og:description" content="Central de aplicações da TechEcode: Carteira e Concursos.">
+    <title>TechEcode | Catálogo</title>
+    <meta name="description" content="Catálogo das páginas públicas da TechEcode: Carteira, Concursos, Cérebro, Pesquisador de mercado e Métricas dos workflows.">
+    <meta property="og:title" content="TechEcode | Catálogo">
+    <meta property="og:description" content="Catálogo das páginas públicas da TechEcode: Carteira, Concursos, Cérebro, Pesquisador e Métricas.">
     <meta property="og:type" content="website">
     <link rel="icon" href="carteira/carteira.svg" type="image/svg+xml">
     <style>
+        /* Fontes livres (licença OFL) servidas pelo próprio site, para não expor o visitante a terceiros. */
+        @font-face { font-family: 'Manrope'; src: url('fontes/manrope.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+        @font-face { font-family: 'Sora'; src: url('fontes/sora.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+        @font-face { font-family: 'JetBrains Mono'; src: url('fontes/jetbrains-mono.woff2') format('woff2'); font-weight: 400 600; font-display: swap; }
         :root {
             color-scheme: dark;
-            --bg: #0c111b;
-            --surface: #131c2a;
-            --line: #263447;
-            --text: #ecf2fa;
-            --muted: #a3b2c6;
-            --accent: #8cc5ff;
-            --raised: #1c293b;
-            --selected: #192940;
+            --bg: #090b0c;
+            --surface: #111415;
+            --raised: #1b1f20;
+            --line: #272d2f;
+            --controle: #667276;
+            --text: #e9edee;
+            --muted: #a0a9ac;
+            --accent: #6fd6ba;
+            --sobre-accent: #06231b;
+            --financas: #6fd6ba;
+            --carreira: #e6b968;
+            --ia: #b39bff;
+            --operacao: #7db4ff;
+            --mono: 'JetBrains Mono', Consolas, monospace;
+        }
+        @media (prefers-color-scheme: light) {
+            :root {
+                color-scheme: light;
+                --bg: #f5f8f7;
+                --surface: #ffffff;
+                --raised: #e8eeec;
+                --line: #d3dcda;
+                --controle: #7c8986;
+                --text: #131a19;
+                --muted: #51605d;
+                --accent: #0b6b55;
+                --sobre-accent: #ffffff;
+                --financas: #0b6b55;
+                --carreira: #875900;
+                --ia: #6a44c4;
+                --operacao: #1f5fb8;
+            }
         }
         * { box-sizing: border-box; }
-        body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 'Segoe UI', system-ui, sans-serif; }
+        [hidden] { display: none !important; }
+        html { scroll-padding-top: 90px; }
+        body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.7 'Manrope', system-ui, sans-serif; }
         a { color: var(--accent); }
-        a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-        .site-header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
-        .site-header-inner, .page { max-width: 1280px; margin: auto; padding-inline: clamp(16px, 4vw, 56px); }
-        .site-header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 18px; min-height: 70px; padding-block: 8px; }
-        .site-brand, .site-nav a { text-decoration: none; }
-        .site-brand { color: var(--text); font-weight: 750; font-size: 1.1rem; white-space: nowrap; }
-        .site-brand span { color: var(--accent); }
-        .site-nav { display: flex; flex-wrap: wrap; gap: 4px; }
-        .site-nav a { color: var(--muted); padding: 8px 12px; border-radius: 8px; font-weight: 600; }
-        .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--accent); background: var(--selected); }
-        .page { padding-block: 36px 56px; }
-        .page-heading { margin-bottom: 26px; }
-        .page-heading h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.045em; line-height: 1.1; margin: 0 0 10px; }
-        .page-heading p { color: var(--muted); margin: 0; max-width: 60ch; }
-        .hero { border: 1px solid var(--line); border-radius: 18px; padding: clamp(24px, 5vw, 48px); background: linear-gradient(115deg, #182c45, var(--surface) 72%); }
-        .market-grid { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .market-card { display: flex; flex-direction: column; gap: 12px; border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 19px; min-width: 0; }
-        .market-card h2 { font-size: 1.25rem; margin: 0; }
-        .market-card p { color: var(--muted); margin: 0; }
-        .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
-        .card-link { padding: 7px 11px; border: 1px solid #476582; border-radius: 8px; text-decoration: none; font-weight: 650; }
-        .card-link:hover { background: var(--selected); }
-        .card-link.secondary { border-color: var(--line); color: var(--muted); font-weight: 600; }
-        .card-link.secondary:hover { color: var(--accent); }
-        .site-footer { margin-top: 36px; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); padding-top: 18px; }
-        .site-footer p { margin: 0 0 4px; }
-        @media (max-width: 900px) { .market-grid { grid-template-columns: 1fr; } }
-        @media (max-width: 560px) { .site-nav a { padding: 6px 9px; } .page-heading h1 { font-size: 1.9rem; } }
+        :is(a, button, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        h1, h2 { font-family: 'Sora', system-ui, sans-serif; font-weight: 500; line-height: 1.25; }
+        .miolo-pagina { width: min(1280px, 100% - clamp(32px, 6vw, 80px)); margin-inline: auto; }
+        .rotulo { margin: 0 0 12px; color: var(--accent); font: 12px/1.5 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+        .i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+        .cabecalho { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); background: var(--bg); }
+        .cabecalho > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 34px; min-height: 74px; padding-block: 10px; }
+        .marca { display: flex; align-items: center; gap: 11px; color: var(--text); font-weight: 700; font-size: 1.1rem; line-height: 1.2; text-decoration: none; }
+        .marca > .i { width: 36px; height: 36px; padding: 7px; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent); }
+        .marca small { display: block; margin-top: 2px; color: var(--muted); font: 11px/1.3 var(--mono); }
+        .navegacao { display: flex; flex-wrap: wrap; gap: 2px; }
+        .navegacao a { padding: 8px 12px; border-radius: 6px; color: var(--muted); font-size: .9rem; text-decoration: none; }
+        .navegacao a:hover { background: var(--raised); color: var(--text); }
+        .navegacao a[aria-current] { color: var(--accent); }
+
+        .abertura { overflow: hidden; border-bottom: 1px solid var(--line); }
+        .abertura > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 30px; min-height: 470px; padding-block: 44px; }
+        .abertura h1 { margin: 0 0 14px; font-size: clamp(2rem, 4.4vw, 2.9rem); letter-spacing: -.02em; }
+        .abertura .chamada { margin: 0 0 14px; color: var(--accent); font-size: 1.25rem; line-height: 1.5; }
+        .abertura .texto { max-width: 50ch; margin: 0 0 26px; color: var(--muted); }
+        .botao { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 20px; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent); color: var(--sobre-accent); font: 600 .92rem 'Manrope', system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+        .botao:hover { background: color-mix(in srgb, var(--accent) 86%, var(--text)); }
+        .botao.vazado { background: none; color: var(--accent); }
+        .arte { width: 100%; max-height: 420px; }
+        .arte .fios path { fill: none; stroke: var(--controle); stroke-width: 1.5; stroke-dasharray: 3 6; }
+        .arte .tampa { fill: color-mix(in srgb, var(--c) 22%, var(--surface)); stroke: var(--c); stroke-width: 1.5; }
+        .arte .lado { fill: color-mix(in srgb, var(--c) 10%, var(--surface)); stroke: color-mix(in srgb, var(--c) 55%, var(--bg)); }
+        .arte .lado.b { fill: color-mix(in srgb, var(--c) 5%, var(--bg)); }
+        .arte .miolo { fill: color-mix(in srgb, var(--c) 60%, transparent); }
+        .tom-financas { --c: var(--financas); }
+        .tom-carreira { --c: var(--carreira); }
+        .tom-ia { --c: var(--ia); }
+        .tom-operacao { --c: var(--operacao); }
+
+        .catalogo { padding-block: 44px; }
+        .catalogo-topo { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px; margin-bottom: 22px; }
+        .catalogo-topo h2, .sobre h2 { margin: 0 0 6px; font-size: 1.7rem; }
+        .catalogo-topo p { margin: 0; color: var(--muted); }
+        .catalogo-topo .rotulo { margin-bottom: 8px; color: var(--accent); }
+        .contagem { font: 13px var(--mono); }
+        .filtros { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 24px; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
+        .abas { display: flex; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+        .abas button { flex: none; min-height: 46px; margin-bottom: -1px; padding: 8px 15px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font: inherit; font-size: .9rem; cursor: pointer; }
+        .abas button:hover { color: var(--text); }
+        .abas button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+        .abas button:focus-visible { outline-offset: -3px; }
+        .busca { flex: 0 1 320px; min-height: 42px; margin-bottom: 12px; padding: 0 14px; border: 1px solid var(--controle); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: .9rem; }
+        .busca::placeholder { color: var(--muted); opacity: 1; }
+        .grade { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+        .cartao { grid-column: span 2; display: flex; flex-direction: column; min-width: 0; padding: 22px 22px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+        .grade.inteira .cartao:nth-child(n+4) { grid-column: span 3; }
+        .cartao:hover { border-color: var(--c); }
+        .cartao-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+        .cartao-icone { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--c) 9%, transparent); color: var(--c); }
+        .area { color: var(--c); font: 12px/1.4 var(--mono); text-align: right; }
+        .cartao h3 { margin: 0 0 8px; font-size: 1.2rem; font-weight: 600; line-height: 1.35; }
+        .cartao p { max-width: 65ch; margin: 0 0 20px; color: var(--muted); }
+        .cartao-pe { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: auto; padding-block: 6px; border-top: 1px solid var(--line); }
+        .cartao-pe a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--muted); font-size: .9rem; text-decoration: none; }
+        .cartao-pe a.abrir { margin-right: auto; color: var(--accent); font-weight: 600; }
+        .cartao-pe a:hover { text-decoration: underline; text-underline-offset: 4px; }
+        .nada { padding: 40px 20px; border: 1px dashed var(--controle); border-radius: 8px; text-align: center; }
+        .nada p { margin: 0 0 16px; color: var(--muted); }
+
+        .sobre { border-block: 1px solid var(--line); background: var(--surface); }
+        .sobre > div { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 20px 70px; padding-block: 40px; }
+        .sobre h2 { font-size: 1.45rem; line-height: 1.45; }
+        .sobre p:not(.rotulo) { margin: 0; color: var(--muted); }
+        .rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 30px; padding-block: 22px; color: var(--muted); font-size: .85rem; }
+        .rodape p { margin: 0; }
+
+        @media (max-width: 980px) {
+            .cartao, .grade.inteira .cartao:nth-child(n+4) { grid-column: span 3; }
+            .grade.inteira .cartao:last-child { grid-column: span 6; }
+        }
+        @media (max-width: 720px) {
+            html { scroll-padding-top: 16px; }
+            .cabecalho { position: static; }
+            .navegacao { margin-inline: -10px; }
+            .navegacao a { padding: 8px 10px; }
+            .abertura > div { grid-template-columns: minmax(0, 1fr); gap: 10px; min-height: 0; padding-block: 34px 20px; }
+            .arte { max-height: 260px; }
+            .grade { display: flex; flex-direction: column; }
+            .busca { flex: 1 1 100%; order: -1; margin: 0; }
+            .abas { max-width: 100%; }
+            .sobre > div { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            html { scroll-behavior: smooth; }
+            .cartao, .navegacao a { transition: border-color .15s, background-color .15s; }
+        }
     </style>
 </head>
 <body>
-    <header class="site-header">
-        <div class="site-header-inner">
-            <a class="site-brand" href="./index.html"><span aria-hidden="true">▰</span> TechEcode</a>
-            <nav class="site-nav" aria-label="Navegação principal">
+    <header class="cabecalho">
+        <div class="miolo-pagina">
+            <a class="marca" href="./index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg><span>TechEcode<small>soluções em automação</small></span></a>
+            <nav class="navegacao" aria-label="Navegação principal">
                 <a href="./index.html" aria-current="page">Início</a>
                 <a href="./carteira/index.html">Carteira</a>
                 <a href="./concursos/index.html">Concursos</a>
@@ -68,57 +162,118 @@
             </nav>
         </div>
     </header>
-    <main class="page">
-        <div class="page-heading hero">
-            <h1>Soluções em automação</h1>
-            <p>Um ponto de partida para as aplicações da TechEcode: painel de mercado e painel de concursos públicos.</p>
-        </div>
-        <div class="market-grid">
-            <section class="market-card">
-                <h2>Carteira</h2>
-                <p>Painel de mercado com o ranking de fundos imobiliários, os movimentos de insiders e as séries de posição vendida.</p>
-                <div class="card-actions">
-                    <a class="card-link" href="./carteira/index.html">Abrir a Carteira →</a>
-                    <a class="card-link secondary" href="./carteira/fiis/index.html">FIIs</a>
-                    <a class="card-link secondary" href="./carteira/acoes/insiders/index.html">Ações e shorts</a>
+    <main>
+        <section class="abertura">
+            <div class="miolo-pagina">
+                <div>
+                    <p class="rotulo">Páginas públicas da TechEcode</p>
+                    <h1>Soluções em automação</h1>
+                    <p class="chamada">Mercado, concursos, dois cérebros artificiais e os números da automação.</p>
+                    <p class="texto">Um ponto de partida para as aplicações da TechEcode. Todas são abertas: é só entrar e consultar.</p>
+                    <a class="botao" href="#catalogo">Ver o catálogo <span aria-hidden="true">↓</span></a>
                 </div>
-            </section>
-            <section class="market-card">
-                <h2>Concursos</h2>
-                <p>Painel centralizado de concursos públicos de várias fontes, com filtros por situação, salário e UF.</p>
-                <div class="card-actions">
-                    <a class="card-link" href="./concursos/index.html">Abrir os Concursos →</a>
+                <svg class="arte" viewBox="40 20 520 420" aria-hidden="true" focusable="false"><g class="fios"><path d="M300 120L480 210"/><path d="M300 120L120 210"/><path d="M120 210L300 300"/><path d="M480 210L300 300"/><path d="M300 300L480 390"/></g><g class="tom-financas"><path class="lado" d="M238 86l62 31v34l-62-31z"/><path class="lado b" d="M362 86l-62 31v34l62-31z"/><path class="tampa" d="M300 55l62 31l-62 31l-62-31z"/><path class="miolo" d="M300 72l28 14l-28 14l-28-14z"/></g><g class="tom-carreira"><path class="lado" d="M418 188l62 31v22l-62-31z"/><path class="lado b" d="M542 188l-62 31v22l62-31z"/><path class="tampa" d="M480 157l62 31l-62 31l-62-31z"/><path class="miolo" d="M480 174l28 14l-28 14l-28-14z"/></g><g class="tom-ia"><path class="lado" d="M58 164l62 31v46l-62-31z"/><path class="lado b" d="M182 164l-62 31v46l62-31z"/><path class="tampa" d="M120 133l62 31l-62 31l-62-31z"/><path class="miolo" d="M120 150l28 14l-28 14l-28-14z"/></g><g class="tom-ia"><path class="lado" d="M238 242l62 31v58l-62-31z"/><path class="lado b" d="M362 242l-62 31v58l62-31z"/><path class="tampa" d="M300 211l62 31l-62 31l-62-31z"/><path class="miolo" d="M300 228l28 14l-28 14l-28-14z"/></g><g class="tom-operacao"><path class="lado" d="M418 360l62 31v30l-62-31z"/><path class="lado b" d="M542 360l-62 31v30l62-31z"/><path class="tampa" d="M480 329l62 31l-62 31l-62-31z"/><path class="miolo" d="M480 346l28 14l-28 14l-28-14z"/></g></svg>
+            </div>
+        </section>
+        <section class="catalogo miolo-pagina" id="catalogo">
+            <div class="catalogo-topo">
+                <div>
+                    <p class="rotulo">Catálogo</p>
+                    <h2>O que você pode abrir</h2>
+                    <p>Escolha um assunto ou procure pelo nome.</p>
                 </div>
-            </section>
-            <section class="market-card">
-                <h2>Cérebro</h2>
-                <p>Um cérebro artificial que vive no meu PC: o ciclo circadiano ao vivo, os sonhos de cada noite, os neurônios e as memórias que ficaram para sempre.</p>
-                <div class="card-actions">
-                    <a class="card-link" href="./cerebro/index.html">Abrir o Cérebro →</a>
-                    <a class="card-link secondary" href="./cerebro/index.html#sonhos">Sonhos</a>
+                <p class="contagem" id="contagem" role="status">5 páginas</p>
+            </div>
+            <div class="filtros" id="filtros" hidden>
+                <div class="abas" role="group" aria-label="Assuntos"><button type="button" data-filtro="" aria-pressed="true">Todas</button><button type="button" data-filtro="financas" aria-pressed="false">Finanças</button><button type="button" data-filtro="carreira" aria-pressed="false">Educação e carreira</button><button type="button" data-filtro="ia" aria-pressed="false">Inteligência artificial</button><button type="button" data-filtro="operacao" aria-pressed="false">Operação</button></div>
+                <input class="busca" id="busca" type="search" placeholder="Buscar no catálogo…" aria-label="Buscar no catálogo" autocomplete="off">
+            </div>
+            <div class="grade inteira" id="grade">
+                <article class="cartao tom-financas" data-area="financas">
+                    <div class="cartao-topo"><span class="cartao-icone"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16v-4M11 16V8M16 16V5"/></svg></span><span class="area">Finanças</span></div>
+                    <h3>Carteira</h3>
+                    <p>Painel de mercado com o ranking de fundos imobiliários, os movimentos de insiders e as séries de posição vendida.</p>
+                    <div class="cartao-pe">
+                        <a class="abrir" href="./carteira/index.html">Abrir a Carteira <span aria-hidden="true">→</span></a><a href="./carteira/fiis/index.html">FIIs</a><a href="./carteira/acoes/insiders/index.html">Ações e shorts</a>
+                    </div>
+                </article>
+                <article class="cartao tom-carreira" data-area="carreira">
+                    <div class="cartao-topo"><span class="cartao-icone"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11.5V16c3 3 9 3 12 0v-4.5M22 9v6"/></svg></span><span class="area">Educação e carreira</span></div>
+                    <h3>Concursos</h3>
+                    <p>Painel centralizado de concursos públicos de várias fontes, com filtros por situação, salário e UF.</p>
+                    <div class="cartao-pe">
+                        <a class="abrir" href="./concursos/index.html">Abrir os Concursos <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+                <article class="cartao tom-ia" data-area="ia">
+                    <div class="cartao-topo"><span class="cartao-icone"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 0 0-5.9-.7A3.5 3.5 0 0 0 4 10a3.6 3.6 0 0 0 .6 6A3.7 3.7 0 0 0 12 18zM12 5a3 3 0 0 1 5.9-.7A3.5 3.5 0 0 1 20 10a3.6 3.6 0 0 1-.6 6A3.7 3.7 0 0 1 12 18z"/></svg></span><span class="area">Inteligência artificial</span></div>
+                    <h3>Cérebro</h3>
+                    <p>Um cérebro artificial que vive no meu PC: o ciclo circadiano, os sonhos de cada noite, os neurônios e as memórias que ficaram para sempre.</p>
+                    <div class="cartao-pe">
+                        <a class="abrir" href="./cerebro/index.html">Abrir o Cérebro <span aria-hidden="true">→</span></a><a href="./cerebro/index.html#sonhos">Sonhos</a><a href="./cerebro/index.html#cerebro">Neurônios</a>
+                    </div>
+                </article>
+                <article class="cartao tom-ia" data-area="ia">
+                    <div class="cartao-topo"><span class="cartao-icone"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5M8 11h1.5l1.5-2.5 1.5 5L14 11"/></svg></span><span class="area">Inteligência artificial</span></div>
+                    <h3>Pesquisador de mercado</h3>
+                    <p>Um segundo cérebro, que vive dois dias por dia: pesquisa o mercado em volta dos workflows da Techcode, sugere melhorias e nasceu com a base de conhecimento da empresa.</p>
+                    <div class="cartao-pe">
+                        <a class="abrir" href="./cerebro-mercado/index.html">Abrir o Pesquisador <span aria-hidden="true">→</span></a><a href="./cerebro-mercado/index.html#cerebro">Neurônios</a>
+                    </div>
+                </article>
+                <article class="cartao tom-operacao" data-area="operacao">
+                    <div class="cartao-topo"><span class="cartao-icone"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span class="area">Operação</span></div>
+                    <h3>Métricas dos workflows</h3>
+                    <p>O que a automação fez: vídeos publicados no YouTube, views por termo e por canal de origem, links e envios de afiliados, e a saúde das execuções.</p>
+                    <div class="cartao-pe">
+                        <a class="abrir" href="./metricas/index.html">Abrir as Métricas <span aria-hidden="true">→</span></a><a href="./metricas/index.html#workflows">Workflows</a>
+                    </div>
+                </article>
+            </div>
+            <div class="nada" id="nada" hidden>
+                <p>Nenhuma página combina com essa busca.</p>
+                <button type="button" class="botao vazado" id="limpar">Mostrar todas</button>
+            </div>
+        </section>
+        <section class="sobre">
+            <div class="miolo-pagina">
+                <div>
+                    <p class="rotulo">Sobre</p>
+                    <h2>Cada página cuida de um assunto, com os próprios dados.</h2>
                 </div>
-            </section>
-            <section class="market-card">
-                <h2>Pesquisador de mercado</h2>
-                <p>Um segundo cérebro, que vive dois dias por dia: pesquisa o mercado em volta dos workflows da Techcode, sugere melhorias e nasceu com a base de conhecimento da empresa.</p>
-                <div class="card-actions">
-                    <a class="card-link" href="./cerebro-mercado/index.html">Abrir o Pesquisador →</a>
-                    <a class="card-link secondary" href="./cerebro-mercado/index.html#cerebro">Neurônios</a>
-                </div>
-            </section>
-            <section class="market-card">
-                <h2>Métricas dos workflows</h2>
-                <p>O que a automação fez: vídeos publicados no YouTube, views por termo e por canal de origem, links e envios de afiliados, e a saúde das execuções. Atualiza uma vez por dia.</p>
-                <div class="card-actions">
-                    <a class="card-link" href="./metricas/index.html">Abrir as Métricas →</a>
-                    <a class="card-link secondary" href="./metricas/index.html#workflows">Workflows</a>
-                </div>
-            </section>
-        </div>
-        <footer class="site-footer">
-            <p>TechEcode · soluções em automação.</p>
-            <p>Os dados da Carteira são para consulta e não constituem recomendação de investimento.</p>
-        </footer>
+                <p>As informações são reunidas por automações da TechEcode e publicadas aqui para consulta. A data dos dados aparece dentro de cada página.</p>
+            </div>
+        </section>
     </main>
+    <footer class="rodape miolo-pagina">
+        <p>TechEcode · soluções em automação.</p>
+        <p>Os dados da Carteira são para consulta e não constituem recomendação de investimento.</p>
+    </footer>
+    <script>
+        /* Filtro do catálogo. Sem JavaScript, a página mostra todos os cartões e esconde o filtro. */
+        (() => {
+            const $ = (id) => document.getElementById(id);
+            const simples = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+            const cartoes = [...document.querySelectorAll('.cartao')];
+            const abas = [...document.querySelectorAll('.abas button')];
+            let area = '';
+            function filtrar() {
+                const q = simples($('busca').value.trim());
+                let n = 0;
+                for (const c of cartoes) {
+                    c.hidden = !((!area || c.dataset.area === area) && simples(c.textContent).includes(q));
+                    if (!c.hidden) n++;
+                }
+                for (const b of abas) b.setAttribute('aria-pressed', String(b.dataset.filtro === area));
+                $('grade').classList.toggle('inteira', n === cartoes.length);
+                $('nada').hidden = n > 0;
+                $('contagem').textContent = n === cartoes.length ? `${n} páginas` : `${n} de ${cartoes.length} páginas`;
+            }
+            for (const b of abas) b.addEventListener('click', () => { area = b.dataset.filtro; filtrar(); });
+            $('busca').addEventListener('input', filtrar);
+            $('limpar').addEventListener('click', () => { area = ''; $('busca').value = ''; filtrar(); $('busca').focus(); });
+            $('filtros').hidden = false;
+        })();
+    </script>
 </body>
 </html>
