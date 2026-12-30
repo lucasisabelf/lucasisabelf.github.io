@@ -9,87 +9,234 @@
     <meta property="og:description" content="O ciclo circadiano, os sonhos e os neurônios de um cérebro artificial.">
     <meta property="og:type" content="website">
     <link rel="icon" href="cerebro.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="cerebro.css?v=b36d9a2c27">
-    <script src="neuronios.js?v=714504eff3" defer></script>
-    <script src="cerebro.js?v=3b53e5f1ea" defer></script>
+    <link rel="stylesheet" href="cerebro.css?v=ba423622a8">
+    <script src="neuronios.js?v=b4b317cd58" defer></script>
+    <script src="cerebro.js?v=8b9e881e1b" defer></script>
 </head>
 <body>
-    <header class="site-header">
-        <div class="site-header-inner">
-            <a class="site-brand" href="../index.html"><span aria-hidden="true">▰</span> TechEcode</a>
-            <nav class="site-nav" aria-label="Navegação">
-                <a href="#agora" data-vista="agora">Ciclo circadiano</a>
-                <a href="#sonhos" data-vista="sonhos">Sonhos</a>
-                <a href="#cerebro" data-vista="cerebro">Neurônios</a>
-                <a href="#adrs" data-vista="adrs">ADRs</a>
+    <!-- Ícones: Lucide (licença ISC, © Lucide Contributors; partes Feather, MIT, © Cole Bemis). -->
+    <svg class="simbolos" aria-hidden="true" focusable="false">
+        <symbol id="i-brain-circuit" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M9 13a4.5 4.5 0 0 0 3-4"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/><path d="M16 8V5a2 2 0 0 1 2-2"/><circle cx="16" cy="13" r=".5"/><circle cx="18" cy="3" r=".5"/><circle cx="20" cy="21" r=".5"/><circle cx="20" cy="8" r=".5"/></symbol>
+        <symbol id="i-layout-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+        <symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+        <symbol id="i-book-lock" viewBox="0 0 24 24"><path d="M18 6V4a2 2 0 1 0-4 0v2"/><path d="M20 15v6a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H10"/><rect x="12" y="6" width="8" height="5" rx="1"/></symbol>
+        <symbol id="i-scan-search" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></symbol>
+        <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+        <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+        <symbol id="i-unplug" viewBox="0 0 24 24"><path d="m19 5 3-3"/><path d="m2 22 3-3"/><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z"/></symbol>
+        <symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+        <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+        <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+        <symbol id="i-clock-3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16.5 12"/></symbol>
+        <symbol id="i-moon-star" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9"/><path d="M20 3v4"/><path d="M22 5h-4"/></symbol>
+        <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M10.4 21.9a10 10 0 0 0 9.941-15.416"/><path d="M13.5 2.1a10 10 0 0 0-9.841 15.416"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+        <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></symbol>
+        <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="8" x2="14" y1="11" y2="11"/></symbol>
+        <symbol id="i-focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></symbol>
+        <symbol id="i-rotate-3d" viewBox="0 0 24 24"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2"/><path d="m15.194 13.707 3.814 1.86-1.86 3.814"/><path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+        <symbol id="i-maximize-2" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+        <symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
+        <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></symbol>
+        <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+        <symbol id="i-cloud-moon" viewBox="0 0 24 24"><path d="M10.188 8.5A6 6 0 0 1 16 4a1 1 0 0 0 6 6 6 6 0 0 1-3 5.197"/><path d="M13 16a3 3 0 1 1 0 6H7a5 5 0 1 1 4.9-6Z"/></symbol>
+        <symbol id="i-git-branch" viewBox="0 0 24 24"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+        <symbol id="i-shield-alert" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+        <symbol id="i-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+    </svg>
+    <div class="app">
+        <aside class="lateral" id="lateral">
+            <button type="button" class="so-icone fechar-menu" id="fechar-menu" aria-label="Fechar navegação"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+            <a class="marca" href="#agora"><svg class="i" aria-hidden="true"><use href="#i-brain-circuit"/></svg><span>THE BRAIN<small id="marca-nome">CÉREBRO ARTIFICIAL</small></span></a>
+            <nav class="site-nav" aria-label="Partes do cérebro">
+                <a href="#agora" data-vista="agora"><svg class="i" aria-hidden="true"><use href="#i-layout-dashboard"/></svg>Visão geral</a>
+                <a href="#cerebro" data-vista="cerebro"><svg class="i" aria-hidden="true"><use href="#i-network"/></svg>Grafo neural</a>
+                <a href="#ciclo" data-vista="ciclo"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg>Ciclo circadiano</a>
+                <a href="#adrs" data-vista="adrs"><svg class="i" aria-hidden="true"><use href="#i-book-lock"/></svg>Memórias e ADRs</a>
+                <a href="#pesquisa" data-vista="pesquisa"><svg class="i" aria-hidden="true"><use href="#i-scan-search"/></svg>Pesquisa</a>
             </nav>
-        </div>
-    </header>
-    <main class="page">
-        <div class="page-heading hero">
-            <h1 id="titulo">Cérebro</h1>
-            <p id="subtitulo">Carregando o diário…</p>
-            <ul class="areas" id="areas"></ul>
-        </div>
-        <p class="aviso" id="aviso" hidden></p>
-
-        <section class="vista" id="vista-agora" aria-label="Ciclo circadiano">
-            <div class="ciclo">
-                <figure class="relogio-card">
-                    <svg id="anel" viewBox="-160 -160 320 320" role="img" aria-label="O dia do cérebro em 24 horas"></svg>
-                    <figcaption class="legenda" id="legenda"></figcaption>
-                </figure>
-                <div class="agora-card">
-                    <h2>Agora</h2>
-                    <dl class="status" id="status"></dl>
-                </div>
+            <div class="lateral-pe">
+                <span><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg>Vive no meu PC</span>
+                <a href="../index.html"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg>Catálogo TechEcode</a>
             </div>
-            <div class="linha-topo">
-                <h2>O dia</h2>
-                <div class="dias" id="dias" role="tablist" aria-label="Dias do diário"></div>
+        </aside>
+        <main class="principal">
+            <header class="topo">
+                <div class="topo-local"><button type="button" class="so-icone abrir-menu" id="abrir-menu" aria-label="Abrir navegação" aria-controls="lateral" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button><b>THE BRAIN</b><span aria-hidden="true">/</span><span id="local">CENTRO COGNITIVO</span></div>
+                <div class="ligacao" id="ligacao" hidden><svg class="i" aria-hidden="true"><use href="#i-unplug"/></svg><span id="ligacao-texto"></span></div>
+            </header>
+            <p class="faixa-aviso" id="aviso">LENDO O DIÁRIO DO CÉREBRO…</p>
+            <div class="controles">
+                <label>Cérebro
+                    <select id="sel-cerebro"><option value="../cerebro/">Cérebro</option><option value="../cerebro-mercado/">Pesquisador de mercado</option></select>
+                </label>
+                <label>Dia do diário
+                    <select id="sel-dia"></select>
+                </label>
+                <button type="button" class="botao" id="reler"><svg class="i" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>Atualizar diário</button>
             </div>
-            <ol class="linha" id="linha"></ol>
-        </section>
-
-        <section class="vista" id="vista-sonhos" aria-label="Sonhos" hidden>
-            <p class="intro">No sono REM o cérebro escolhe um neurônio do dia e sonha com ele em cenas. Cada cena faz nascer ideias de vida curta; no fim do REM, um sorteio decide o que vira ADR (memória para sempre).</p>
-            <div id="sonhos"></div>
-        </section>
-
-        <section class="vista" id="vista-cerebro" aria-label="Neurônios" hidden>
-            <div class="grafo-topo">
-                <p class="intro" id="grafo-info"></p>
-                <div class="grafo-botoes">
-                    <button type="button" id="zoom-mais" aria-label="Aproximar" title="Aproximar">+</button>
-                    <button type="button" id="zoom-menos" aria-label="Afastar">−</button>
-                    <button type="button" id="zoom-tudo">Ver tudo</button>
+            <p class="nota" id="nota" role="status" hidden></p>
+            <div class="page">
+                <div class="page-heading">
+                    <div>
+                        <span class="sobretitulo" id="sobretitulo"></span>
+                        <h1 id="titulo">THE BRAIN</h1>
+                        <p id="subtitulo">Carregando o diário…</p>
+                    </div>
+                    <span class="fase" id="fase" hidden></span>
                 </div>
+
+                <div class="ciclo" data-em="agora ciclo">
+                    <figure class="relogio-card">
+                        <svg id="anel" viewBox="-280 -280 560 560" role="img" aria-label="O dia do cérebro em 24 horas"></svg>
+                        <figcaption class="legenda" id="legenda"></figcaption>
+                    </figure>
+                    <section class="agora-card" aria-label="O que o cérebro faz agora">
+                        <div class="agora-topo">
+                            <div><span class="selo">AGORA · HORA DO CÉREBRO</span><h2 id="estado">…</h2></div>
+                            <svg class="i" aria-hidden="true"><use href="#i-activity"/></svg>
+                        </div>
+                        <dl class="status" id="status"></dl>
+                        <div class="agora-acoes"><a class="seta" id="abrir-diario" href="#ciclo">Abrir diário e sonhos <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+                    </section>
+                </div>
+
+                <dl class="numeros" id="numeros" data-em="agora pesquisa"></dl>
+
+                <section class="banda" id="banda-grafo" data-em="agora cerebro" aria-label="Grafo neural">
+                    <h2>TECIDO NEURAL / MEMÓRIA ATIVA</h2>
+                    <div class="ferramentas">
+                        <label class="busca-neuronio">Buscar neurônio
+                            <span><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="nr-busca" type="search" list="nr-lista" placeholder="Nome ou ADR…" autocomplete="off"></span>
+                        </label>
+                        <datalist id="nr-lista"></datalist>
+                        <button type="button" class="botao" id="nr-voar">Voar até neurônio</button>
+                        <span class="apagado" id="grafo-info"></span>
+                    </div>
+                    <div class="nr-areas" id="nr-areas" role="group" aria-label="Mostrar só estas áreas"></div>
+                    <div class="grafo-layout">
+                        <div class="grafo-area" id="grafo-area">
+                            <canvas id="grafo" role="img" aria-label="Os neurônios e as sinapses do cérebro"></canvas>
+                            <div class="grafo-estado"><span><i></i>TECIDO NEURAL</span><small id="grafo-retrato"></small></div>
+                            <div class="nr-botoes" role="group" aria-label="Controles do tecido neural">
+                                <button type="button" id="zoom-mais" aria-label="Aproximar" title="Aproximar"><svg class="i" aria-hidden="true"><use href="#i-zoom-in"/></svg></button>
+                                <button type="button" id="zoom-menos" aria-label="Afastar" title="Afastar"><svg class="i" aria-hidden="true"><use href="#i-zoom-out"/></svg></button>
+                                <button type="button" id="zoom-tudo" aria-label="Ver tudo" title="Ver tudo"><svg class="i" aria-hidden="true"><use href="#i-focus"/></svg></button>
+                                <button type="button" id="nr-girar" aria-label="Dar uma volta" title="Dar uma volta"><svg class="i" aria-hidden="true"><use href="#i-rotate-3d"/></svg></button>
+                                <button type="button" id="nr-passeio" aria-pressed="false" aria-label="Passeio" title="Passeio: de neurônio em neurônio pela sinapse mais forte"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button>
+                                <button type="button" id="nr-tela" aria-label="Tela cheia" title="Tela cheia"><svg class="i" aria-hidden="true"><use href="#i-maximize-2"/></svg></button>
+                            </div>
+                            <p class="grafo-dica" id="grafo-dica"></p>
+                        </div>
+                        <aside id="grafo-lado" aria-label="Neurônio escolhido">
+                            <label>Neurônio
+                                <select id="nr-escolha"></select>
+                            </label>
+                            <div class="painel" id="painel"></div>
+                        </aside>
+                    </div>
+                    <details class="ajuda" data-em="cerebro">
+                        <summary>Como ler e mover o desenho</summary>
+                        <p>Cada célula é um neurônio; cada axônio, uma sinapse que afina até o botão. A luz corre pelo axônio: quanto mais forte, mais pulsos no mesmo intervalo, e a célula acende quando um chega.</p>
+                        <p>Arraste para mover; com dois dedos, pinça aproxima, torcer gira e subir ou descer inclina. Toque abre o neurônio; toque duplo voa até ele.</p>
+                    </details>
+                </section>
+
+                <section class="banda" data-em="agora">
+                    <h2>ÁREAS COGNITIVAS</h2>
+                    <ul class="areas" id="areas"></ul>
+                </section>
+                <div class="modulos" data-em="agora">
+                    <a class="modulo" href="#cerebro"><h3>Grafo neural <span aria-hidden="true">↗</span></h3><p>Neurônios, sinapses e áreas cognitivas.</p><small id="mod-cerebro"></small></a>
+                    <a class="modulo" href="#ciclo"><h3>Ciclo circadiano <span aria-hidden="true">↗</span></h3><p>Trabalho, estudos, hobby, sono e os sonhos de cada noite.</p><small id="mod-ciclo"></small></a>
+                    <a class="modulo" href="#adrs"><h3>Memórias e ADRs <span aria-hidden="true">↗</span></h3><p>Memória viva, poda e decisões permanentes.</p><small id="mod-adrs"></small></a>
+                    <a class="modulo" href="#pesquisa"><h3>Pesquisa <span aria-hidden="true">↗</span></h3><p>Workflows pesquisados, dúvidas e issues abertas.</p><small id="mod-pesquisa"></small></a>
+                    <a class="modulo" href="#diario"><h3>Diário <span aria-hidden="true">↗</span></h3><p>O que ele fez, hora a hora, em cada dia.</p><small id="mod-diario"></small></a>
+                    <a class="modulo" href="#sonhos"><h3>Sonhos <span aria-hidden="true">↗</span></h3><p>As cenas de cada noite e o que virou memória.</p><small id="mod-sonhos"></small></a>
+                </div>
+                <dl class="estado-geral" id="estado-geral" data-em="agora"></dl>
+
+                <section class="banda" data-em="ciclo">
+                    <h2>AGENDA DE 24 HORAS / SELECIONE UM BLOCO</h2>
+                    <div class="agenda" id="agenda" role="group" aria-label="Blocos do dia"></div>
+                    <div class="bloco-detalhe" id="bloco-detalhe" aria-live="polite"></div>
+                </section>
+                <section class="banda" id="banda-diario" data-em="ciclo">
+                    <h2>DIÁRIO VIVO / EVENTOS E MEMÓRIAS ATIVADAS</h2>
+                    <div class="dias" id="dias" role="group" aria-label="Dias do diário"></div>
+                    <ol class="linha" id="linha"></ol>
+                    <div class="mais" id="mais-linha"></div>
+                </section>
+                <section class="banda" id="banda-sonhos" data-em="ciclo">
+                    <h2>SONHOS / CONSOLIDAÇÃO DA NOITE</h2>
+                    <div class="dias noites" id="noites" role="group" aria-label="Noites"></div>
+                    <div id="sonhos"></div>
+                </section>
+
+                <section class="banda" data-em="ciclo">
+                    <h2>REGISTROS DO CICLO</h2>
+                    <div class="registros" id="registros"></div>
+                </section>
+
+                <div class="ferramentas" data-em="adrs">
+                    <label>Buscar memória
+                        <input id="mem-busca" type="search" autocomplete="off">
+                    </label>
+                    <span class="selo" id="mem-conta"></span>
+                </div>
+                <div class="divisao" data-em="adrs">
+                    <section class="banda">
+                        <h2>DECISÕES PERMANENTES</h2>
+                        <div id="decisoes"></div>
+                        <div class="mais" id="mais-decisoes"></div>
+                        <h3>Memórias vivas</h3>
+                        <div id="vivas"></div>
+                        <div class="mais" id="mais-vivas"></div>
+                    </section>
+                    <section class="banda" id="mem-documento">
+                        <h2>DOCUMENTO / DETALHES</h2>
+                        <div id="mem-painel"></div>
+                    </section>
+                </div>
+                <section class="banda" data-em="adrs">
+                    <h2>CANDIDATOS / PODA DA ÚLTIMA NOITE</h2>
+                    <div class="fichas baixas" id="candidatos"></div>
+                    <p class="apagado" id="poda"></p>
+                </section>
+
+                <section class="banda" id="banda-filas" data-em="pesquisa">
+                    <h2>WORKFLOWS / FILA DE PESQUISA</h2>
+                    <div class="ferramentas">
+                        <label>Dia
+                            <select id="fila-dia"></select>
+                        </label>
+                        <label>Rodada
+                            <select id="fila-rodada"></select>
+                        </label>
+                        <span class="fila-conta" id="fila-conta" role="status"></span>
+                    </div>
+                    <div class="fichas" id="filas"></div>
+                    <div class="mais" id="mais-filas"></div>
+                    <div id="resumo-fila" aria-live="polite"></div>
+                </section>
+                <section class="banda" data-em="pesquisa">
+                    <h2>DÚVIDAS / O QUE FOI APRENDIDO NA WEB</h2>
+                    <div class="fichas" id="duvidas"></div>
+                    <div class="mais" id="mais-duvidas"></div>
+                </section>
+                <section class="banda" id="banda-issues" data-em="pesquisa">
+                    <h2>ISSUES ABERTAS / PROPOSTAS</h2>
+                    <div id="issues"></div>
+                    <div class="mais" id="mais-issues"></div>
+                </section>
+
             </div>
-            <div class="grafo-area">
-                <canvas id="grafo" role="img" aria-label="Os neurônios e as sinapses do cérebro"></canvas>
-                <div class="nr-ferramentas">
-                    <input id="nr-busca" type="search" list="nr-lista" placeholder="Buscar neurônio…" aria-label="Buscar neurônio" autocomplete="off">
-                    <datalist id="nr-lista"></datalist>
-                    <div class="nr-areas" id="nr-areas" role="group" aria-label="Mostrar ou esconder áreas"></div>
-                </div>
-                <div class="nr-botoes" role="toolbar" aria-label="Vista">
-                    <button type="button" id="nr-passeio" aria-pressed="false" title="Passeio: de neurônio em neurônio pela sinapse mais forte">▶</button>
-                    <button type="button" id="nr-girar" title="Dar uma volta">⟳</button>
-                    <button type="button" id="nr-tela" title="Tela cheia">⛶</button>
-                </div>
-                <aside class="painel" id="painel" hidden></aside>
-            </div>
-        </section>
-
-        <section class="vista" id="vista-adrs" aria-label="ADRs" hidden>
-            <p class="intro">ADRs são as marcas para sempre: neurônios que, no sono, foram sorteados para nunca mais morrer. São imutáveis e encadeados por hash.</p>
-            <div id="adrs"></div>
-        </section>
-
-        <footer class="site-footer">
-            <p>THE BRAIN roda no meu PC; este painel lê o diário que ele replica para cá. <span id="atualizado"></span></p>
-            <p>As conversas do chat também aparecem aqui, com a pergunta e a resposta.</p>
-        </footer>
-    </main>
+        </main>
+    </div>
 </body>
 </html>

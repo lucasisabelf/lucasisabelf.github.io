@@ -83,26 +83,45 @@
       const ns = r ? r.neuronios : [];
       let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
       for (const n of ns) { x0 = Math.min(x0, n.x); x1 = Math.max(x1, n.x); y0 = Math.min(y0, n.y); y1 = Math.max(y1, n.y); }
-      const span = (this.span = Math.max(600, x1 - x0, y1 - y0)), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      this.span = Math.max(600, 160 * Math.sqrt(ns.length)); // células do mesmo tamanho aparente, com poucos ou muitos neurônios
+      // o retrato pode vir numa coluna com pontos isolados: metade da posição é a do retrato, metade é a ordem, para ocupar o quadro
+      const espalhar = (c, a, b) => {
+        const ordem = ns.map((n) => n.id).sort((i, j) => porId[i][c] - porId[j][c]), u = Math.max(1, ns.length - 1);
+        return Object.fromEntries(ordem.map((id, i) => [id, (porId[id][c] - a) / Math.max(1, b - a) + i / u - 1]));
+      };
+      const porId = Object.fromEntries(ns.map((n) => [n.id, n]));
+      const ex = espalhar('x', x0, x1), ey = espalhar('y', y0, y1);
       const antes = this.por, agora = performance.now();
       // quem sumiu do retrato encolhe e esmaece antes de sair
       for (const n of this.nos) if (!ns.some((m) => m.id === n.id)) this.saindo.push({ ...n, morreu: agora });
       this.nos = ns.map((n) => {
         const a = antes[n.id];
         return { ...n, cor: n.kind === 'adr' ? ADR : COR[n.area] || COR.voce, nasceu: a ? a.nasceu : (Object.keys(antes).length ? agora : agora - 2000),
-          wx: ((n.x - cx) / span) * 2, wy: ((n.y - cy) / span) * 2, wz: (CAMADA[n.area] ?? 0) + (rnd(n.id)() - 0.5) * 0.14,
+          ex: ex[n.id], ey: ey[n.id], wx: 0, wy: 0, wz: (CAMADA[n.area] ?? 0) + (rnd(n.id)() - 0.5) * 0.14,
           dx: a ? a.dx : 0, dy: a ? a.dy : 0, dz: a ? a.dz : 0, vx: 0, vy: 0, vz: 0, disparo: a ? a.disparo : 0 };
       });
       this.por = Object.fromEntries(this.nos.map((n) => [n.id, n]));
       for (const n of this.nos) if (!this._formas[n.id]) this._formas[n.id] = forma(n);
       this.sin = r ? r.sinapses.filter(([a, b]) => this.por[a] && this.por[b]).map(([a, b, f]) => {
-        const A = this.por[a], B = this.por[b], g = rnd(a + b);
-        const dx = B.wx - A.wx, dy = B.wy - A.wy, L = Math.hypot(dx, dy) || 1, curva = (g() - 0.5) * 0.5 * L;
-        return { a, b, forca: f, k: pulsos(f), fase: g(), ox: -(dy / L) * curva, oy: (dx / L) * curva, oz: (g() - 0.5) * 0.25, ult: [] };
+        const g = rnd(a + b), curva = (g() - 0.5) * 0.5;
+        return { a, b, forca: f, k: pulsos(f), fase: g(), curva, ox: 0, oy: 0, oz: (g() - 0.5) * 0.25, ult: [] };
       }) : [];
+      this._posicionar();
       this.viz = {};
       for (const s of this.sin) { (this.viz[s.a] ||= []).push([s.b, s.forca]); (this.viz[s.b] ||= []).push([s.a, s.forca]); }
+      // os mais ligados aparecem com nome mesmo de longe
+      this.principais = new Set(this.nos.slice().sort((a, b) => (this.viz[b.id]?.length || 0) - (this.viz[a.id]?.length || 0)).slice(0, 10).map((n) => n.id));
+      if (!this._mexeu) this._enquadrar();
       this._expor();
+    }
+    /** Posição de cada neurônio, na proporção do quadro (largo no computador, alto no celular). */
+    _posicionar() {
+      const larg = Math.min(1.7, Math.max(0.8, (this.W || 1) / (this.H || 1)));
+      for (const n of this.nos) { n.wx = n.ex * larg; n.wy = n.ey; }
+      for (const s of this.sin) {
+        const A = this.por[s.a], B = this.por[s.b];
+        s.ox = -(B.wy - A.wy) * s.curva; s.oy = (B.wx - A.wx) * s.curva;
+      }
     }
     _expor() {
       window.__neuronios = {
@@ -128,9 +147,29 @@
       const r = this.cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2) * (this.leve ? 0.55 : 1);
       this.W = Math.max(1, r.width); this.H = Math.max(1, r.height); this.dpr = dpr;
       this.cv.width = Math.round(this.W * dpr); this.cv.height = Math.round(this.H * dpr);
-      if (!this._ajustou && this.W > 1) { this._ajustou = true; this.dist = this.distInicial(); }
+      if (!this._mexeu && this.nos.length) { this._posicionar(); this._enquadrar(); }
     }
-    distInicial() { return this.W < 600 ? 3.3 : 2.1; }
+    /** A câmera em que o cérebro inteiro cabe no quadro (com folga para os botões e os nomes). */
+    _tudo() {
+      const antes = { alvo: this.alvo, dist: this.dist, yaw: this.yaw, pitch: this.pitch };
+      const tela = { alvo: { x: 0, y: 0, z: 0 }, dist: 2.1, yaw: -0.4, pitch: 0.35 };
+      Object.assign(this, tela);
+      const topo = 62, pe = this.W < 600 ? 122 : 66; // no celular, os botões ficam embaixo
+      for (let d = 1; d < 9; d += 0.05) {
+        this.alvo = { x: 0, y: 0, z: 0 }; this.dist = d;
+        const ps = this.nos.map((n) => this._proj(n.wx, n.wy, n.wz));
+        if (ps.some((p) => !p)) continue;
+        const xs = ps.map((p) => p.x), ys = ps.map((p) => p.y);
+        const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+        if (x1 - x0 > this.W * 0.86 || y1 - y0 > this.H - topo - pe) continue;
+        tela.alvo = this._telaParaMundo((x0 + x1) / 2 - this.W / 2, (y0 + y1) / 2 - (topo + this.H - pe) / 2);
+        tela.dist = d;
+        break;
+      }
+      Object.assign(this, antes);
+      return tela;
+    }
+    _enquadrar() { if (this.nos.length && this.W > 1) Object.assign(this, this._tudo()); }
     _focal() { return Math.min(this.W, this.H) * 1.25; }
     _proj(x, y, z) {
       x -= this.alvo.x; y -= this.alvo.y; z -= this.alvo.z;
@@ -162,8 +201,8 @@
       this.alvo = { x: P.x + (this.alvo.x - P.x) * r, y: P.y + (this.alvo.y - P.y) * r, z: P.z + (this.alvo.z - P.z) * r };
       this.dist = novo;
     }
-    zoom(f) { this.voo = null; this.zoomEm(f); }
-    fit() { this.voar({ x: 0, y: 0, z: 0 }, this.distInicial(), -0.4, 0.35); }
+    zoom(f) { this._mexeu = true; this.voo = null; this.zoomEm(f); }
+    fit() { const t = this._tudo(); this._mexeu = false; this.voar(t.alvo, t.dist, t.yaw, t.pitch); }
     girar() { if (!this.reduz) this.giro = { de: this.yaw, ini: performance.now() }; }
     select(id) { this.sel = id; this._expor(); }
     voar(alvo, dist, yaw = this.yaw, pitch = this.pitch) {
@@ -172,6 +211,7 @@
     focar(id) {
       const n = this.por[id];
       if (!n) return;
+      this._mexeu = true;
       this.sel = id;
       this.voar({ x: n.wx + n.dx, y: n.wy + n.dy, z: n.wz + n.dz }, Math.min(this.dist, 1.15));
       this.onSelect(id);
@@ -215,7 +255,7 @@
     _ligar() {
       const cv = this.cv, ptrs = new Map();
       let um = null, dois = null, ultimoToque = { t: 0, id: null, x: 0, y: 0 };
-      const parar = () => { this.voo = null; this.inercia = null; this.giro = null; if (this.passeio) { this.passeio = null; this._expor(); } };
+      const parar = () => { this._mexeu = true; this.voo = null; this.inercia = null; this.giro = null; if (this.passeio) { this.passeio = null; this._expor(); } };
       cv.addEventListener('contextmenu', (e) => e.preventDefault());
       cv.addEventListener('pointerdown', (e) => {
         const r = cv.getBoundingClientRect();
@@ -326,7 +366,7 @@
     }
 
     _quadro(now) {
-      if (document.hidden || !this.cv.offsetParent) { this.last = now; return; }
+      if (document.hidden || this.pausado || !this.cv.offsetParent) { this.last = now; return; }
       const dt = Math.min(0.05, (now - this.last) / 1000); this.last = now;
       const t = (now - this.t0) / 1000;
       this.quadros++;
@@ -371,7 +411,7 @@
         const p = this._proj(n.wx + n.dx + Math.sin(t * 0.5 * f.freq + f.fase) * fl, n.wy + n.dy + Math.cos(t * 0.43 * f.freq + f.fase) * fl, n.wz + n.dz);
         if (p && p.x > -200 && p.x < this.W + 200 && p.y > -200 && p.y < this.H + 200) P[n.id] = p;
       }
-      const prof = (p) => Math.max(0.3, Math.min(1, 2.2 / p.d));
+      const prof = (p) => Math.max(0.3, Math.min(1, Math.max(2.2, this.dist) / p.d));
 
       // axônios
       const N = this.leve ? 8 : 14;
@@ -475,7 +515,8 @@
         const p = P[n.id], f = this._formas[n.id];
         const resp = vivo ? 1 + 0.03 * Math.sin(t * 1.3 * f.freq + f.fase) : 1;
         const nasc = Math.min(1, (now - n.nasceu) / 900);
-        const k = p.k * NS * resp * (0.2 + 0.8 * suave(nasc));
+        const principal = this.principais.has(n.id);
+        const k = Math.max(p.k * NS, principal ? 7 / SOMA : 0) * resp * (0.2 + 0.8 * suave(nasc));
         const al = prof(p) * alfa(n) * (0.3 + 0.7 * nasc);
         const raio = SOMA * k;
         const fogo = Math.max(0, 1 - (now - n.disparo) / 400);
@@ -525,26 +566,29 @@
         }
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.globalAlpha = 1;
-        if (raio >= 10) rotulos.push({ n, p, k, al, pri: (sel ? 4 : 0) + (n.kind === 'adr' ? 2 : 0) + (foco && foco.has(n.id) ? 2 : 0) + 1 / p.d });
+        if (raio >= 10 || principal) rotulos.push({ n, p, k, al, pri: (principal ? 1 : 0) + (sel ? 4 : 0) + (n.kind === 'adr' ? 2 : 0) + (foco && foco.has(n.id) ? 2 : 0) + 1 / p.d });
       }
       // nomes sem sobreposição: o mais importante (e o mais perto) reserva o lugar primeiro
       const ocup = [];
       rotulos.sort((x, y) => y.pri - x.pri);
       for (const { n, p, k, al } of this.debug.semRotulos ? [] : rotulos) {
-        const fs = Math.round(Math.min(15, Math.max(10, 13 * k * 1.2)));
+        const fs = Math.round(Math.min(15, Math.max(11, 13 * k * 1.2)));
         ctx.font = `600 ${fs}px 'Segoe UI', system-ui, sans-serif`;
         this._larg ||= new Map();
-        const ch = fs + '|' + n.titulo;
-        if (!this._larg.has(ch)) this._larg.set(ch, ctx.measureText(n.titulo).width);
-        const w = this._larg.get(ch) + 8, h = fs + 5;
+        const nome = n.id === this.sel || n.titulo.length <= 34 ? n.titulo : `${n.titulo.slice(0, 32).trim()}…`;
+        const ch = fs + '|' + nome;
+        if (!this._larg.has(ch)) this._larg.set(ch, ctx.measureText(nome).width);
+        const w = this._larg.get(ch) + 8, h = fs + 19;
         const x = p.x - w / 2, y = p.y + SOMA * 2.3 * k;
         if (ocup.some((o) => x < o.x + o.w && x + w > o.x && y < o.y + o.h && y + h > o.y)) continue;
         ocup.push({ x, y, w, h });
-        ctx.globalAlpha = al;
-        ctx.fillStyle = 'rgba(12,17,27,0.78)'; ctx.fillRect(x, y - 2, w, h);
-        ctx.fillStyle = n.id === this.sel ? '#fff' : n.kind === 'adr' ? rgba(ADR, 1) : '#dfe8f3';
+        ctx.globalAlpha = al < 0.2 ? 0.35 : 1; // só esmaece quem está fora da seleção
+        ctx.fillStyle = 'rgba(12,17,27,0.72)'; ctx.fillRect(x, y - 2, w, h);
+        ctx.fillStyle = '#fff';
         ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-        ctx.fillText(n.titulo, p.x, y);
+        ctx.fillText(nome, p.x, y);
+        ctx.font = '11px monospace'; ctx.fillStyle = rgba(n.cor, 1);
+        ctx.fillText(n.kind === 'adr' ? 'ADR · IMUTÁVEL' : String(n.area).toUpperCase(), p.x, y + fs + 3);
         ctx.globalAlpha = 1;
       }
       // quem morreu encolhe e esmaece
