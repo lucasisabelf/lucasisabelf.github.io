@@ -1,0 +1,53 @@
+@font-face{font-family:"Bricolage Grotesque";font-weight:800;font-display:swap;src:url(fontes/bricolage-grotesque.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:400;font-display:swap;src:url(fontes/dm-sans.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:600;font-display:swap;src:url(fontes/dm-sans.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(fontes/jetbrains-mono.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:700;font-display:swap;src:url(fontes/jetbrains-mono.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(fontes/manrope.woff2) format("woff2")}
+/* --acc é o laranja do desenho, só em letra grande; --acc-t é o mesmo laranja um pouco mais escuro, para texto pequeno e botão */
+:root{--bg:#f4efe6;--card:#fffaf2;--ink:#1d1a16;--mut:#706557;--acc:#e2531f;--acc-t:#cc4613;--btn:#cc4613;--line:#d9cfbf;--falha:#8a2a0a;--falha-bg:#f8d3c5;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#191613;--card:#231f1a;--ink:#f4efe6;--mut:#b5a995;--acc:#f0713f;--acc-t:#f0713f;--line:#3d362c;--falha:#f8c4b1;--falha-bg:#4a2114;color-scheme:dark}}
+*,::before,::after{box-sizing:border-box;margin:0;padding:0;letter-spacing:0}
+body{min-width:320px;min-height:100vh;background:var(--bg);color:var(--ink);font:400 16px/1.5 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration:none}svg{display:block;flex-shrink:0}b{font-weight:700}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 80px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:14px}
+h1{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(34px,6vw,60px);line-height:.95;margin:9px 0 0;font-weight:800;letter-spacing:-.03em}
+h1 span{color:var(--acc)}
+.eyebrow{display:flex;gap:6px;align-items:center;font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--mut)}
+.demo{font-size:12px;color:var(--mut);border:1px dashed var(--mut);padding:4px 10px;border-radius:99px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:20px 0;border:2px solid var(--ink)}
+.kpis div{padding:14px;border-right:1px solid var(--line)}.kpis span{font-size:12px;color:var(--mut)}
+.kpis b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:26px}.kpis .hi{color:var(--acc)}.kpis .sem{color:var(--mut)}
+.tabs{display:flex;gap:6px;margin-bottom:16px;overflow-x:auto}
+.tabs button{padding:8px 14px;border:2px solid var(--ink);background:transparent;border-radius:99px;font-weight:600;white-space:nowrap}
+.tabs button:focus-visible{outline-offset:-5px}
+.tabs [aria-current]{background:var(--ink);color:var(--bg)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+.muted{color:var(--mut)}.mono{font-family:"JetBrains Mono",monospace;font-size:13px;white-space:nowrap}.strong{font-weight:700;color:var(--acc-t)}
+.btn{display:inline-flex;gap:6px;align-items:center;background:var(--btn,#cc4613);color:#fff;border:0;padding:9px 14px;border-radius:8px;font-weight:600}
+.btn:hover{filter:brightness(1.08)}
+.table{width:fit-content;min-width:min(579px,100%);max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.tr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.grow{flex:1;min-width:160px;display:flex;flex-direction:column;overflow-wrap:anywhere}small{font-size:12px}
+.fim{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px;margin-left:auto}
+.pill{font-size:11px;text-transform:uppercase;padding:3px 8px;border-radius:99px;font-weight:700;letter-spacing:.06em;color:#1d1a16;white-space:nowrap}
+.ghost{border:1px solid var(--line);border-radius:6px;padding:6px}.ghost:hover{border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{min-width:0;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:4px 4px 0 var(--ink);overflow-wrap:anywhere}
+.card .btn{margin-top:auto}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.row .tier{margin-top:1.5px}
+.tier{font-size:11px;padding:2px 8px;border-radius:99px;font-weight:700;color:#1d1a16;white-space:nowrap}
+/* a mesma situação tem a mesma cor na etiqueta das linhas e no selo dos cartões */
+.e-na-fila,.e-desconhecido{background:#f7e3b5}.e-em-andamento{background:#cfe0f2}.e-concluida{background:#cdeed9;color:#1b7046}
+.e-falhou{background:var(--falha-bg);color:var(--falha)}.e-cancelada,.e-sem-execucao{background:#eee;color:#666}
+.e-em-dia{background:#f3c64a}.e-atrasado{background:#e0b08a}
+.big{font-family:"Bricolage Grotesque",sans-serif;font-size:28px;font-weight:800}
+.volta{position:fixed;bottom:16px;left:12px;z-index:50;display:flex;align-items:center;gap:6px;border:1px solid #ffffff1a;border-radius:99px;background:rgba(10,10,12,.8);color:#b4b4b8;padding:6px 12px;font:400 12px/16px Manrope,system-ui,sans-serif}
+.volta:hover{color:#fff}
+.vazio{border:1px dashed var(--mut);border-radius:12px;padding:28px 16px;text-align:center;color:var(--mut)}
+.aviso{display:flex;gap:10px;align-items:center;margin:16px 0;padding:12px 14px;border:2px solid var(--falha);border-radius:12px;background:var(--falha-bg);color:var(--falha)}
+.aviso.grande{align-items:flex-start;padding:20px}.aviso.grande p{margin:4px 0 14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.nota{margin:0 0 12px}
