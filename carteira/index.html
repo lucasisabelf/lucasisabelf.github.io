@@ -13,55 +13,74 @@
 <script src="dados.js" defer></script>
 <script src="painel.js" defer></script>
 </head>
-<body>
-    <header class="site-header">
-        <div class="site-header-inner">
-            <a class="site-brand" href="./index.html"><span aria-hidden="true">▰</span> Carteira</a>
-            <nav class="site-nav" aria-label="Navegação principal">
-                <a href="./index.html" aria-current="page">Visão geral</a>
-                <a href="./fiis/index.html">FIIs</a>
-                <a href="./acoes/insiders/index.html">Ações e shorts</a>
-            </nav>
+<body class="com-atalhos">
+<header class="site-header">
+    <div class="site-header-inner">
+        <div class="topo">
+            <div>
+                <p class="eyebrow">Techcode · Mercado</p>
+                <a class="site-brand" href="./index.html">Carteira<span aria-hidden="true">.</span></a>
+                <p class="subtitulo">Fundos imobiliários, compras e vendas de insiders e posição vendida, no mesmo lugar.</p>
+            </div>
+            <p class="carimbo-dados">Dados de mercado · só para consulta</p>
         </div>
-    </header>
-    <main class="page">
-        <div class="page-heading hero">
-            <h1>Painel de mercado</h1>
-            <p>Explore o ranking de fundos imobiliários, os movimentos de insiders e as séries de posição vendida.</p>
-        </div>
-        <dl class="status-grid" aria-label="Última atualização por fonte">
-            <div><dt>Atualização de FIIs</dt><dd id="data-fiis">Carregando…</dd></div>
-            <div><dt>Atualização de insiders</dt><dd id="data-insiders">Carregando…</dd></div>
-            <div><dt>Atualização de shorts</dt><dd id="data-shorts">Carregando…</dd></div>
-        </dl>
-        <div class="market-grid">
-            <section class="market-card">
-                <h2>FIIs por segmento</h2>
-                <p id="resumo-fiis">Líderes do ranking 5 em 1 com os filtros padrão.</p>
-                <ul class="preview-list" id="lista-fiis"></ul>
-                <a class="card-link" href="./fiis/index.html">Explorar FIIs →</a>
-            </section>
-            <section class="market-card">
-                <h2>Movimentos de insiders</h2>
-                <p id="resumo-insiders">Maiores valores absolutos no mês mais recente da série.</p>
-                <ul class="preview-list" id="lista-insiders"></ul>
-                <a class="card-link" href="./acoes/insiders/index.html#ranking">Abrir ranking →</a>
-            </section>
-            <section class="market-card">
-                <h2>Posição vendida</h2>
-                <p id="resumo-shorts">Carregando série de shorts…</p>
-                <canvas id="grafico-shorts" class="short-chart" width="480" height="130" role="img" hidden></canvas>
-                <p id="periodo-shorts" class="chart-caption"></p>
-                <p id="escala-shorts" class="chart-caption"></p>
-                <a class="card-link" href="./acoes/insiders/index.html#shorts">Explorar shorts →</a>
-                <a id="link-raiox" href="./acoes/insiders/index.html#raiox">Abrir Raio-X por ticker</a>
-            </section>
-        </div>
-        <noscript><p>Ative o JavaScript para carregar as prévias. Os links do menu continuam disponíveis.</p></noscript>
+        <nav class="site-nav" aria-label="Navegação principal">
+            <a href="./index.html" data-aba="geral" aria-current="page">Visão geral</a>
+            <a href="./fiis/index.html" data-aba="fiis">FIIs</a>
+            <a href="./acoes/insiders/index.html" data-aba="acoes">Ações</a>
+            <a href="./acoes/insiders/index.html#shorts" data-aba="shorts">Shorts</a>
+            <a href="./acoes/insiders/index.html#raiox" data-aba="raiox">Raio-X</a>
+            <a href="./acoes/indices-eua/" data-aba="eua">Índices nos EUA</a>
+        </nav>
+    </div>
+</header>
+<main class="page">
+<h1 class="so-leitor">Visão geral do mercado</h1>
+    <div class="grade">
+    <div class="kpis" aria-live="polite">
+        <a class="sheet" id="kpi-fii" href="./fiis/index.html"><span class="eyebrow" title="Primeiro no ranking de FIIs"><span aria-hidden="true">FII líder</span><span class="so-leitor">Primeiro no ranking de FIIs</span></span><span class="big">…</span><small></small></a>
+        <a class="sheet" id="kpi-compra" href="./acoes/insiders/index.html#ranking=compra"><span class="eyebrow" title="Maior compra de insiders"><span aria-hidden="true">Maior compra</span><span class="so-leitor">Maior compra de insiders</span></span><span class="big">…</span><small></small></a>
+        <a class="sheet" id="kpi-venda" href="./acoes/insiders/index.html#ranking=venda"><span class="eyebrow" title="Maior venda de insiders"><span aria-hidden="true">Maior venda</span><span class="so-leitor">Maior venda de insiders</span></span><span class="big">…</span><small></small></a>
+        <a class="sheet" id="kpi-short" href="./acoes/insiders/index.html#shorts"><span class="eyebrow" title="Maior posição vendida"><span aria-hidden="true">Maior short</span><span class="so-leitor">Maior posição vendida</span></span><span class="big">…</span><small></small></a>
+    </div>
+    <div class="tres">
+        <section class="sheet">
+            <h2 class="eyebrow" id="resumo-insiders">Insiders · compra e venda</h2>
+            <div class="pares" id="pares-insiders"></div>
+        </section>
+        <section class="sheet">
+            <h2 class="eyebrow" id="titulo-shorts">Posição vendida</h2>
+            <canvas id="grafico-shorts" class="short-chart" width="480" height="150" role="img" hidden></canvas>
+            <ul class="legenda" id="legenda-shorts" hidden>
+                <li><i style="background: var(--accent)"></i><span><a id="link-raiox" href="./acoes/insiders/index.html#raiox">Ações vendidas</a></span><b id="saldo-shorts"></b></li>
+                <li><i style="background: var(--line)"></i><span id="periodo-shorts"></span><b id="variacao-shorts"></b></li>
+            </ul>
+            <p class="nota" id="resumo-shorts" hidden></p>
+        </section>
+        <section class="sheet" aria-live="polite">
+            <span class="eyebrow">Radar dos dados</span>
+            <h2 id="titulo-radar">Conferindo as fontes…</h2>
+            <ul class="linhas radar">
+                <li><span><i class="icone" id="icone-fiis"></i>Fundos imobiliários <span class="chip" id="carimbo-fiis" hidden></span></span><span class="valor" id="data-fiis">…</span></li>
+                <li><span><i class="icone" id="icone-insiders"></i>Insiders <span class="chip" id="carimbo-insiders" hidden></span></span><span class="valor" id="data-insiders">…</span></li>
+                <li><span><i class="icone" id="icone-shorts"></i>Posição vendida <span class="chip" id="carimbo-shorts" hidden></span></span><span class="valor" id="data-shorts">…</span></li>
+            </ul>
+            <div class="acoes-folha"><a class="btn" href="./fiis/index.html"><i class="icone lista"></i>Ver todos os FIIs</a><a class="btn ghost" href="./acoes/insiders/index.html#ranking">Abrir ranking</a></div>
+        </section>
+    </div>
+    <section class="sheet">
+        <h2 class="eyebrow">FIIs · líderes por segmento</h2>
+        <p class="meta" id="resumo-fiis">Ranking 5 em 1 com os filtros padrão.</p>
+        <ul class="linhas" id="lista-fiis"></ul>
+    </section>
+    </div>
+    <div class="thumb-bar"><a class="btn" href="./fiis/index.html"><i class="icone lista"></i>Ver FIIs</a><a class="btn ghost" href="./acoes/insiders/index.html#ranking">Abrir ranking</a></div>
+    <noscript><p>Ative o JavaScript para carregar os números. As abas continuam disponíveis.</p></noscript>
     <footer class="site-footer">
     <p>Dados de mercado para consulta. O conteúdo não constitui recomendação de investimento.</p>
     <p>Fontes: <a href="https://www.fundamentus.com.br/">Fundamentus</a> e <a href="https://shortwatch.live/">Shortwatch</a>. As datas estão indicadas em cada seção.</p>
 </footer>
 </main>
+<a class="catalogo" href="./../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>Catálogo</a>
 </body>
 </html>

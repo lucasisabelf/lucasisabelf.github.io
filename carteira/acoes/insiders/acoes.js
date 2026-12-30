@@ -10,6 +10,31 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
         return td;
     }
 
+    // o código do ativo leva ao Raio-X em qualquer tabela
+    function celulaTicker(ticker) {
+        var td = document.createElement('td');
+        td.appendChild(linkRaioX(ticker));
+        return td;
+    }
+
+    // tipo: 'pos', 'neg' ou 'neutro'
+    function celulaCarimbo(texto, tipo) {
+        var td = document.createElement('td');
+        var selo = document.createElement('span');
+        selo.className = 'stamp ' + tipo;
+        selo.textContent = texto;
+        td.appendChild(selo);
+        return td;
+    }
+
+    function linkRaioX(ticker) {
+        var link = document.createElement('a');
+        link.className = 'ticker';
+        link.href = '#raiox=' + encodeURIComponent(ticker);
+        link.textContent = ticker;
+        return link;
+    }
+
     function formatarData(iso) {
         return iso ? iso.split('-').reverse().join('/') : '-';
     }
@@ -24,7 +49,22 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
     }
 
     // ---------- Troca de view ----------
+    const TITULOS = {
+        shorts: ['Shorts', 'Posições vendidas a descoberto em ações do IBOV e Small Cap.'],
+        raiox: ['Raio-X', 'Insiders e posição vendida de um ativo na mesma linha do tempo.'],
+        acoes: ['Ações', 'Compras e vendas de insiders em ações do IBOV e Small Cap.'],
+    };
+
     function trocarView(view) {
+        const aba = TITULOS[view] ? view : 'acoes';
+        document.getElementById('titulo-pagina').textContent = TITULOS[aba][0];
+        document.getElementById('subtitulo-pagina').textContent = TITULOS[aba][1];
+        document.title = TITULOS[aba][0] + ' | Carteira';
+        document.querySelectorAll('.site-nav a').forEach(link => {
+            if (link.dataset.aba === aba) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+        });
+        document.getElementById('filtro-global').hidden = aba !== 'acoes';
         document.querySelectorAll('.tab-btn').forEach(function (btn) {
             var selected = btn.dataset.view === view;
             btn.classList.toggle('ativo', selected);
@@ -33,7 +73,21 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
         document.querySelectorAll('.secao').forEach(function (secao) {
             secao.classList.toggle('oculto', secao.id !== 'secao-' + view);
         });
-        document.getElementById('menu-explorar').open = !['painel', 'raiox'].includes(view);
+        // as abas internas ficam no topo da folha aberta; no painel sobra só o índice, junto do gráfico que ele filtra
+        document.getElementById('abas-acoes').hidden = aba !== 'acoes' || view === 'painel';
+        if (aba === 'acoes') {
+            const secao = document.getElementById('secao-' + view);
+            const folha = secao.matches('.sheet') ? secao : secao.querySelector('.sheet');
+            const barra = document.querySelector('.barra-acoes');
+            if (view === 'painel') document.getElementById('carregar-quadrantes').before(barra);
+            else folha.prepend(barra);
+        }
+        mostrarAbaAtual();
+        // no celular a fileira rola: começa na aba anterior, inteira, para mostrar que há caminho de volta
+        const botoes = [...document.querySelectorAll('.tab-btn[data-view]')];
+        const anterior = botoes[Math.max(0, botoes.findIndex(btn => btn.dataset.view === view) - 1)];
+        const fileira = document.querySelector('.barra-acoes');
+        fileira.scrollLeft = view === 'painel' ? 0 : anterior.offsetLeft - fileira.offsetLeft;
         if (view === 'shorts') carregarShortsSeAindaNao();
         if (view === 'ranking') {
             const direcao = location.hash.split('=')[1];
@@ -83,14 +137,19 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
             tr.setAttribute('data-tipo', tipo);
             tr.setAttribute('data-data', m.data);
 
-            tr.appendChild(celula(m.ticker));
-            tr.appendChild(celula(formatarMes(m.data)));
-            tr.appendChild(celula(m.quantidade.toLocaleString('pt-BR', opcoesInteiro), classeSinal(m.quantidade)));
-            tr.appendChild(celula(reaisCompactos.format(m.valor), classeSinal(m.valor)));
+            var sinal = classeSinal(m.quantidade);
+            var ativo = celulaTicker(m.ticker);
+            if (tipo !== 'neutro') {
+                var icone = document.createElement('i');
+                icone.className = 'icone ' + (tipo === 'compra' ? 'entra' : 'sai');
+                ativo.prepend(icone);
+            }
+            tr.appendChild(celula(formatarMes(m.data), 'data'));
+            tr.appendChild(ativo);
+            tr.appendChild(celulaCarimbo({ compra: 'Compra', venda: 'Venda', neutro: 'Parado' }[tipo], sinal));
+            tr.appendChild(celula(m.quantidade.toLocaleString('pt-BR', opcoesInteiro), sinal));
             tr.appendChild(celula(m.precoMedio === 0 ? '-' : m.precoMedio.toLocaleString('pt-BR', opcoesDecimal)));
-            Array.from(tr.cells).forEach((td, i) => {
-                td.dataset.label = ['Ticker', 'Mês', 'Quantidade', 'Valor', 'Preço médio'][i];
-            });
+            tr.appendChild(celula(reaisCompactos.format(m.valor), classeSinal(m.valor)));
 
             frag.appendChild(tr);
         });
@@ -98,7 +157,25 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
         corpo.appendChild(frag);
     }
 
+    // o quadro "Período e ordem" conta no próprio rótulo o que foi mudado
+    function resumirTabela() {
+        var min = document.getElementById('dataMin').value;
+        var max = document.getElementById('dataMax').value;
+        var campo = document.getElementById('ordenarCampo').value;
+        var direcao = document.getElementById('ordenarDirecao').value;
+        var partes = [];
+        if (min || max) partes.push((min ? 'de ' + formatarData(min) : '') + (min && max ? ' ' : '') + (max ? 'até ' + formatarData(max) : ''));
+        if (campo !== 'ticker' || direcao !== 'asc') partes.push('por ' + campo + (direcao === 'asc' ? ', crescente' : ', decrescente'));
+        document.getElementById('resumo-tabela').textContent = partes.join(' · ') || 'Período e ordem';
+    }
+
+    document.addEventListener('click', function (evento) {
+        var ajustes = document.getElementById('ajustes-tabela');
+        if (!ajustes.contains(evento.target)) ajustes.open = false;
+    });
+
     function aplicarFiltros() {
+        resumirTabela();
         var ticker = document.getElementById('ticker').value;
         var tipo = document.getElementById('tipo').value;
         var dataMin = document.getElementById('dataMin').value;
@@ -120,12 +197,13 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
             if (ok) visiveis++;
         });
 
-        document.getElementById('contador').textContent = visiveis + ' de ' + linhas.length + ' movimentos exibidos';
+        document.getElementById('contador').textContent = visiveis + ' de ' + linhas.length + ' movimentos';
     }
 
     // Reordena as <tr> já existentes (não recria) — filtro continua funcionando
     // normalmente depois, já que é baseado em atributo, não em posição no DOM.
     function ordenarTabela() {
+        resumirTabela();
         var campo = document.getElementById('ordenarCampo').value;
         var direcao = document.getElementById('ordenarDirecao').value;
         var corpo = document.getElementById('corpoInsiders');
@@ -178,15 +256,15 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
             return direcao === 'compra' ? b[campo] - a[campo] : a[campo] - b[campo];
         });
         var top = filtrados.slice(0, topN);
-        renderizarBarrasRanking(grupos, campo);
+        renderizarBarrasRanking(top.slice(0, 10), campo, direcao);
 
         var corpo = document.getElementById('corpoRanking');
         corpo.replaceChildren();
         top.forEach(function (g, i) {
             var tr = document.createElement('tr');
             var classe = classeSinal(g.valorLiquido);
-            tr.appendChild(celula(i + 1));
-            tr.appendChild(celula(g.ticker));
+            tr.appendChild(celula(i + 1, 'ordem'));
+            tr.appendChild(celulaTicker(g.ticker));
             tr.appendChild(celula(g.valorLiquido.toLocaleString('pt-BR', opcoesInteiro), classe));
             tr.appendChild(celula(g.quantidadeLiquida.toLocaleString('pt-BR', opcoesInteiro), classe));
             tr.appendChild(celula(g.mesesCompra));
@@ -246,8 +324,8 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
         top.forEach(function (s, i) {
             var tr = document.createElement('tr');
             var classe = direcao === 'compra' ? 'pos' : 'neg';
-            tr.appendChild(celula(i + 1));
-            tr.appendChild(celula(s.ticker));
+            tr.appendChild(celula(i + 1, 'ordem'));
+            tr.appendChild(celulaTicker(s.ticker));
             tr.appendChild(celula(s.meses, classe));
             tr.appendChild(celula(formatarData(s.desde)));
             tr.appendChild(celula(formatarData(s.ate)));
@@ -308,8 +386,8 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
         top.forEach(function (r) {
             var tr = document.createElement('tr');
             var rotulo = r.direcao === 'venda-compra' ? 'Venda → Compra' : 'Compra → Venda';
-            tr.appendChild(celula(r.ticker));
-            tr.appendChild(celula(rotulo, r.direcao === 'venda-compra' ? 'pos' : 'neg'));
+            tr.appendChild(celulaTicker(r.ticker));
+            tr.appendChild(celulaCarimbo(rotulo, r.direcao === 'venda-compra' ? 'pos' : 'neg'));
             tr.appendChild(celula(r.valorAnterior.toLocaleString('pt-BR', opcoesInteiro), classeSinal(r.valorAnterior)));
             tr.appendChild(celula(r.valorRecente.toLocaleString('pt-BR', opcoesInteiro), classeSinal(r.valorRecente)));
             corpo.appendChild(tr);
@@ -333,8 +411,8 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
         corpo.replaceChildren();
         top.forEach(function (g, i) {
             var tr = document.createElement('tr');
-            tr.appendChild(celula(i + 1));
-            tr.appendChild(celula(g.ticker));
+            tr.appendChild(celula(i + 1, 'ordem'));
+            tr.appendChild(celulaTicker(g.ticker));
             tr.appendChild(celula(g.totalMeses));
             tr.appendChild(celula(g.mesesCompra));
             tr.appendChild(celula(g.mesesVenda));
@@ -376,8 +454,8 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
         });
 
     // ---------- Shorts (aba independente, dado carregado sob demanda) ----------
-    for (const [fonte, arquivo, prefixo] of [['insiders', 'insiders-meta.json', 'Dados de insiders · '], ['shorts', 'shorts-meta.json', 'Dados de shorts · ']]) {
-        lerJson('./' + arquivo).then(meta => mostrarData(document.getElementById(fonte + '-data'), meta.atualizadoEm, prefixo))
+    for (const [fonte, arquivo, prefixo] of [['insiders', 'insiders-meta.json', 'Insiders '], ['shorts', 'shorts-meta.json', 'shorts ']]) {
+        lerJson('./' + arquivo).then(meta => mostrarData(document.getElementById(fonte + '-data'), meta.atualizadoEm, prefixo, true))
             .catch(() => mostrarData(document.getElementById(fonte + '-data'), null, prefixo));
     }
 
@@ -398,8 +476,8 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
                 shortsCarregado = true;
                 popularTickersShorts();
                 renderizarShorts();
-                mostrarData(document.getElementById('shortsMeta'), shortsAtualizadoEm, 'Dados de shorts · ');
-                mostrarData(document.getElementById('shorts-data'), shortsAtualizadoEm, 'Dados de shorts · ');
+                document.getElementById('shortsMeta').textContent = ''; // a data já está no topo da página
+                mostrarData(document.getElementById('shorts-data'), shortsAtualizadoEm, 'shorts ', true);
                 if (correlacaoIniciada) carregarCorrelacaoSeAindaNao();
             })
             .catch(function (erro) {
@@ -440,7 +518,7 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
         var select = document.getElementById('shortsTicker');
         var atual = select.value;
         var tickers = Array.from(new Set(dadosShorts.map(function (p) { return p.ticker; }))).sort();
-        select.replaceChildren(new Option('Todos', ''));
+        select.replaceChildren(new Option('Todos os tickers', ''));
         tickers.forEach(function (t) {
             var opt = document.createElement('option');
             opt.value = t;
@@ -505,6 +583,7 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
         });
 
         renderizarGraficosShorts(filtrado);
+        renderizarResumoShorts(filtrado);
         filtrado.sort(function (a, b) {
             var va = a[campo], vb = b[campo];
             if (va === null || va === undefined) va = -Infinity;
@@ -518,8 +597,8 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
         corpo.replaceChildren();
         filtrado.forEach(function (r) {
             var tr = document.createElement('tr');
-            tr.appendChild(celula(r.ticker));
-            tr.appendChild(celula(formatarData(r.data)));
+            tr.appendChild(celulaTicker(r.ticker));
+            tr.appendChild(celula(formatarData(r.data), 'data'));
             tr.appendChild(celula(r.saldoQtd.toLocaleString('pt-BR', opcoesInteiro)));
             tr.appendChild(celula(r.precoMedio.toLocaleString('pt-BR', opcoesDecimal)));
             tr.appendChild(celula(r.saldoValor.toLocaleString('pt-BR', opcoesInteiro)));
@@ -638,8 +717,8 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
         corpo.replaceChildren();
         top.forEach(function (c, i) {
             var tr = document.createElement('tr');
-            tr.appendChild(celula(i + 1));
-            tr.appendChild(celula(c.ticker));
+            tr.appendChild(celula(i + 1, 'ordem'));
+            tr.appendChild(celulaTicker(c.ticker));
             tr.appendChild(celula(c.insiderLiquido.toLocaleString('pt-BR', opcoesInteiro), classeSinal(c.insiderLiquido)));
             tr.appendChild(celula(c.shortVarMensal === null ? '-' : c.shortVarMensal.toLocaleString('pt-BR', opcoesDecimal), classeSinal(c.shortBullish)));
             tr.appendChild(celula(c.scoreCombinado));
@@ -673,9 +752,9 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
         corpo.replaceChildren();
         convergentes.forEach(function (c) {
             var tr = document.createElement('tr');
-            var rotulo = c.direcaoConvergencia === 'alta' ? 'Convergência de Alta' : 'Convergência de Baixa';
-            tr.appendChild(celula(c.ticker));
-            tr.appendChild(celula(rotulo, c.direcaoConvergencia === 'alta' ? 'pos' : 'neg'));
+            var rotulo = c.direcaoConvergencia === 'alta' ? 'Alta' : 'Baixa';
+            tr.appendChild(celulaTicker(c.ticker));
+            tr.appendChild(celulaCarimbo(rotulo, c.direcaoConvergencia === 'alta' ? 'pos' : 'neg'));
             tr.appendChild(celula(c.insiderLiquido.toLocaleString('pt-BR', opcoesInteiro), classeSinal(c.insiderLiquido)));
             tr.appendChild(celula(c.shortVarMensal === null ? '-' : c.shortVarMensal.toLocaleString('pt-BR', opcoesDecimal), classeSinal(c.shortBullish)));
             corpo.appendChild(tr);
@@ -704,8 +783,8 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
         corpo.replaceChildren();
         divergentes.forEach(function (c) {
             var tr = document.createElement('tr');
-            tr.appendChild(celula(c.ticker));
-            tr.appendChild(celula(c.tipoDivergencia));
+            tr.appendChild(celulaTicker(c.ticker));
+            tr.appendChild(celulaCarimbo(c.tipoDivergencia, 'neutro'));
             tr.appendChild(celula(c.insiderLiquido.toLocaleString('pt-BR', opcoesInteiro), classeSinal(c.insiderLiquido)));
             tr.appendChild(celula(c.shortVarMensal === null ? '-' : c.shortVarMensal.toLocaleString('pt-BR', opcoesDecimal), classeSinal(c.shortBullish)));
             corpo.appendChild(tr);
@@ -736,8 +815,8 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
         corpo.replaceChildren();
         top.forEach(function (c, i) {
             var tr = document.createElement('tr');
-            tr.appendChild(celula(i + 1));
-            tr.appendChild(celula(c.ticker));
+            tr.appendChild(celula(i + 1, 'ordem'));
+            tr.appendChild(celulaTicker(c.ticker));
             tr.appendChild(celula((c.taxaTomadorMed * 100).toLocaleString('pt-BR', opcoesDecimal)));
             tr.appendChild(celula(c.saldoValor.toLocaleString('pt-BR', opcoesInteiro)));
             tr.appendChild(celula(c.insiderLiquido.toLocaleString('pt-BR', opcoesInteiro), 'pos'));
@@ -752,7 +831,7 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
     function popularTickersRaioX() {
         var select = document.getElementById('raioxTicker');
         if (!select || select.options.length > 1) return; // popula uma vez só
-        var tickersInsider = dadosGlobais.map(function (m) { return m.ticker; });
+        var tickersInsider = dadosGlobaisCompletos.map(function (m) { return m.ticker; });
         var tickersShort = dadosShorts.map(function (p) { return p.ticker; });
         var todos = Array.from(new Set(tickersInsider.concat(tickersShort))).sort();
         todos.forEach(function (t) {
@@ -768,14 +847,14 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
 
         var ticker = document.getElementById('raioxTicker').value;
 
-        var movimentos = dadosGlobais.filter(function (m) { return m.ticker === ticker; })
+        var movimentos = dadosGlobaisCompletos.filter(function (m) { return m.ticker === ticker; })
             .slice().sort(function (a, b) { return a.data < b.data ? 1 : -1; });
         var corpoInsider = document.getElementById('corpoRaioxInsider');
         corpoInsider.replaceChildren();
         movimentos.forEach(function (m) {
             var tipo = m.quantidade > 0 ? 'pos' : (m.quantidade < 0 ? 'neg' : 'neutro');
             var tr = document.createElement('tr');
-            tr.appendChild(celula(formatarMes(m.data)));
+            tr.appendChild(celula(formatarMes(m.data), 'data'));
             tr.appendChild(celula(m.quantidade.toLocaleString('pt-BR', opcoesInteiro), tipo));
             tr.appendChild(celula(m.valor.toLocaleString('pt-BR', opcoesInteiro), tipo));
             corpoInsider.appendChild(tr);
@@ -788,7 +867,7 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
         corpoShort.replaceChildren();
         pontos.forEach(function (p) {
             var tr = document.createElement('tr');
-            tr.appendChild(celula(formatarData(p.data)));
+            tr.appendChild(celula(formatarData(p.data), 'data'));
             tr.appendChild(celula(p.saldoQtd.toLocaleString('pt-BR', opcoesInteiro)));
             tr.appendChild(celula(p.saldoValor.toLocaleString('pt-BR', opcoesInteiro)));
             tr.appendChild(celula(p.close.toLocaleString('pt-BR', opcoesDecimal)));
@@ -813,37 +892,62 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
         if (ticker && [...select.options].some(option => option.value === ticker)) select.value = ticker;
     }
 
-    function renderizarBarrasRanking(grupos, campo) {
-        const valor = campo === 'valorLiquido' ? reaisCompactos : compacto;
-        const ordenar = sinal => grupos.filter(g => Math.sign(g[campo]) === sinal)
-            .sort((a, b) => sinal * (b[campo] - a[campo])).slice(0, 5);
-        const vendas = ordenar(-1);
-        const compras = ordenar(1);
-        const max = Math.max(1, ...[...vendas, ...compras].map(g => Math.abs(g[campo])));
-        const linhas = [...vendas, ...compras].map(g => {
+    function barras(alvo, linhas, vazio) {
+        const max = Math.max(1, ...linhas.map(l => Math.abs(l.valor)));
+        document.getElementById(alvo).replaceChildren(...(linhas.length ? linhas.map(({ ticker, valor, texto, classe }) => {
             const row = itemVisual('div', null, 'rank-row');
             const track = itemVisual('span', null, 'rank-track');
-            const sinal = g[campo] > 0 ? 'pos' : 'neg';
-            const bar = itemVisual('span', null, 'rank-bar ' + sinal);
-            bar.style.width = 50 * Math.abs(g[campo]) / max + '%';
+            const bar = itemVisual('span', null, 'rank-bar' + (classe ? ' ' + classe : ''));
+            bar.style.width = 100 * Math.abs(valor) / max + '%';
             track.setAttribute('aria-hidden', 'true');
             track.append(bar);
-            row.append(itemVisual('strong', g.ticker), track, itemVisual('span', valor.format(g[campo]), sinal));
+            row.title = `${ticker} · ${texto}`;
+            row.append(linkRaioX(ticker), track, itemVisual('span', texto, classe));
             return row;
-        });
-        document.getElementById('ranking-grafico').replaceChildren(
-            itemVisual('small', 'Vendas líquidas ← 0 → Compras líquidas'),
-            ...(linhas.length ? linhas : [itemVisual('p', 'Sem movimentos no período.')]));
+        }) : [itemVisual('p', vazio, 'meta')]));
     }
 
-    function cartaoResumo(titulo, linhas, link, rotulo) {
-        const card = itemVisual('article', null, 'mini-card');
-        card.append(itemVisual('strong', titulo));
-        for (const linha of linhas.length ? linhas : ['Sem dado no período']) card.append(itemVisual('span', linha));
-        const atalho = itemVisual('a', rotulo);
-        atalho.href = link;
-        card.append(atalho);
-        return card;
+    function renderizarBarrasRanking(top, campo, direcao) {
+        const formato = campo === 'valorLiquido' ? reaisCompactos : compacto;
+        document.getElementById('ranking-titulo').textContent = (direcao === 'compra' ? 'Maiores compras' : 'Maiores vendas') + ' no período';
+        barras('ranking-grafico', top.map(g => ({ ticker: g.ticker, valor: g[campo], texto: formato.format(g[campo]),
+            classe: direcao === 'compra' ? 'pos' : 'neg' })), 'Sem movimentos no período.');
+    }
+
+    function grupoResumo(titulo, linhas) {
+        const grupo = itemVisual('div', null, 'grupo');
+        const lista = itemVisual('ul', null, 'linhas');
+        for (const [ticker, texto, classe] of linhas) {
+            const item = itemVisual('li');
+            item.append(linkRaioX(ticker), itemVisual('span', texto, 'valor ' + (classe || '')));
+            lista.append(item);
+        }
+        grupo.append(itemVisual('h3', titulo), linhas.length ? lista : itemVisual('small', 'Sem dado no período'));
+        return grupo;
+    }
+
+    function folhaResumo(titulo, ...itens) {
+        const folha = itemVisual('section', null, 'sheet');
+        folha.append(itemVisual('h2', titulo, 'eyebrow'), ...itens);
+        return folha;
+    }
+
+    // o índice das outras visões, no desenho das regras do protótipo
+    const VISOES = [
+        ['Movimento', 'Tabela completa', 'tabela', 'cada mês de cada ativo'], ['Movimento', 'Atividade', 'atividade', 'quem se mexe mais'],
+        ['Movimento', 'Sequências', 'sequencias', 'meses seguidos na mesma direção'], ['Movimento', 'Reversões', 'reversoes', 'quem mudou de lado'],
+        ['Rankings', 'Compras', 'ranking=compra', 'maiores no período'], ['Rankings', 'Vendas', 'ranking=venda', 'maiores no período'],
+        ['Rankings', 'Score', 'score', 'insiders e short em uma nota'], ['Sinais', 'Convergência', 'convergencia', 'os dois concordam'],
+        ['Sinais', 'Divergência', 'divergencia', 'os dois discordam'], ['Sinais', 'Squeeze', 'squeeze', 'aluguel caro com compra'],
+    ];
+    function folhaVisoes() {
+        return folhaResumo('Análises prontas', itemVisual('p', 'Escolha uma para abrir a tabela com os filtros dela.', 'meta'),
+            ...VISOES.map(([grupo, nome, destino, texto]) => {
+                const linha = itemVisual('a', null, 'regra');
+                linha.href = '#' + destino;
+                linha.append(itemVisual('span', grupo, 'eyebrow'), itemVisual('span', nome, 'chip'), itemVisual('span', '→'), itemVisual('span', texto));
+                return linha;
+            }));
     }
 
     const resumoAcoes = document.getElementById('acoes-resumo');
@@ -853,11 +957,13 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
         const sequencias = [...calcularSequencias(dadosGlobais, 'compra'), ...calcularSequencias(dadosGlobais, 'venda')]
             .sort((a, b) => b.meses - a.meses).slice(0, 3);
         resumoAcoes.replaceChildren(
-            cartaoResumo('Compras · ' + mes, insiders.compras.map(r => `${r.ticker} · ${reaisCompactos.format(r.valor)}`), '#ranking=compra', 'Abrir ranking'),
-            cartaoResumo('Vendas · ' + mes, insiders.vendas.map(r => `${r.ticker} · ${reaisCompactos.format(r.valor)}`), '#ranking=venda', 'Abrir ranking'),
-            cartaoResumo('Sequências em andamento', sequencias.map(r => `${r.ticker} · ${r.meses} ${r.meses === 1 ? 'mês' : 'meses'}`), '#sequencias', 'Ver sequências'),
-            cartaoResumo('Mudanças no short', shorts.variacoes.map(r => `${r.ticker} · ${r.delta > 0 ? '▲' : r.delta < 0 ? '▼' : ''} ${compacto.format(Math.abs(r.delta))} ações`), '#shorts', 'Ver posição vendida'));
-    }).catch(() => { resumoAcoes.textContent = 'Destaques indisponíveis. O menu Explorar abre as tabelas.'; });
+            folhaResumo('Insiders e shorts · ' + mes,
+                grupoResumo('Compras', insiders.compras.map(r => [r.ticker, reaisCompactos.format(r.valor), 'pos'])),
+                grupoResumo('Vendas', insiders.vendas.map(r => [r.ticker, reaisCompactos.format(r.valor), 'neg'])),
+                grupoResumo('Sequências em andamento', sequencias.map(r => [r.ticker, `${r.meses} ${r.meses === 1 ? 'mês' : 'meses'}`])),
+                grupoResumo('Mudanças no short', shorts.variacoes.map(r => [r.ticker, `${r.delta > 0 ? '▲' : r.delta < 0 ? '▼' : ''} ${compacto.format(Math.abs(r.delta))} ações`]))),
+            folhaVisoes());
+    }).catch(() => { resumoAcoes.replaceChildren(folhaResumo('Insiders e shorts', itemVisual('p', 'Destaques indisponíveis.', 'meta')), folhaVisoes()); });
 
     function eixoQuadrantes(valores, exibir) {
         const absolutos = valores.map(Math.abs).filter(v => v > 0).sort((a, b) => a - b);
@@ -951,71 +1057,78 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
             return;
         }
         const ultimo = pontos[0];
-        const faixa = itemVisual('div', null, 'ticker-months');
-        const ultimoMes = movimentos[0]?.data || ultimo?.data;
-        if (ultimoMes) {
-            const ancora = new Date(ultimoMes.slice(0, 7) + '-01T00:00:00Z');
-            const meses = new Map(movimentos.map(m => [m.data.slice(0, 7), m.valor]));
-            for (let i = 11; i >= 0; i--) {
-                const data = new Date(Date.UTC(ancora.getUTCFullYear(), ancora.getUTCMonth() - i, 1)).toISOString().slice(0, 10);
-                const valor = meses.get(data.slice(0, 7));
-                const tipo = valor > 0 ? '▲' : valor < 0 ? '▼' : valor === 0 ? '·' : '–';
-                const mes = itemVisual('span', tipo, classeSinal(valor));
-                mes.title = `${formatarMes(data)} · ${valor === undefined ? 'sem cobertura' : reaisCompactos.format(valor)}`;
-                mes.setAttribute('aria-label', mes.title);
-                faixa.append(mes);
-            }
-        }
+        const fim = ultimo?.data || movimentos[0]?.data;
         target.replaceChildren(itemVisual('h2', ticker),
-            itemVisual('p', ultimo ? `${reais.format(ultimo.close)} em ${formatarData(ultimo.data)} · ${(ultimo.indices || []).join(' / ')} · ${compacto.format(ultimo.saldoQtd)} ações vendidas a descoberto` : 'Sem posição vendida disponível.'),
-            itemVisual('h3', 'Insiders · últimos 12 meses disponíveis'), faixa);
-        if (pontos.length) {
-            const serie = [...pontos].reverse();
-            const corte = new Date(ultimo.data + 'T00:00:00Z');
-            corte.setUTCMonth(corte.getUTCMonth() - 11, 1);
-            const mensais = movimentos.filter(m => m.data >= corte.toISOString().slice(0, 10) && m.data <= ultimo.data);
-            target.append(itemVisual('h3', 'Insiders e posição vendida'),
-                graficoRaioX(mensais, serie, corte.getTime()),
-                itemVisual('small', `${formatarMes(corte.toISOString().slice(0, 10))} a ${formatarData(ultimo.data)} · barras: saldo de insiders em R$ · linha azul: ações vendidas nas últimas observações · escalas independentes`));
-        }
+            itemVisual('p', ultimo ? `${reais.format(ultimo.close)} em ${formatarData(ultimo.data)} · ${(ultimo.indices || []).join(' / ')} · ${compacto.format(ultimo.saldoQtd)} ações vendidas a descoberto` : 'Sem posição vendida disponível.', 'meta'));
+        if (!fim) return;
+        const inicio = new Date(fim + 'T00:00:00Z');
+        inicio.setUTCMonth(inicio.getUTCMonth() - 11, 1);
+        const desde = inicio.toISOString().slice(0, 10);
+        const mensais = movimentos.filter(m => m.data >= desde && m.data <= fim);
+        target.append(graficoRaioX(mensais, [...pontos].reverse(), desde, fim),
+            itemVisual('small', 'As duas faixas dividem a mesma linha do tempo, cada uma com a sua escala.'));
     }
 
-    function graficoRaioX(movimentos, shorts, inicio) {
+    // duas faixas com o mesmo eixo de tempo: saldo mensal de insiders em cima, ações vendidas embaixo
+    function graficoRaioX(movimentos, shorts, desde, fim) {
         const ns = 'http://www.w3.org/2000/svg';
-        const svg = document.createElementNS(ns, 'svg');
-        svg.setAttribute('viewBox', '0 0 500 110');
-        svg.setAttribute('role', 'img');
-        svg.setAttribute('aria-label', 'Saldo mensal de insiders e série recente de posição vendida, com eixo temporal comum');
-        svg.classList.add('line-chart');
-        const fim = Date.parse(shorts.at(-1).data);
-        const x = data => 8 + 484 * (Date.parse(data) - inicio) / Math.max(1, fim - inicio);
-        const zero = document.createElementNS(ns, 'line');
-        for (const [attr, valor] of Object.entries({ x1: 5, x2: 495, y1: 55, y2: 55, stroke: 'var(--line)' })) zero.setAttribute(attr, valor);
-        svg.append(zero);
+        const cria = (tag, atributos, texto, dica) => {
+            const el = document.createElementNS(ns, tag);
+            for (const [nome, valor] of Object.entries(atributos)) el.setAttribute(nome, valor);
+            if (texto != null) el.textContent = texto;
+            if (dica) {
+                const titulo = document.createElementNS(ns, 'title');
+                titulo.textContent = dica;
+                el.append(titulo);
+            }
+            return el;
+        };
+        const largura = Math.max(320, Math.min(1100, document.getElementById('raiox-visual').clientWidth));
+        const svg = cria('svg', { viewBox: `0 0 ${largura} 300`, role: 'img',
+            'aria-label': 'Saldo mensal de insiders e série recente de ações vendidas, na mesma linha do tempo', class: 'line-chart' });
+        const esquerda = 8;
+        const direita = largura - 14;
+        const t0 = Date.parse(desde);
+        const t1 = Math.max(t0 + 1, Date.parse(fim));
+        const x = data => esquerda + (direita - esquerda) * (Date.parse(data) - t0) / (t1 - t0);
+        const passo = largura < 520 ? 3 : 1;
+        for (let i = 0; i < 12; i += passo) {
+            const data = new Date(t0);
+            data.setUTCMonth(data.getUTCMonth() + i);
+            const iso = data.toISOString().slice(0, 10);
+            svg.append(cria('path', { d: `M${x(iso)} 22V142M${x(iso)} 186V276`, stroke: 'var(--line)', 'stroke-width': 1 }),
+                cria('text', { x: x(iso) + 3, y: 292 }, formatarMes(iso)));
+        }
+        const zero = 82;
         const maxValor = Math.max(1, ...movimentos.map(m => Math.abs(m.valor)));
-        for (const movimento of movimentos) {
-            const altura = 50 * Math.abs(movimento.valor) / maxValor;
-            const barra = document.createElementNS(ns, 'rect');
-            for (const [attr, valor] of Object.entries({ x: x(movimento.data) - 4, y: movimento.valor >= 0 ? 55 - altura : 55,
-                height: altura, width: 8, fill: movimento.valor >= 0 ? 'var(--green)' : 'var(--red)' })) barra.setAttribute(attr, valor);
-            svg.append(barra);
+        svg.append(cria('text', { x: esquerda, y: 14 }, `Insiders por mês (máx. ${reaisCompactos.format(maxValor === 1 ? 0 : maxValor)})`),
+            cria('line', { x1: esquerda, x2: direita, y1: zero, y2: zero, stroke: 'var(--muted)', 'stroke-width': 1 }));
+        const espessura = Math.min(22, (direita - esquerda) / 12 * .5);
+        for (const m of movimentos) {
+            const altura = m.valor ? Math.max(1.5, 54 * Math.abs(m.valor) / maxValor) : 0;
+            svg.append(cria('rect', { x: Math.min(x(m.data) + 3, direita - espessura), y: m.valor >= 0 ? zero - altura : zero, width: espessura, height: altura, rx: 2,
+                fill: m.valor >= 0 ? 'var(--green)' : 'var(--red)' }, null, `${formatarMes(m.data)} · ${reaisCompactos.format(m.valor)}`));
+        }
+        if (!shorts.length) {
+            svg.append(cria('text', { x: esquerda, y: 176 }, 'Sem série de posição vendida'));
+            return svg;
         }
         const valores = shorts.map(p => p.saldoQtd);
         const min = Math.min(...valores);
-        const amplitude = Math.max(...valores) - min || 1;
-        const linha = document.createElementNS(ns, 'polyline');
-        linha.setAttribute('points', shorts.map(p => `${x(p.data)},${105 - 100 * (p.saldoQtd - min) / amplitude}`).join(' '));
-        linha.setAttribute('fill', 'none');
-        linha.setAttribute('stroke', 'var(--accent)');
-        linha.setAttribute('stroke-width', '2');
-        svg.append(linha);
+        const max = Math.max(...valores);
+        const y = v => 268 - 72 * (v - min) / (max - min || 1);
+        svg.append(cria('text', { x: esquerda, y: 176 }, `Ações vendidas (de ${compacto.format(min)} a ${compacto.format(max)})`),
+            cria('polyline', { points: shorts.map(p => `${x(p.data)},${y(p.saldoQtd)}`).join(' '), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+        for (const p of shorts) {
+            svg.append(cria('circle', { cx: x(p.data), cy: y(p.saldoQtd), r: 7, fill: 'transparent' }, null, `${formatarData(p.data)} · ${compacto.format(p.saldoQtd)} ações · ${reais.format(p.close)}`));
+        }
         return svg;
     }
 
     function graficoSeries(pontos, titulo, series) {
         const ns = 'http://www.w3.org/2000/svg';
         const svg = document.createElementNS(ns, 'svg');
-        svg.setAttribute('viewBox', '0 0 500 110');
+        svg.setAttribute('viewBox', '0 0 300 58');
         svg.setAttribute('role', 'img');
         svg.setAttribute('aria-label', titulo);
         svg.classList.add('line-chart');
@@ -1025,7 +1138,7 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
             const amplitude = Math.max(...valores) - min || 1;
             const linha = document.createElementNS(ns, 'polyline');
             linha.setAttribute('points', valores.map((v, i) =>
-                `${5 + 490 * i / Math.max(1, valores.length - 1)},${105 - (v - min) * 100 / amplitude}`).join(' '));
+                `${3 + 294 * i / Math.max(1, valores.length - 1)},${54 - (v - min) * 50 / amplitude}`).join(' '));
             linha.setAttribute('fill', 'none');
             linha.setAttribute('stroke', cor);
             linha.setAttribute('stroke-width', '2');
@@ -1038,25 +1151,52 @@ var dadosGlobaisCompletos = []; // tudo, sem filtro de índice
     function renderizarGraficosShorts(resumo) {
         const destaques = resumo.filter(r => Number.isFinite(r.varSemanal))
             .sort((a, b) => Math.abs(b.varSemanal) - Math.abs(a.varSemanal)).slice(0, 3);
-        const cartoes = destaques.map(r => {
-            const pontos = dadosShorts.filter(p => p.ticker === r.ticker)
+        document.getElementById('shorts-graficos').replaceChildren(...destaques.flatMap(r => {
+            const recentes = dadosShorts.filter(p => p.ticker === r.ticker)
                 .sort((a, b) => b.data.localeCompare(a.data)).slice(0, 30).reverse();
-            const card = itemVisual('article', null, 'mini-card');
-            const link = itemVisual('a', r.ticker + ' · Raio-X');
-            link.href = '#raiox=' + encodeURIComponent(r.ticker);
-            card.append(link, itemVisual('small', `Valor vendido · ${r.varSemanal > 0 ? '+' : ''}${numero.format(r.varSemanal)}% em 5 pregões`),
-                graficoSeries(pontos, 'Ações vendidas e cotação de ' + r.ticker, [['saldoQtd', 'var(--accent)'], ['close', 'var(--amber)']]),
-                itemVisual('small', 'Azul: ações vendidas · âmbar: cotação'));
-            return card;
-        });
-        document.getElementById('shorts-graficos').replaceChildren(...cartoes);
+            const pontos = [...new Map(recentes.map(p => [p.data, p])).values()]; // a fonte repete alguns dias
+            return [linkRaioX(r.ticker), graficoSeries(pontos, 'Ações vendidas de ' + r.ticker, [['saldoQtd', 'var(--accent)']]),
+                graficoSeries(pontos, 'Cotação de ' + r.ticker, [['close', 'var(--muted)']])];
+        }));
+        document.getElementById('shorts-variacoes').replaceChildren(...destaques.map(r => {
+            const item = itemVisual('li');
+            const nome = itemVisual('span');
+            nome.append(linkRaioX(r.ticker), ' ', itemVisual('span', 'valor vendido', 'chip'));
+            item.append(nome, itemVisual('span', `${r.varSemanal > 0 ? '▲ +' : '▼ '}${numero.format(r.varSemanal)}%`, 'valor ' + classeSinal(r.varSemanal)));
+            return item;
+        }));
+        const raiox = document.getElementById('shorts-raiox');
+        raiox.href = '#raiox' + (destaques[0] ? '=' + encodeURIComponent(destaques[0].ticker) : '');
     }
+
+    function renderizarResumoShorts(resumo) {
+        const maiores = [...resumo].sort((a, b) => b.saldoValor - a.saldoValor);
+        const pico = campo => resumo.filter(r => Number.isFinite(r[campo])).sort((a, b) => b[campo] - a[campo])[0];
+        const alta = pico('varSemanal');
+        const taxa = pico('taxaTomadorMed');
+        const total = resumo.reduce((soma, r) => soma + (r.saldoValor || 0), 0);
+        document.getElementById('shorts-kpis').replaceChildren(...[
+            ['Total vendido', reaisCompactos.format(total), `${resumo.length} tickers`],
+            ['Maior posição', maiores[0]?.ticker, maiores[0] && reaisCompactos.format(maiores[0].saldoValor)],
+            ['Maior alta em 5 pregões', alta?.ticker, alta && `${alta.varSemanal > 0 ? '+' : ''}${numero.format(alta.varSemanal)}% no valor vendido`],
+            ['Aluguel mais caro', taxa?.ticker, taxa && `${numero.format(taxa.taxaTomadorMed * 100)}% de taxa média`],
+        ].map(([rotulo, valor, detalhe]) => {
+            const folha = itemVisual('div', null, 'sheet');
+            folha.append(itemVisual('span', rotulo, 'eyebrow'), itemVisual('span', valor || '-', 'big'), itemVisual('small', detalhe || 'Sem dado'));
+            return folha;
+        }));
+        barras('shorts-maiores', maiores.slice(0, 10).map(r => ({ ticker: r.ticker, valor: r.saldoValor,
+            texto: reaisCompactos.format(r.saldoValor) })), 'Sem posição vendida para estes filtros.');
+    }
+
+    // escolher no seletor muda o endereço, para dar para compartilhar e voltar
+    document.getElementById('raioxTicker').addEventListener('change', evento => {
+        history.replaceState(null, '', '#raiox' + (evento.target.value ? '=' + encodeURIComponent(evento.target.value) : ''));
+    });
 
     function abrirViewDaUrl() {
         var view = location.hash.slice(1).split('=')[0];
-        var exists = Array.from(document.querySelectorAll('.tab-btn')).some(function (btn) {
-            return btn.dataset.view === view;
-        });
+        var exists = /^[a-z]+$/.test(view) && document.getElementById('secao-' + view);
         trocarView(exists ? view : 'painel');
     }
     window.addEventListener('hashchange', abrirViewDaUrl);

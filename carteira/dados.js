@@ -10,7 +10,8 @@ async function lerJson(url, options) {
     return response.json();
 }
 
-function mostrarData(elemento, valor, prefixo = '') {
+// curta: só dia e mês, com a data inteira na dica
+function mostrarData(elemento, valor, prefixo = '', curta = false) {
     const data = new Date(valor ?? NaN);
     if (!Number.isFinite(data.getTime())) {
         elemento.textContent = prefixo + 'Data indisponível';
@@ -19,7 +20,17 @@ function mostrarData(elemento, valor, prefixo = '') {
     const dias = Math.max(0, Math.floor((Date.now() - data.getTime()) / 86400000));
     const time = document.createElement('time');
     time.dateTime = data.toISOString();
-    time.textContent = data.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: fuso });
+    const inteira = data.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: fuso });
+    time.textContent = curta ? inteira.slice(0, 5) : inteira;
+    time.title = inteira;
     elemento.replaceChildren(prefixo, time, dias ? ` · há ${dias} ${dias === 1 ? 'dia' : 'dias'}` : '');
     elemento.classList.toggle('old', dias >= 5);
 }
+
+// no celular a faixa de abas rola: deixa a aba atual inteira à vista
+function mostrarAbaAtual() {
+    const aba = document.querySelector('.site-nav [aria-current="page"]');
+    if (aba) aba.parentElement.scrollLeft = aba.offsetLeft - (aba.parentElement.clientWidth - aba.offsetWidth) / 2;
+}
+mostrarAbaAtual();
+document.fonts?.ready.then(mostrarAbaAtual);

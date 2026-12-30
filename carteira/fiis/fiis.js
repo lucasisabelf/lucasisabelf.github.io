@@ -4,7 +4,6 @@ const colunas = ['ticker', 'segmento', 'cotacao', 'liquidez', 'rankLiquidez', 'p
 const nomes = ['Ticker', 'Segmento', 'Cotação', 'Liquidez', 'Rank liquidez', 'P/VP', 'Rank P/VP',
     'Dividend yield', 'Rank DY', 'Imóveis', 'Rank imóveis', 'Vacância', 'Rank vacância', 'Nota 5 em 1'];
 const fundos = [];
-const cores = ['#478bd5', '#2b9e78', '#9773d1', '#c66c4b', '#ad8129', '#409da4', '#c4678e'];
 const janelaGrafico = { pvp: 2.5, dy: 25 };
 let segmentos = [];
 let segmentoSelecionado = '';
@@ -14,10 +13,6 @@ function elemento(tag, texto, classe) {
     if (texto != null) el.textContent = texto;
     if (classe) el.className = classe;
     return el;
-}
-
-function cor(segmento) {
-    return cores[segmentos.indexOf(segmento) % cores.length];
 }
 
 function buscarTicker(ticker) {
@@ -52,11 +47,14 @@ function aplicarFiltros() {
     const [pMin, pMax, dMin, dMax] = faixa;
     const iMin = limite('imoveisMin');
     const segmento = segmentoSelecionado;
-    campo('segmentos').querySelectorAll('button').forEach(button => {
-        const ativo = button.dataset.segmento === segmento;
-        button.classList.toggle('ativo', ativo);
-        button.setAttribute('aria-pressed', String(ativo));
-    });
+    campo('segmentos').value = segmento;
+    const faixaTexto = (min, max) => min === null && max === null ? 'livre'
+        : min === null ? `até ${numero.format(max)}` : max === null ? `desde ${numero.format(min)}` : `${numero.format(min)} a ${numero.format(max)}`;
+    const resumo = `P/VP ${faixaTexto(pMin, pMax)} · DY ${faixaTexto(dMin, dMax)}% · ${iMin === null ? 'qualquer nº de' : iMin + ' ou mais'} imóveis`;
+    const controle = campo('resumo-filtros');
+    campo('resumo-completo').textContent = resumo;
+    controle.title = resumo;
+    controle.setAttribute('aria-label', resumo);
     const ticker = campo('buscarFii').value.trim().toUpperCase();
     const lideres = new Map();
     let total = 0;
@@ -69,12 +67,11 @@ function aplicarFiltros() {
         if (visivel) total++;
         if (passa && (!lideres.has(dado.segmento) || sum < lideres.get(dado.segmento).sum)) lideres.set(dado.segmento, dado);
     }
-    campo('contador').textContent = `${total} de ${fundos.length} FIIs exibidos`;
+    campo('contador').textContent = `${total} de ${fundos.length} FIIs`;
     const cards = segmentos.filter(seg => lideres.has(seg)).map(seg => {
         const fundo = lideres.get(seg);
         const card = elemento('button', null, 'mini-card');
         card.type = 'button';
-        card.style.setProperty('--segmento', cor(seg));
         card.append(elemento('small', seg), elemento('strong', fundo.ticker),
             elemento('span', `P/VP ${numero.format(fundo.pvp)} · DY ${numero.format(fundo.dy)}%`),
             elemento('small', `${fundo.imoveis} imóveis · vacância ${fundo.vacancia}`));
@@ -136,7 +133,7 @@ function dispersao([pMin, pMax, dMin, dMax], segmento) {
         if (fundo.pvp >= (pMin ?? 0) && fundo.pvp <= (pMax ?? Infinity) &&
             fundo.dy >= (dMin ?? 0) && fundo.dy <= (dMax ?? Infinity)) point.classList.add('in-range');
         const liquidez = Number(fundo.liquidez.replaceAll('.', '').replace(',', '.'));
-        Object.assign(point.style, { left: x(fundo.pvp) + '%', bottom: y(fundo.dy) + '%', background: cor(fundo.segmento) });
+        Object.assign(point.style, { left: x(fundo.pvp) + '%', bottom: y(fundo.dy) + '%' });
         point.style.setProperty('--size', (4 + .5 * Math.min(8, Math.log10(Math.max(1, liquidez || 1)))) + 'px');
         point.addEventListener('click', () => abrirPonto(fundo));
         plot.append(point);
@@ -205,19 +202,17 @@ function prepararFaixa(container, dados, chave, minId, maxId, unidade) {
 
 lerJson('./fiis.json').then(({ atualizadoEm, filtros, destaque, fundos: dados }) => {
     mostrarData(campo('fiis-data'), atualizadoEm, 'Dados de FIIs · ');
+    document.addEventListener('click', evento => {
+        const ajustes = document.querySelector('.ajustes');
+        if (!ajustes.contains(evento.target)) ajustes.open = false;
+    });
     for (const [id, valor] of Object.entries(filtros)) campo(id).defaultValue = valor;
     segmentos = [...new Set(dados.map(f => f.segmento))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-    for (const seg of ['', ...segmentos]) {
-        const button = elemento('button', seg || 'Todos', 'tab-btn');
-        button.type = 'button';
-        button.dataset.segmento = seg;
-        if (seg) button.style.setProperty('--segmento', cor(seg));
-        button.addEventListener('click', () => {
-            segmentoSelecionado = seg;
-            aplicarFiltros();
-        });
-        campo('segmentos').append(button);
-    }
+    campo('segmentos').append(...['', ...segmentos].map(seg => new Option(seg || 'Todos os segmentos', seg)));
+    campo('segmentos').addEventListener('change', evento => {
+        segmentoSelecionado = evento.target.value;
+        aplicarFiltros();
+    });
     prepararFaixa('faixa-pvp', dados, 'pvp', 'pvpMin', 'pvpMax', 'P/VP');
     prepararFaixa('faixa-dy', dados, 'dy', 'dyMin', 'dyMax', 'Dividend yield');
     campo('fii-escala-completa').addEventListener('change', aplicarFiltros);
@@ -238,11 +233,12 @@ lerJson('./fiis.json').then(({ atualizadoEm, filtros, destaque, fundos: dados })
             if (chave === 'sum') valor = '#' + (index + 1);
             const celula = elemento('td', valor, chave.startsWith('rank') ? 'rank rank-col' : chave === 'sum' ? 'sum' : '');
             celula.dataset.label = nomes[i];
+            if (chave === 'segmento') celula.replaceChildren(elemento('span', valor, 'chip'));
             if (chave === 'ticker') {
                 const toggle = elemento('button', valor, 'table-detail');
                 toggle.type = 'button';
                 toggle.setAttribute('aria-expanded', 'false');
-                const info = elemento('small', `Cotação ${dado.cotacao} · ${dado.imoveis} imóveis · Vacância ${dado.vacancia} · Soma dos ranks ${dado.sum}`, 'fii-detail');
+                const info = elemento('small', `${dado.segmento} · Cotação ${dado.cotacao} · Liquidez ${dado.liquidez} · ${dado.imoveis} imóveis · Vacância ${dado.vacancia} · Soma dos ranks ${dado.sum}`, 'fii-detail');
                 info.hidden = true;
                 toggle.addEventListener('click', () => {
                     const expandido = linha.classList.toggle('expandido');
@@ -252,14 +248,7 @@ lerJson('./fiis.json').then(({ atualizadoEm, filtros, destaque, fundos: dados })
                 celula.classList.add('detail-cell');
                 celula.replaceChildren(toggle, info);
             }
-            if (['pvp', 'dy', 'vacancia'].includes(chave)) {
-                const medido = chave === 'vacancia' ? Number(dado.vacancia.replace('%', '').replace(',', '.')) : dado[chave];
-                if (Number.isFinite(medido) && medido >= 0) {
-                    celula.classList.add('metric-cell');
-                    const escala = chave === 'pvp' ? 2 : chave === 'dy' ? 20 : 100;
-                    celula.style.setProperty('--metric', Math.min(100, 100 * medido / escala) + '%');
-                }
-            }
+            if (['cotacao', 'imoveis'].includes(chave)) celula.classList.add('sec');
             if (chave === 'sum') celula.title = 'Soma dos ranks: ' + dado.sum;
             linha.append(celula);
         });

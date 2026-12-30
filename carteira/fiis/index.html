@@ -12,66 +12,64 @@
 <link rel="stylesheet" href="../painel.css">
 <script src="../dados.js" defer></script>
 </head>
-<body>
+<body class="pagina-fiis">
 <header class="site-header">
     <div class="site-header-inner">
-        <a class="site-brand" href="../index.html"><span aria-hidden="true">▰</span> Carteira</a>
+        <div class="topo">
+            <div>
+                <p class="eyebrow">Techcode · Mercado</p>
+                <a class="site-brand" href="../index.html">Carteira<span aria-hidden="true">.</span></a>
+                <p class="subtitulo">Ranking 5 em 1: liquidez, P/VP, dividend yield, imóveis e vacância somados em uma nota só. Menor soma, melhor posição.</p>
+            </div>
+            <p id="fiis-data" class="carimbo-dados" aria-live="polite">Carregando dados de FIIs…</p>
+        </div>
         <nav class="site-nav" aria-label="Navegação principal">
-            <a href="../index.html">Visão geral</a>
-            <a href="../fiis/index.html" aria-current="page">FIIs</a>
-            <a href="../acoes/insiders/index.html">Ações e shorts</a>
+            <a href="../index.html" data-aba="geral">Visão geral</a>
+            <a href="../fiis/index.html" data-aba="fiis" aria-current="page">FIIs</a>
+            <a href="../acoes/insiders/index.html" data-aba="acoes">Ações</a>
+            <a href="../acoes/insiders/index.html#shorts" data-aba="shorts">Shorts</a>
+            <a href="../acoes/insiders/index.html#raiox" data-aba="raiox">Raio-X</a>
+            <a href="../acoes/indices-eua/" data-aba="eua">Índices nos EUA</a>
         </nav>
     </div>
 </header>
 <main class="page">
-<div class="page-heading"><h1>Fundos imobiliários</h1><p>Ranking 5 em 1 por segmento e filtros de mercado.</p></div><p id="fiis-data" class="meta" aria-live="polite">Carregando dados de FIIs…</p><div id="fii-destaque" class="destaque" hidden></div><div class="filtros"><div class="filtro"><label for="buscarFii">Buscar ticker</label><input id="buscarFii" type="search" placeholder="Ex.: HGLG11" oninput="aplicarFiltros()"></div>
-    <div class="filtro">
-        <label>P/VP (min - max)</label>
-        <div class="campos">
-            <input type="number" step="0.01" id="pvpMin" placeholder="min" oninput="aplicarFiltros()">
-            <span>-</span>
-            <input type="number" step="0.01" id="pvpMax" placeholder="max" oninput="aplicarFiltros()">
+<h1 class="so-leitor">Fundos imobiliários</h1><div class="grade">
+<section class="sheet" aria-label="Todos os FIIs">
+<div class="filtros">
+    <div class="filtro"><label for="buscarFii" class="so-leitor">Buscar ticker</label><input id="buscarFii" type="search" placeholder="Buscar ticker…" oninput="aplicarFiltros()"></div>
+    <div class="filtro"><label for="segmentos" class="so-leitor">Segmento</label><select id="segmentos"></select></div>
+    <details class="ajustes">
+        <summary id="resumo-filtros"><span id="resumo-completo">P/VP, dividend yield e imóveis</span><span class="resumo-curto">P/VP, DY e imóveis</span></summary>
+        <div>
+        <div>
+        <div class="filtro" role="group" aria-label="P/VP, mínimo e máximo">
+            <label for="pvpMin">P/VP</label>
+            <input type="number" step="0.01" id="pvpMin" placeholder="mín" oninput="aplicarFiltros()">
+            <label for="pvpMax">a</label>
+            <input type="number" step="0.01" id="pvpMax" placeholder="máx" oninput="aplicarFiltros()">
         </div>
-        <div class="range-tools" id="faixa-pvp"></div>
-    </div>
-    <div class="filtro">
-        <label>Dividend Yield % (min - max, max = Selic)</label>
-        <div class="campos">
-            <input type="number" step="0.01" id="dyMin" placeholder="min" oninput="aplicarFiltros()">
-            <span>-</span>
-            <input type="number" step="0.01" id="dyMax" placeholder="max" oninput="aplicarFiltros()">
+            <div class="range-tools" id="faixa-pvp"></div>
         </div>
-        <div class="range-tools" id="faixa-dy"></div>
-    </div>
-    <div class="filtro">
-        <label>Qtd Imóveis (mínimo)</label>
-        <div class="campos">
-            <input type="number" step="1" id="imoveisMin" placeholder="min" oninput="aplicarFiltros()">
+        <div>
+        <div class="filtro" role="group" aria-label="Dividend yield em %, mínimo e máximo (o máximo padrão é a Selic)">
+            <label for="dyMin">DY %</label>
+            <input type="number" step="0.01" id="dyMin" placeholder="mín" oninput="aplicarFiltros()">
+            <label for="dyMax">a</label>
+            <input type="number" step="0.01" id="dyMax" placeholder="máx" title="O padrão é a Selic" oninput="aplicarFiltros()">
         </div>
-    </div>
-    <div class="filtro segmento-filtro">
-        <span>Segmento</span>
-        <div id="segmentos" class="tab-group" role="group" aria-label="Filtrar por segmento"></div>
-    </div>
-    <div class="filtro filtro-check">
-        <input type="checkbox" id="ocultarRanks" checked onchange="aplicarVisibilidadeRanks()">
-        <label for="ocultarRanks">Ocultar colunas de rank</label>
-    </div>
-</div><section>
-<h2>Líderes por segmento</h2>
-<p class="meta">Seguem os filtros numéricos e ignoram a busca por ticker e o seletor de segmento.</p>
-<div id="fii-lideres" class="mini-grid"></div>
-</section>
-<section class="chart-panel">
-<h2>P/VP × dividend yield</h2>
-<p class="meta">A área azul mostra as faixas selecionadas. A linha tracejada marca a Selic de referência.</p>
-<div class="scatter-controls">
-    <label><input type="checkbox" id="fii-escala-completa"> Mostrar valores extremos</label>
-    <small id="fii-escala-resumo" aria-live="polite"></small>
+            <div class="range-tools" id="faixa-dy" title="A linha marca a Selic"></div>
+        </div>
+        <div class="filtro">
+            <label for="imoveisMin">Imóveis, mínimo</label>
+            <input type="number" step="1" id="imoveisMin" placeholder="mín" oninput="aplicarFiltros()">
+        </div>
+        <div class="filtro"><input type="checkbox" id="ocultarRanks" checked onchange="aplicarVisibilidadeRanks()"><label for="ocultarRanks">Ocultar colunas de rank</label></div>
+        </div>
+    </details>
+    <span id="contador"></span>
 </div>
-<div id="fii-dispersao" class="fii-plot"></div>
-</section>
-<h2>Todos os FIIs</h2><div id="contador"></div><div class="table-scroll" tabindex="0" role="region" aria-label="Ranking completo de FIIs"><table id="tabelaFiis">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Ranking completo de FIIs"><table id="tabelaFiis">
 <thead>
 <tr>
     <th>Papel</th>
@@ -92,11 +90,29 @@
 </thead>
 <tbody></tbody>
 </table></div>
+</section>
+<div id="fii-destaque" class="sheet destaque" hidden></div>
+<section class="sheet">
+<h2 class="eyebrow">Líderes por segmento</h2>
+<p class="meta">Seguem os filtros numéricos e ignoram a busca por ticker e o seletor de segmento.</p>
+<div id="fii-lideres" class="mini-grid"></div>
+</section>
+<section class="sheet">
+<h2 class="eyebrow">P/VP × dividend yield</h2>
+<p class="meta">A área destacada mostra as faixas escolhidas nos filtros. A linha tracejada marca a Selic de referência.</p>
+<div class="scatter-controls">
+    <label><input type="checkbox" id="fii-escala-completa"> Mostrar valores extremos</label>
+    <small id="fii-escala-resumo" aria-live="polite"></small>
+</div>
+<div id="fii-dispersao" class="fii-plot"></div>
+</section>
+</div>
 <script src="fiis.js" defer></script>
 <footer class="site-footer">
     <p>Dados de mercado para consulta. O conteúdo não constitui recomendação de investimento.</p>
     <p>Fontes: <a href="https://www.fundamentus.com.br/">Fundamentus</a> e <a href="https://shortwatch.live/">Shortwatch</a>. As datas estão indicadas em cada seção.</p>
 </footer>
 </main>
+<a class="catalogo" href="../../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>Catálogo</a>
 </body>
 </html>

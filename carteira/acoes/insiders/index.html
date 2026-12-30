@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Ações e shorts | Carteira</title>
+<title>Ações | Carteira</title>
 <meta name="description" content="Explore os movimentos de insiders, as posições vendidas e o Raio-X de ações do IBOV e Small Cap.">
 <meta property="og:title" content="Ações e shorts | Carteira">
 <meta property="og:description" content="Explore os movimentos de insiders, as posições vendidas e o Raio-X de ações do IBOV e Small Cap.">
@@ -15,96 +15,109 @@
 <body>
 <header class="site-header">
     <div class="site-header-inner">
-        <a class="site-brand" href="../../index.html"><span aria-hidden="true">▰</span> Carteira</a>
+        <div class="topo">
+            <div>
+                <p class="eyebrow">Techcode · Mercado</p>
+                <a class="site-brand" href="../../index.html">Carteira<span aria-hidden="true">.</span></a>
+                <p class="subtitulo" id="subtitulo-pagina">Compras e vendas de insiders em ações do IBOV e Small Cap.</p>
+            </div>
+            <div class="carimbo-dados"><span id="insiders-data" aria-live="polite">Insiders…</span> · <span id="shorts-data" aria-live="polite">shorts…</span></div>
+        </div>
         <nav class="site-nav" aria-label="Navegação principal">
-            <a href="../../index.html">Visão geral</a>
-            <a href="../../fiis/index.html">FIIs</a>
-            <a href="../../acoes/insiders/index.html" aria-current="page">Ações e shorts</a>
+            <a href="../../index.html" data-aba="geral">Visão geral</a>
+            <a href="../../fiis/index.html" data-aba="fiis">FIIs</a>
+            <a href="../../acoes/insiders/index.html" data-aba="acoes" aria-current="page">Ações</a>
+            <a href="../../acoes/insiders/index.html#shorts" data-aba="shorts">Shorts</a>
+            <a href="../../acoes/insiders/index.html#raiox" data-aba="raiox">Raio-X</a>
+            <a href="../../acoes/indices-eua/" data-aba="eua">Índices nos EUA</a>
         </nav>
     </div>
 </header>
 <main class="page">
-<div class="page-heading"><h1>Ações e shorts</h1><p>Movimentos de insiders e posições vendidas de ações do IBOV e Small Cap.</p></div><p class="meta" id="insiders-data" aria-live="polite">Carregando data de insiders…</p><p id="shorts-data" class="meta" aria-live="polite">Carregando data de shorts…</p><div class="tabs" aria-label="Visualizações"><div class="tab-group"><button class="tab-btn ativo" data-view="painel">Painel</button></div><details class="explorar" id="menu-explorar"><summary>Explorar</summary><div class="tab-group">
-    <button class="tab-btn" data-view="tabela">Tabela completa</button>
-    <button class="tab-btn" data-view="ranking">Ranking</button>
-    <button class="tab-btn" data-view="sequencias">Sequências</button>
-    <button class="tab-btn" data-view="reversoes">Reversões</button>
-    <button class="tab-btn" data-view="atividade">Atividade</button>
-    <button class="tab-btn" data-view="shorts">Shorts</button>
-    <button class="tab-btn" data-view="score">Score</button>
-    <button class="tab-btn" data-view="convergencia">Convergência</button>
-    <button class="tab-btn" data-view="divergencia">Divergência</button>
-    <button class="tab-btn" data-view="squeeze">Squeeze</button>
-    </div></details><div class="tab-group"><button class="tab-btn" data-view="raiox">Raio-X por ticker</button></div>
+<h1 class="so-leitor" id="titulo-pagina">Ações</h1>
+<div class="barra-acoes">
+<div class="tabs" id="abas-acoes" aria-label="Visualizações de ações">
+    <div class="tab-group" role="group" aria-label="Resumo"><button type="button" class="tab-btn" data-view="painel">Painel</button></div>
+    <div class="tab-group" role="group" aria-label="Movimentos"><button type="button" class="tab-btn" data-view="tabela">Tabela completa</button><button type="button" class="tab-btn" data-view="atividade">Atividade</button><button type="button" class="tab-btn" data-view="sequencias">Sequências</button><button type="button" class="tab-btn" data-view="reversoes">Reversões</button></div>
+    <div class="tab-group" role="group" aria-label="Rankings"><button type="button" class="tab-btn" data-view="ranking">Ranking</button><button type="button" class="tab-btn" data-view="score">Score</button></div>
+    <div class="tab-group" role="group" aria-label="Sinais"><button type="button" class="tab-btn" data-view="convergencia">Convergência</button><button type="button" class="tab-btn" data-view="divergencia">Divergência</button><button type="button" class="tab-btn" data-view="squeeze">Squeeze</button></div>
 </div>
-<div class="filtros">
+<div id="filtro-global">
     <div class="filtro">
-        <label>Índice</label>
+        <label for="filtroIndice" class="so-leitor">Índice</label>
         <select id="filtroIndice" onchange="aplicarFiltroIndice()">
             <option value="">IBOV + Small Cap (padrão)</option>
             <option value="IBOV">Só IBOV</option>
             <option value="SMLL">Só Small Cap</option>
         </select>
     </div>
-</div><section id="secao-painel" class="secao">
-        <div class="mini-grid" id="acoes-resumo" aria-live="polite"></div>
-        <section class="chart-panel">
-            <h2>Insiders × posição vendida</h2>
+</div>
+</div><section id="secao-painel" class="secao grade">
+        <div class="duas" id="acoes-resumo" aria-live="polite"></div>
+        <section class="sheet">
+            <h2 class="eyebrow">Insiders × posição vendida</h2>
             <p class="meta">Saldo de insiders em 12 meses × variação mensal do valor da posição vendida. Selecione um ponto para abrir o Raio-X.</p>
             <button type="button" class="tab-btn" id="carregar-quadrantes">Carregar gráfico de quadrantes</button>
             <div id="quadrantes"></div>
         </section>
-    </section><section id="secao-tabela" class="secao oculto"><div class="filtros"><div class="filtro"><label>Ticker</label><select id="ticker" onchange="aplicarFiltros()"><option value="">Todos</option><option value="ABCB4">ABCB4</option><option value="ABEV3">ABEV3</option><option value="ALOS3">ALOS3</option><option value="ALPA4">ALPA4</option><option value="ALUP11">ALUP11</option><option value="ANIM3">ANIM3</option><option value="ARML3">ARML3</option><option value="ASAI3">ASAI3</option><option value="AUAU3">AUAU3</option><option value="AURE3">AURE3</option><option value="AXIA3">AXIA3</option><option value="AZZA3">AZZA3</option><option value="B3SA3">B3SA3</option><option value="BBAS3">BBAS3</option><option value="BBDC3">BBDC3</option><option value="BBDC4">BBDC4</option><option value="BBSE3">BBSE3</option><option value="BEEF3">BEEF3</option><option value="BMOB3">BMOB3</option><option value="BPAC11">BPAC11</option><option value="BRAP4">BRAP4</option><option value="BRAV3">BRAV3</option><option value="BRBI11">BRBI11</option><option value="BRSR6">BRSR6</option><option value="CAML3">CAML3</option><option value="CASH3">CASH3</option><option value="CBAV3">CBAV3</option><option value="CEAB3">CEAB3</option><option value="CMIG4">CMIG4</option><option value="CMIN3">CMIN3</option><option value="COGN3">COGN3</option><option value="CPFE3">CPFE3</option><option value="CPLE3">CPLE3</option><option value="CSAN3">CSAN3</option><option value="CSMG3">CSMG3</option><option value="CSNA3">CSNA3</option><option value="CURY3">CURY3</option><option value="CVCB3">CVCB3</option><option value="CXSE3">CXSE3</option><option value="CYRE3">CYRE3</option><option value="DASA3">DASA3</option><option value="DESK3">DESK3</option><option value="DIRR3">DIRR3</option><option value="DXCO3">DXCO3</option><option value="ECOR3">ECOR3</option><option value="EGIE3">EGIE3</option><option value="EMBJ3">EMBJ3</option><option value="ENEV3">ENEV3</option><option value="ENGI11">ENGI11</option><option value="EQTL3">EQTL3</option><option value="EVEN3">EVEN3</option><option value="EZTC3">EZTC3</option><option value="FESA4">FESA4</option><option value="FLRY3">FLRY3</option><option value="FRAS3">FRAS3</option><option value="GGBR4">GGBR4</option><option value="GGPS3">GGPS3</option><option value="GMAT3">GMAT3</option><option value="GOAU4">GOAU4</option><option value="GRND3">GRND3</option><option value="HAPV3">HAPV3</option><option value="HBOR3">HBOR3</option><option value="HBSA3">HBSA3</option><option value="HYPE3">HYPE3</option><option value="IGTI11">IGTI11</option><option value="INTB3">INTB3</option><option value="IRBR3">IRBR3</option><option value="ISAE4">ISAE4</option><option value="ITSA4">ITSA4</option><option value="ITUB4">ITUB4</option><option value="JHSF3">JHSF3</option><option value="JSLG3">JSLG3</option><option value="KEPL3">KEPL3</option><option value="KLBN11">KLBN11</option><option value="LAVV3">LAVV3</option><option value="LEVE3">LEVE3</option><option value="LJQQ3">LJQQ3</option><option value="LOGG3">LOGG3</option><option value="LREN3">LREN3</option><option value="LWSA3">LWSA3</option><option value="MBRF3">MBRF3</option><option value="MDIA3">MDIA3</option><option value="MDNE3">MDNE3</option><option value="MGLU3">MGLU3</option><option value="MILS3">MILS3</option><option value="MOTV3">MOTV3</option><option value="MOVI3">MOVI3</option><option value="MRVE3">MRVE3</option><option value="MULT3">MULT3</option><option value="MYPK3">MYPK3</option><option value="NATU3">NATU3</option><option value="OPCT3">OPCT3</option><option value="ORVR3">ORVR3</option><option value="PETR3">PETR3</option><option value="PETR4">PETR4</option><option value="PGMN3">PGMN3</option><option value="PINE4">PINE4</option><option value="PLPL3">PLPL3</option><option value="PNVL3">PNVL3</option><option value="POMO3">POMO3</option><option value="POMO4">POMO4</option><option value="POSI3">POSI3</option><option value="PRIO3">PRIO3</option><option value="PRNR3">PRNR3</option><option value="PSSA3">PSSA3</option><option value="QUAL3">QUAL3</option><option value="RADL3">RADL3</option><option value="RAIL3">RAIL3</option><option value="RANI3">RANI3</option><option value="RAPT4">RAPT4</option><option value="RDOR3">RDOR3</option><option value="RECV3">RECV3</option><option value="RENT3">RENT3</option><option value="RIAA3">RIAA3</option><option value="SANB11">SANB11</option><option value="SAPR11">SAPR11</option><option value="SBFG3">SBFG3</option><option value="SBSP3">SBSP3</option><option value="SEER3">SEER3</option><option value="SIMH3">SIMH3</option><option value="SLCE3">SLCE3</option><option value="SMFT3">SMFT3</option><option value="SMTO3">SMTO3</option><option value="SOJA3">SOJA3</option><option value="SUZB3">SUZB3</option><option value="TAEE11">TAEE11</option><option value="TEND3">TEND3</option><option value="TFCO4">TFCO4</option><option value="TGMA3">TGMA3</option><option value="TIMS3">TIMS3</option><option value="TOTS3">TOTS3</option><option value="TTEN3">TTEN3</option><option value="TUPY3">TUPY3</option><option value="UGPA3">UGPA3</option><option value="UNIP6">UNIP6</option><option value="USIM5">USIM5</option><option value="VALE3">VALE3</option><option value="VAMO3">VAMO3</option><option value="VBBR3">VBBR3</option><option value="VIVA3">VIVA3</option><option value="VIVT3">VIVT3</option><option value="VLID3">VLID3</option><option value="VTRU3">VTRU3</option><option value="VULC3">VULC3</option><option value="WEGE3">WEGE3</option><option value="YDUQ3">YDUQ3</option></select></div><div class="filtro">
-    <label>Tipo</label>
+    </section><section id="secao-tabela" class="secao oculto sheet"><div class="filtros"><div class="filtro"><label for="ticker" class="so-leitor">Ticker</label><select id="ticker" onchange="aplicarFiltros()"><option value="">Todos os tickers</option><option value="ABCB4">ABCB4</option><option value="ABEV3">ABEV3</option><option value="ALOS3">ALOS3</option><option value="ALPA4">ALPA4</option><option value="ALUP11">ALUP11</option><option value="ANIM3">ANIM3</option><option value="ARML3">ARML3</option><option value="ASAI3">ASAI3</option><option value="AUAU3">AUAU3</option><option value="AURE3">AURE3</option><option value="AXIA3">AXIA3</option><option value="AZZA3">AZZA3</option><option value="B3SA3">B3SA3</option><option value="BBAS3">BBAS3</option><option value="BBDC3">BBDC3</option><option value="BBDC4">BBDC4</option><option value="BBSE3">BBSE3</option><option value="BEEF3">BEEF3</option><option value="BMOB3">BMOB3</option><option value="BPAC11">BPAC11</option><option value="BRAP4">BRAP4</option><option value="BRAV3">BRAV3</option><option value="BRBI11">BRBI11</option><option value="BRSR6">BRSR6</option><option value="CAML3">CAML3</option><option value="CASH3">CASH3</option><option value="CBAV3">CBAV3</option><option value="CEAB3">CEAB3</option><option value="CMIG4">CMIG4</option><option value="CMIN3">CMIN3</option><option value="COGN3">COGN3</option><option value="CPFE3">CPFE3</option><option value="CPLE3">CPLE3</option><option value="CSAN3">CSAN3</option><option value="CSMG3">CSMG3</option><option value="CSNA3">CSNA3</option><option value="CURY3">CURY3</option><option value="CVCB3">CVCB3</option><option value="CXSE3">CXSE3</option><option value="CYRE3">CYRE3</option><option value="DASA3">DASA3</option><option value="DESK3">DESK3</option><option value="DIRR3">DIRR3</option><option value="DXCO3">DXCO3</option><option value="ECOR3">ECOR3</option><option value="EGIE3">EGIE3</option><option value="EMBJ3">EMBJ3</option><option value="ENEV3">ENEV3</option><option value="ENGI11">ENGI11</option><option value="EQTL3">EQTL3</option><option value="EVEN3">EVEN3</option><option value="EZTC3">EZTC3</option><option value="FESA4">FESA4</option><option value="FLRY3">FLRY3</option><option value="FRAS3">FRAS3</option><option value="GGBR4">GGBR4</option><option value="GGPS3">GGPS3</option><option value="GMAT3">GMAT3</option><option value="GOAU4">GOAU4</option><option value="GRND3">GRND3</option><option value="HAPV3">HAPV3</option><option value="HBOR3">HBOR3</option><option value="HBSA3">HBSA3</option><option value="HYPE3">HYPE3</option><option value="IGTI11">IGTI11</option><option value="INTB3">INTB3</option><option value="IRBR3">IRBR3</option><option value="ISAE4">ISAE4</option><option value="ITSA4">ITSA4</option><option value="ITUB4">ITUB4</option><option value="JHSF3">JHSF3</option><option value="JSLG3">JSLG3</option><option value="KEPL3">KEPL3</option><option value="KLBN11">KLBN11</option><option value="LAVV3">LAVV3</option><option value="LEVE3">LEVE3</option><option value="LJQQ3">LJQQ3</option><option value="LOGG3">LOGG3</option><option value="LREN3">LREN3</option><option value="LWSA3">LWSA3</option><option value="MBRF3">MBRF3</option><option value="MDIA3">MDIA3</option><option value="MDNE3">MDNE3</option><option value="MGLU3">MGLU3</option><option value="MILS3">MILS3</option><option value="MOTV3">MOTV3</option><option value="MOVI3">MOVI3</option><option value="MRVE3">MRVE3</option><option value="MULT3">MULT3</option><option value="MYPK3">MYPK3</option><option value="NATU3">NATU3</option><option value="OPCT3">OPCT3</option><option value="ORVR3">ORVR3</option><option value="PETR3">PETR3</option><option value="PETR4">PETR4</option><option value="PGMN3">PGMN3</option><option value="PINE4">PINE4</option><option value="PLPL3">PLPL3</option><option value="PNVL3">PNVL3</option><option value="POMO3">POMO3</option><option value="POMO4">POMO4</option><option value="POSI3">POSI3</option><option value="PRIO3">PRIO3</option><option value="PRNR3">PRNR3</option><option value="PSSA3">PSSA3</option><option value="QUAL3">QUAL3</option><option value="RADL3">RADL3</option><option value="RAIL3">RAIL3</option><option value="RANI3">RANI3</option><option value="RAPT4">RAPT4</option><option value="RDOR3">RDOR3</option><option value="RECV3">RECV3</option><option value="RENT3">RENT3</option><option value="RIAA3">RIAA3</option><option value="SANB11">SANB11</option><option value="SAPR11">SAPR11</option><option value="SBFG3">SBFG3</option><option value="SBSP3">SBSP3</option><option value="SEER3">SEER3</option><option value="SIMH3">SIMH3</option><option value="SLCE3">SLCE3</option><option value="SMFT3">SMFT3</option><option value="SMTO3">SMTO3</option><option value="SOJA3">SOJA3</option><option value="SUZB3">SUZB3</option><option value="TAEE11">TAEE11</option><option value="TEND3">TEND3</option><option value="TFCO4">TFCO4</option><option value="TGMA3">TGMA3</option><option value="TIMS3">TIMS3</option><option value="TOTS3">TOTS3</option><option value="TTEN3">TTEN3</option><option value="TUPY3">TUPY3</option><option value="UGPA3">UGPA3</option><option value="UNIP6">UNIP6</option><option value="USIM5">USIM5</option><option value="VALE3">VALE3</option><option value="VAMO3">VAMO3</option><option value="VBBR3">VBBR3</option><option value="VIVA3">VIVA3</option><option value="VIVT3">VIVT3</option><option value="VLID3">VLID3</option><option value="VTRU3">VTRU3</option><option value="VULC3">VULC3</option><option value="WEGE3">WEGE3</option><option value="YDUQ3">YDUQ3</option></select></div><div class="filtro">
+    <label for="tipo" class="so-leitor">Tipo</label>
     <select id="tipo" onchange="aplicarFiltros()">
-        <option value="">Todos</option>
+        <option value="">Todos os tipos</option>
         <option value="movimento" selected>Com movimento</option>
         <option value="compra">Compra</option>
         <option value="venda">Venda</option>
         <option value="neutro">Sem movimento</option>
     </select>
 </div>
+<details class="ajustes" id="ajustes-tabela">
+<summary id="resumo-tabela">Período e ordem</summary>
+<div>
 <div class="filtro">
-    <label>Data (de - até)</label>
+    <label for="dataMin">De</label>
     <div class="campos">
         <input type="date" id="dataMin" oninput="aplicarFiltros()">
-        <span>-</span>
-        <input type="date" id="dataMax" oninput="aplicarFiltros()">
+            <label for="dataMax">até</label>
+            <input type="date" id="dataMax" oninput="aplicarFiltros()">
     </div>
 </div>
 <div class="filtro">
-    <label>Ordenar por</label>
+    <label for="ordenarCampo" class="so-leitor">Ordenar por</label>
     <select id="ordenarCampo" onchange="ordenarTabela()">
-        <option value="ticker">Nome (Ticker)</option>
-        <option value="data">Data</option>
+        <option value="ticker">Ordenar por ticker</option>
+        <option value="data">Ordenar por data</option>
     </select>
 </div>
 <div class="filtro">
-    <label>Direção</label>
+    <label for="ordenarDirecao" class="so-leitor">Direção</label>
     <select id="ordenarDirecao" onchange="ordenarTabela()">
         <option value="asc">Crescente</option>
         <option value="desc">Decrescente</option>
     </select>
 </div>
 </div>
-<div id="contador" class="contador">Carregando...</div>
+</details>
+
+    <span id="contador" class="contador">Carregando...</span>
+</div>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Movimentos de insiders"><table id="tabelaInsiders">
 <thead>
 <tr>
-    <th>Ticker</th>
     <th>Data</th>
+    <th>Ticker</th>
+    <th>Movimento</th>
     <th>Quantidade</th>
-    <th>Valor (R$)</th>
     <th>Preço Médio</th>
+    <th>Valor (R$)</th>
 </tr>
 </thead>
 <tbody id="corpoInsiders"></tbody>
 </table></div>
-</section><section id="secao-ranking" class="secao oculto">
-<div class="meta">Soma de cada ticker no período escolhido — "Maiores Compras" só considera tickers com líquido positivo, "Maiores Vendas" só com líquido negativo.</div>
+</section><section id="secao-ranking" class="secao oculto grade">
+<div class="sheet">
 <div class="filtros">
     <div class="filtro">
-        <label>Período</label>
+        <label for="rankingPeriodo" class="so-leitor">Período</label>
         <select id="rankingPeriodo" onchange="atualizarPeriodoCustomizado('ranking'); renderizarRanking();">
             <option value="3">Últimos 3 meses</option>
             <option value="6">Últimos 6 meses</option>
@@ -115,33 +128,33 @@
         </select>
     </div>
     <div class="filtro" id="rankingCustomizado" style="display:none;">
-        <label>De - até</label>
+        <label for="rankingDataMin">De</label>
         <div class="campos">
             <input type="date" id="rankingDataMin" oninput="renderizarRanking()">
-            <span>-</span>
+            <label for="rankingDataMax">até</label>
             <input type="date" id="rankingDataMax" oninput="renderizarRanking()">
         </div>
     </div>
     <div class="filtro">
-        <label>Métrica</label>
+        <label for="rankingMetrica" class="so-leitor">Métrica</label>
         <select id="rankingMetrica" onchange="renderizarRanking()">
             <option value="valor">Valor (R$)</option>
             <option value="quantidade">Quantidade</option>
         </select>
     </div>
     <div class="filtro">
-        <label>Direção</label>
+        <label for="rankingDirecao" class="so-leitor">Direção</label>
         <select id="rankingDirecao" onchange="renderizarRanking()">
             <option value="compra">Maiores Compras</option>
             <option value="venda">Maiores Vendas</option>
         </select>
     </div>
     <div class="filtro">
-        <label>Top N</label>
+        <label for="rankingTopN">Mostrar</label>
         <input type="number" id="rankingTopN" value="10" min="1" step="1" oninput="renderizarRanking()">
     </div>
+    <span id="contadorRanking" class="contador"></span>
 </div>
-<div id="ranking-grafico" class="rank-chart"></div><div id="contadorRanking" class="contador"></div>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Ranking de insiders"><table>
 <thead>
 <tr>
@@ -156,22 +169,25 @@
 </thead>
 <tbody id="corpoRanking"></tbody>
 </table></div>
-</section><section id="secao-sequencias" class="secao oculto">
-<div class="meta">Meses consecutivos (a partir do mais recente) em que o ticker só teve compra (ou só venda) de insiders — um mês sem movimento quebra a sequência.</div>
+<div class="nota">Soma de cada ticker no período escolhido — "Maiores Compras" só considera tickers com líquido positivo, "Maiores Vendas" só com líquido negativo.</div>
+</div>
+<section class="sheet"><h2 class="eyebrow" id="ranking-titulo">Ranking</h2><div id="ranking-grafico" class="rank-chart"></div></section>
+</section><section id="secao-sequencias" class="secao oculto sheet">
 <div class="filtros">
     <div class="filtro">
-        <label>Direção</label>
+        <label for="sequenciaDirecao" class="so-leitor">Direção</label>
         <select id="sequenciaDirecao" onchange="renderizarSequencias()">
             <option value="compra">Sequências de Compra</option>
             <option value="venda">Sequências de Venda</option>
         </select>
     </div>
     <div class="filtro">
-        <label>Top N</label>
+        <label for="sequenciaTopN">Mostrar</label>
         <input type="number" id="sequenciaTopN" value="10" min="1" step="1" oninput="renderizarSequencias()">
     </div>
+
+    <span id="contadorSequencias" class="contador"></span>
 </div>
-<div id="contadorSequencias" class="contador"></div>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Sequências"><table>
 <thead>
 <tr>
@@ -185,23 +201,24 @@
 </thead>
 <tbody id="corpoSequencias"></tbody>
 </table></div>
-</section><section id="secao-reversoes" class="secao oculto">
-<div class="meta">Compara a soma dos últimos 3 meses de cada ticker com a soma dos 3 meses anteriores — sinais opostos indicam mudança de direção. Janela fixa (não é um filtro de período).</div>
+<div class="nota">Meses consecutivos (a partir do mais recente) em que o ticker só teve compra (ou só venda) de insiders — um mês sem movimento quebra a sequência.</div>
+</section><section id="secao-reversoes" class="secao oculto sheet">
 <div class="filtros">
     <div class="filtro">
-        <label>Direção</label>
+        <label for="reversaoDirecao" class="so-leitor">Direção</label>
         <select id="reversaoDirecao" onchange="renderizarReversoes()">
-            <option value="">Todas</option>
+            <option value="">Todas as direções</option>
             <option value="venda-compra">Venda → Compra</option>
             <option value="compra-venda">Compra → Venda</option>
         </select>
     </div>
     <div class="filtro">
-        <label>Top N</label>
+        <label for="reversaoTopN">Mostrar</label>
         <input type="number" id="reversaoTopN" value="10" min="1" step="1" oninput="renderizarReversoes()">
     </div>
+
+    <span id="contadorReversoes" class="contador"></span>
 </div>
-<div id="contadorReversoes" class="contador"></div>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Reversões"><table>
 <thead>
 <tr>
@@ -213,11 +230,11 @@
 </thead>
 <tbody id="corpoReversoes"></tbody>
 </table></div>
-</section><section id="secao-atividade" class="secao oculto">
-<div class="meta">Tickers com insiders mais ativos no período — soma de meses com compra + meses com venda, independente da direção.</div>
+<div class="nota">Compara a soma dos últimos 3 meses de cada ticker com a soma dos 3 meses anteriores — sinais opostos indicam mudança de direção. Janela fixa (não é um filtro de período).</div>
+</section><section id="secao-atividade" class="secao oculto sheet">
 <div class="filtros">
     <div class="filtro">
-        <label>Período</label>
+        <label for="atividadePeriodo" class="so-leitor">Período</label>
         <select id="atividadePeriodo" onchange="atualizarPeriodoCustomizado('atividade'); renderizarAtividade();">
             <option value="3">Últimos 3 meses</option>
             <option value="6">Últimos 6 meses</option>
@@ -228,19 +245,20 @@
         </select>
     </div>
     <div class="filtro" id="atividadeCustomizado" style="display:none;">
-        <label>De - até</label>
+        <label for="atividadeDataMin">De</label>
         <div class="campos">
             <input type="date" id="atividadeDataMin" oninput="renderizarAtividade()">
-            <span>-</span>
+            <label for="atividadeDataMax">até</label>
             <input type="date" id="atividadeDataMax" oninput="renderizarAtividade()">
         </div>
     </div>
     <div class="filtro">
-        <label>Top N</label>
+        <label for="atividadeTopN">Mostrar</label>
         <input type="number" id="atividadeTopN" value="10" min="1" step="1" oninput="renderizarAtividade()">
     </div>
+
+    <span id="contadorAtividade" class="contador"></span>
 </div>
-<div id="contadorAtividade" class="contador"></div>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Atividade"><table>
 <thead>
 <tr>
@@ -254,15 +272,34 @@
 </thead>
 <tbody id="corpoAtividade"></tbody>
 </table></div>
-</section><section id="secao-shorts" class="secao oculto">
-<div class="meta" id="shortsMeta">Carregando dados de shorts...</div>
+<div class="nota">Tickers com insiders mais ativos no período — soma de meses com compra + meses com venda, independente da direção.</div>
+</section><section id="secao-shorts" class="secao oculto grade">
+<div class="kpis" id="shorts-kpis" aria-live="polite"></div>
+<div class="tres">
+<section class="sheet">
+<h2 class="eyebrow">Maiores posições vendidas</h2>
+<div id="shorts-maiores" class="rank-chart"></div>
+</section>
+<section class="sheet">
+<h2 class="eyebrow">Últimas 30 observações</h2>
+<div id="shorts-graficos" class="series"></div>
+<ul class="legenda"><li><i style="background: var(--accent)"></i><span>Ações vendidas</span></li><li><i style="background: var(--muted)"></i><span>Cotação, em escala própria</span></li></ul>
+</section>
+<section class="sheet">
+<span class="eyebrow">Variação em 5 pregões</span>
+<h2>Quem mais mudou</h2>
+<ul class="linhas radar" id="shorts-variacoes"></ul>
+<div class="acoes-folha"><a class="btn" id="shorts-raiox" href="#raiox"><i class="icone lista"></i>Abrir Raio-X</a><a class="btn ghost" href="#squeeze">Ver squeeze</a></div>
+</section>
+</div>
+<section class="sheet" aria-label="Todas as posições">
 <div class="filtros">
     <div class="filtro">
-        <label>Ticker</label>
-        <select id="shortsTicker" onchange="renderizarShorts()"><option value="">Todos</option></select>
+        <label for="shortsTicker" class="so-leitor">Ticker</label>
+        <select id="shortsTicker" onchange="renderizarShorts()"><option value="">Todos os tickers</option></select>
     </div>
     <div class="filtro">
-        <label>Índice</label>
+        <label for="shortsIndice" class="so-leitor">Índice</label>
         <select id="shortsIndice" onchange="renderizarShorts()">
             <option value="">IBOV + Small Cap (padrão)</option>
             <option value="IBOV">Só IBOV</option>
@@ -270,47 +307,48 @@
         </select>
     </div>
     <div class="filtro">
-        <label>Ordenar por</label>
+        <label for="shortsOrdenarCampo" class="so-leitor">Ordenar por</label>
         <select id="shortsOrdenarCampo" onchange="renderizarShorts()">
-            <option value="ticker">Ticker</option>
-            <option value="saldoValor" selected>Saldo (R$)</option>
-            <option value="varSemanal">Var. Semanal</option>
-            <option value="varMensal">Var. Mensal</option>
-            <option value="plShort">P/L Short</option>
+            <option value="ticker">Ordenar por ticker</option>
+            <option value="saldoValor" selected>Ordenar por saldo (R$)</option>
+            <option value="varSemanal">Ordenar por var. semanal</option>
+            <option value="varMensal">Ordenar por var. mensal</option>
+            <option value="plShort">Ordenar por P/L short</option>
         </select>
     </div>
     <div class="filtro">
-        <label>Direção</label>
+        <label for="shortsOrdenarDirecao" class="so-leitor">Direção</label>
         <select id="shortsOrdenarDirecao" onchange="renderizarShorts()">
             <option value="desc" selected>Decrescente</option>
             <option value="asc">Crescente</option>
         </select>
     </div>
+    <span id="contadorShorts" class="contador"></span>
 </div>
-<div id="shorts-graficos" class="mini-grid"></div>
-<div id="contadorShorts" class="contador"></div>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Posição vendida"><table>
 <thead>
 <tr>
     <th>Ticker</th>
     <th>Data</th>
     <th>Saldo (qtd)</th>
-    <th>Preço Médio (R$)</th>
+    <th title="Preço Médio (R$)">Preço médio</th>
     <th>Saldo (R$)</th>
-    <th>Taxa Tomador Média (%)</th>
-    <th>Cotação Atual (R$)</th>
-    <th>Var. Semanal (%)</th>
-    <th>Var. Mensal (%)</th>
-    <th>P/L Short (%)</th>
+    <th title="Taxa Tomador Média (%)">Taxa (%)</th>
+    <th title="Cotação Atual (R$)">Cotação</th>
+    <th title="Var. Semanal (%)">Semana (%)</th>
+    <th title="Var. Mensal (%)">Mês (%)</th>
+    <th title="P/L Short (%)">P/L (%)</th>
 </tr>
 </thead>
 <tbody id="corpoShorts"></tbody>
 </table></div>
-</section><section id="secao-score" class="secao oculto">
-<div class="meta">Cruza o líquido comprado/vendido por insiders nos últimos 12 meses com a variação mensal do saldo short (invertida) — soma de ranks (não os valores brutos, que estão em unidades diferentes), menor = maior convicção de alta combinada.</div>
+<p class="nota">O gráfico das maiores posições mostra o valor vendido a descoberto no último dia de cada ticker e segue estes filtros.</p>
+<div class="nota" id="shortsMeta">Carregando dados de shorts...</div>
+</section>
+</section><section id="secao-score" class="secao oculto sheet">
 <div class="filtros">
     <div class="filtro">
-        <label>Índice</label>
+        <label for="scoreIndice" class="so-leitor">Índice</label>
         <select id="scoreIndice" onchange="renderizarScore()">
             <option value="">IBOV + Small Cap (padrão)</option>
             <option value="IBOV">Só IBOV</option>
@@ -318,18 +356,19 @@
         </select>
     </div>
     <div class="filtro">
-        <label>Direção</label>
+        <label for="scoreDirecao" class="so-leitor">Direção</label>
         <select id="scoreDirecao" onchange="renderizarScore()">
             <option value="alta">Convicção de Alta</option>
             <option value="baixa">Convicção de Baixa</option>
         </select>
     </div>
     <div class="filtro">
-        <label>Top N</label>
+        <label for="scoreTopN">Mostrar</label>
         <input type="number" id="scoreTopN" value="20" min="1" step="1" oninput="renderizarScore()">
     </div>
+
+    <span id="contadorScore" class="contador"></span>
 </div>
-<div id="contadorScore" class="contador"></div>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Score combinado"><table>
 <thead>
 <tr>
@@ -342,13 +381,13 @@
 </thead>
 <tbody id="corpoScore"></tbody>
 </table></div>
+<div class="nota">Cruza o líquido comprado/vendido por insiders nos últimos 12 meses com a variação mensal do saldo short (invertida) — soma de ranks (não os valores brutos, que estão em unidades diferentes), menor = maior convicção de alta combinada.</div>
 </section>
 
-<section id="secao-convergencia" class="secao oculto">
-<div class="meta">Tickers onde insider e short apontam na mesma direção: insider comprando + short caindo (Alta), ou insider vendendo + short subindo (Baixa).</div>
+<section id="secao-convergencia" class="secao oculto sheet">
 <div class="filtros">
     <div class="filtro">
-        <label>Índice</label>
+        <label for="convergenciaIndice" class="so-leitor">Índice</label>
         <select id="convergenciaIndice" onchange="renderizarConvergencia()">
             <option value="">IBOV + Small Cap (padrão)</option>
             <option value="IBOV">Só IBOV</option>
@@ -356,15 +395,16 @@
         </select>
     </div>
     <div class="filtro">
-        <label>Direção</label>
+        <label for="convergenciaDirecao" class="so-leitor">Direção</label>
         <select id="convergenciaDirecao" onchange="renderizarConvergencia()">
-            <option value="">Ambas</option>
+            <option value="">Ambas as direções</option>
             <option value="alta">Só Alta</option>
             <option value="baixa">Só Baixa</option>
         </select>
     </div>
+
+    <span id="contadorConvergencia" class="contador"></span>
 </div>
-<div id="contadorConvergencia" class="contador"></div>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Convergência"><table>
 <thead>
 <tr>
@@ -376,21 +416,22 @@
 </thead>
 <tbody id="corpoConvergencia"></tbody>
 </table></div>
+<div class="nota">Tickers onde insider e short apontam na mesma direção: insider comprando + short caindo (Alta), ou insider vendendo + short subindo (Baixa).</div>
 </section>
 
-<section id="secao-divergencia" class="secao oculto">
-<div class="meta">Tickers onde insider e short discordam: insider comprando enquanto o short sobe, ou insider vendendo enquanto o short cai — o "quem sabe mais" entre os dois sinais.</div>
+<section id="secao-divergencia" class="secao oculto sheet">
 <div class="filtros">
     <div class="filtro">
-        <label>Índice</label>
+        <label for="divergenciaIndice" class="so-leitor">Índice</label>
         <select id="divergenciaIndice" onchange="renderizarDivergencia()">
             <option value="">IBOV + Small Cap (padrão)</option>
             <option value="IBOV">Só IBOV</option>
             <option value="SMLL">Só Small Cap</option>
         </select>
     </div>
+
+    <span id="contadorDivergencia" class="contador"></span>
 </div>
-<div id="contadorDivergencia" class="contador"></div>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Divergência"><table>
 <thead>
 <tr>
@@ -402,13 +443,13 @@
 </thead>
 <tbody id="corpoDivergencia"></tbody>
 </table></div>
+<div class="nota">Tickers onde insider e short discordam: insider comprando enquanto o short sobe, ou insider vendendo enquanto o short cai — o "quem sabe mais" entre os dois sinais.</div>
 </section>
 
-<section id="secao-squeeze" class="secao oculto">
-<div class="meta">Candidatos a short squeeze: compra recente de insider (últimos 12 meses) combinada com taxa de aluguel alta — proxy de papel "apertado"/escasso pra quem quer vender a descoberto, já que % do free float e Days to Cover não vêm da série histórica coletada.</div>
+<section id="secao-squeeze" class="secao oculto sheet">
 <div class="filtros">
     <div class="filtro">
-        <label>Índice</label>
+        <label for="squeezeIndice" class="so-leitor">Índice</label>
         <select id="squeezeIndice" onchange="renderizarSqueeze()">
             <option value="">IBOV + Small Cap (padrão)</option>
             <option value="IBOV">Só IBOV</option>
@@ -416,11 +457,12 @@
         </select>
     </div>
     <div class="filtro">
-        <label>Top N</label>
+        <label for="squeezeTopN">Mostrar</label>
         <input type="number" id="squeezeTopN" value="15" min="1" step="1" oninput="renderizarSqueeze()">
     </div>
+
+    <span id="contadorSqueeze" class="contador"></span>
 </div>
-<div id="contadorSqueeze" class="contador"></div>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Squeeze"><table>
 <thead>
 <tr>
@@ -433,28 +475,31 @@
 </thead>
 <tbody id="corpoSqueeze"></tbody>
 </table></div>
+<div class="nota">Candidatos a short squeeze: compra recente de insider (últimos 12 meses) combinada com taxa de aluguel alta — proxy de papel "apertado"/escasso pra quem quer vender a descoberto, já que % do free float e Days to Cover não vêm da série histórica coletada.</div>
 </section>
 
-<section id="secao-raiox" class="secao oculto">
-<div class="meta">Linha do tempo de um único ticker: movimentos de insider lado a lado com os últimos 30 dias de saldo short.</div>
+<section id="secao-raiox" class="secao oculto grade">
+<div class="sheet">
 <div class="filtros">
     <div class="filtro">
-        <label>Ticker</label>
-        <select id="raioxTicker" onchange="renderizarRaioX()"><option value="">Selecione...</option></select>
+        <label for="raioxTicker" class="so-leitor">Ticker</label>
+        <select id="raioxTicker" onchange="renderizarRaioX()"><option value="">Escolher ticker…</option></select>
     </div>
+    <span id="contadorRaiox" class="contador">Selecione um ticker.</span>
 </div>
-<div id="raiox-visual" class="chart-panel" hidden></div><div id="contadorRaiox" class="contador">Selecione um ticker.</div>
-<div style="display:flex; gap:1.5rem; flex-wrap:wrap;">
-<div style="flex:1; min-width:300px;">
-<h2>Movimentos de Insider</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Movimentos do ticker"><table>
+<div id="raiox-visual" hidden></div>
+</div>
+<div class="duas">
+<div class="sheet">
+<h2 class="eyebrow">Movimentos de Insider</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Movimentos do ticker"><table class="um-texto">
 <thead><tr><th>Data</th><th>Quantidade</th><th>Valor (R$)</th></tr></thead>
 <tbody id="corpoRaioxInsider"></tbody>
 </table></div>
 </div>
-<div style="flex:1; min-width:300px;">
-<h2>Série de Short (últimos 30 dias)</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Série de shorts do ticker"><table>
+<div class="sheet">
+<h2 class="eyebrow">Série de Short (últimos 30 dias)</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Série de shorts do ticker"><table class="um-texto">
 <thead><tr><th>Data</th><th>Saldo (qtd)</th><th>Saldo (R$)</th><th>Cotação (R$)</th></tr></thead>
 <tbody id="corpoRaioxShort"></tbody>
 </table></div>
@@ -466,5 +511,6 @@
     <p>Fontes: <a href="https://www.fundamentus.com.br/">Fundamentus</a> e <a href="https://shortwatch.live/">Shortwatch</a>. As datas estão indicadas em cada seção.</p>
 </footer>
 </main>
+<a class="catalogo" href="../../../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>Catálogo</a>
 </body>
 </html>
