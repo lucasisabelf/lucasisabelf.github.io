@@ -8,34 +8,52 @@
     <meta property="og:title" content="Métricas | TechEcode">
     <meta property="og:description" content="O que os workflows automáticos fizeram: vídeos, views, afiliados, execuções.">
     <meta property="og:type" content="website">
+    <link rel="icon" href="../carteira/carteira.svg" type="image/svg+xml">
+    <script>document.documentElement.classList.add('com-menu')</script>
     <link rel="stylesheet" href="metricas.css">
 </head>
 <body>
-    <header class="site-header">
-        <div class="site-header-inner">
-            <a class="site-brand" href="../index.html"><span aria-hidden="true">▰</span> TechEcode</a>
-            <nav class="site-nav" aria-label="Navegação">
+    <!-- Ícones: Lucide (licença ISC, © Lucide Contributors; partes Feather, MIT, © Cole Bemis). -->
+    <header class="cabecalho">
+        <div>
+            <a class="marca" href="../index.html"><span class="marca-icone"><svg class="i" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span><span>TechEcode<small>AUTOMAÇÃO</small></span></a>
+            <nav class="navegacao" id="navegacao" aria-label="Navegação principal">
+                <a href="../index.html">Início</a>
+                <a href="../carteira/index.html">Carteira</a>
+                <a href="../concursos/index.html">Concursos</a>
+                <a href="../cerebro/index.html">Cérebro</a>
+                <a href="../cerebro-mercado/index.html">Pesquisador</a>
+                <a href="../mediaos/index.html">MediaOS</a>
+                <a href="../afiliados/index.html">Afiliados</a>
+                <a href="./index.html" aria-current="page">Métricas</a>
+            </nav>
+            <div class="cabecalho-direita">
+                <button type="button" class="botao-menu" id="menu" aria-label="Navegação" aria-controls="navegacao" aria-expanded="false"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+            </div>
+        </div>
+    </header>
+    <main class="miolo">
+        <section class="abertura" id="resumo">
+            <span class="rotulo">Operação</span>
+            <h1>Métricas dos workflows</h1>
+            <p>O que a automação fez: vídeos publicados, views, afiliados e a saúde das execuções. Todas as plataformas somadas, só números.</p>
+            <p class="estado"><span class="ponto"></span><span id="atualizado" role="status">Carregando…</span></p>
+        </section>
+
+        <div class="barra">
+            <nav class="secoes" aria-label="Seções da página">
                 <a href="#resumo">Resumo</a>
                 <a href="#videos">Vídeos</a>
                 <a href="#views">Views</a>
                 <a href="#afiliados">Afiliados</a>
+                <a href="#execucoes">Execuções</a>
                 <a href="#workflows">Workflows</a>
             </nav>
-        </div>
-    </header>
-    <main class="page">
-        <section class="page-heading" id="resumo">
-            <h1>Métricas dos workflows</h1>
-            <p>O que a automação fez: vídeos publicados, views, afiliados e a saúde das execuções. Todas as plataformas somadas,
-                só números. <span id="atualizado">Carregando…</span></p>
-            <p class="aviso">O registro centralizado das execuções começou em 13/12/2026: os dias anteriores aparecem quase vazios, e o histórico cresce um dia por vez.</p>
-        </section>
-
-        <div class="filtro" role="group" aria-label="Período">
-            <span>Período:</span>
-            <button type="button" data-dias="7">7 dias</button>
-            <button type="button" data-dias="30" aria-pressed="true">30 dias</button>
-            <button type="button" data-dias="90">90 dias</button>
+            <div class="filtro" role="group" aria-label="Período">
+                <button type="button" data-dias="7" aria-pressed="false">7 dias</button>
+                <button type="button" data-dias="30" aria-pressed="true">30 dias</button>
+                <button type="button" data-dias="90" aria-pressed="false">90 dias</button>
+            </div>
         </div>
 
         <section class="tiles" id="tiles" aria-label="Números do período"></section>
@@ -87,11 +105,15 @@
         <section class="painel" id="workflows">
             <h2>Workflows no período</h2>
             <p class="nota">Os 25 que mais rodaram.</p>
-            <div class="rolar"><table class="tabela" id="t-workflows"></table></div>
+            <div class="rolar" tabindex="0" role="region" aria-label="Tabela de workflows"><table class="tabela" id="t-workflows"></table></div>
         </section>
 
-        <p class="rodape" id="fontes"></p>
+        <p class="aviso">O registro centralizado das execuções começou em 13/12/2026: os dias anteriores aparecem quase vazios, e o histórico cresce um dia por vez. Dia vazio no meio do gráfico é dia sem registro.</p>
     </main>
+    <footer class="rodape miolo">
+        <span><span class="marca-icone"><svg class="i" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span>TechEcode</span>
+        <span id="fontes"></span>
+    </footer>
     <div class="dica" id="dica" role="tooltip" hidden></div>
     <script src="metricas.js"></script>
 </body>
