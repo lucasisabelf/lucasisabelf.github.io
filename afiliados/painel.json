@@ -2,15 +2,45 @@
  "contrato": "painel-afiliados/v1",
  "publico": true,
  "exemplo": false,
- "atualizado_em": "2026-12-30T10:46:08-03:00",
+ "atualizado_em": "2026-12-31T01:49:05-03:00",
  "sem_leitura": [],
  "numeros": {
-  "aprovadas": 438,
+  "aprovadas": 453,
   "na_fila": 0,
   "novas_7d": 133,
   "pedidos_atendidos": 45
  },
  "movimento": [
+  {
+   "id": "R-185",
+   "tipo": "rodada",
+   "titulo": "Beleza e cuidados pessoais",
+   "quando": "2026-12-30T18:01:00-03:00",
+   "estado": "concluida",
+   "minutos": 6,
+   "novas": 5,
+   "tentativas": null
+  },
+  {
+   "id": "R-186",
+   "tipo": "rodada",
+   "titulo": "Pet",
+   "quando": "2026-12-30T18:01:00-03:00",
+   "estado": "concluida",
+   "minutos": 12,
+   "novas": 5,
+   "tentativas": null
+  },
+  {
+   "id": "R-187",
+   "tipo": "rodada",
+   "titulo": "Tecnologia",
+   "quando": "2026-12-30T18:01:00-03:00",
+   "estado": "concluida",
+   "minutos": 18,
+   "novas": 5,
+   "tentativas": null
+  },
   {
    "id": "R-178",
    "tipo": "rodada",
@@ -100,55 +130,185 @@
    "minutos": 22,
    "novas": 5,
    "tentativas": null
-  },
-  {
-   "id": "R-160",
-   "tipo": "rodada",
-   "titulo": "Beleza e cuidados pessoais",
-   "quando": "2026-12-26T06:00:28-03:00",
-   "estado": "concluida",
-   "minutos": 5,
-   "novas": 5,
-   "tentativas": null
-  },
-  {
-   "id": "R-161",
-   "tipo": "rodada",
-   "titulo": "Pet",
-   "quando": "2026-12-26T06:00:28-03:00",
-   "estado": "concluida",
-   "minutos": 10,
-   "novas": 5,
-   "tentativas": null
   }
  ],
  "nichos": [
   {
    "nome": "Pet",
    "estado": "em-dia",
-   "rodadas": 28,
+   "rodadas": 29,
    "termos": null,
-   "aprovadas": 168,
-   "ultima": "2026-12-30T06:19:25-03:00"
+   "aprovadas": 173,
+   "ultima": "2026-12-30T18:12:34-03:00"
   },
   {
    "nome": "Tecnologia",
    "estado": "em-dia",
-   "rodadas": 29,
+   "rodadas": 30,
    "termos": null,
-   "aprovadas": 166,
-   "ultima": "2026-12-30T06:14:44-03:00"
+   "aprovadas": 171,
+   "ultima": "2026-12-30T18:18:59-03:00"
   },
   {
    "nome": "Beleza e cuidados pessoais",
    "estado": "em-dia",
-   "rodadas": 21,
+   "rodadas": 22,
    "termos": null,
-   "aprovadas": 104,
-   "ultima": "2026-12-30T06:04:46-03:00"
+   "aprovadas": 109,
+   "ultima": "2026-12-30T18:06:34-03:00"
   }
  ],
  "ofertas": [
+  {
+   "nicho": "Tecnologia",
+   "titulo": "Mouse Sem Fio Recarregável Bluetooth2.4g Gamer Ergonômico",
+   "preco": 59.99,
+   "preco_de": 194,
+   "desconto_pct": 69.1,
+   "nota": 4.9,
+   "quando": "2026-12-30T18:18:59-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Tecnologia",
+   "titulo": "Mouse Sem Fio Bluetooth Recarregável Ergonômico2.4ggenérica",
+   "preco": 64.99,
+   "preco_de": 182.46,
+   "desconto_pct": 64.4,
+   "nota": 4.9,
+   "quando": "2026-12-30T18:18:59-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Tecnologia",
+   "titulo": "Mouse Sem Fio Recarregável Wireles Optico Led Rgb Ergonômico",
+   "preco": 48.98,
+   "preco_de": 137.35,
+   "desconto_pct": 64.3,
+   "nota": 4.8,
+   "quando": "2026-12-30T18:18:59-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Tecnologia",
+   "titulo": "Mouse Sem Fio Dual Bluetooth 2.4GHz USB Recarregável Silencioso Para Notebook PC",
+   "preco": 20.99,
+   "preco_de": 45,
+   "desconto_pct": 53.4,
+   "nota": 4.8,
+   "quando": "2026-12-30T18:18:59-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Tecnologia",
+   "titulo": "Mouse Gamer Attack Shark X11 22000dpi Sem Fio Usb Bluetooth",
+   "preco": 207.1,
+   "preco_de": 429,
+   "desconto_pct": 51.7,
+   "nota": 4.9,
+   "quando": "2026-12-30T18:18:59-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Pet",
+   "titulo": "Tapete Higiênico Pets Blue Premium Ultra Dry 82x60cm 30 und Atrativo canino",
+   "preco": 62,
+   "preco_de": 129.9,
+   "desconto_pct": 52.3,
+   "nota": 4.9,
+   "quando": "2026-12-30T18:12:34-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Pet",
+   "titulo": "Tapete Higiênico Super Premium Super Blue Alta Absorção Tamanho 82x60cm 30 Unidades Branco",
+   "preco": 74.99,
+   "preco_de": 149.9,
+   "desconto_pct": 50,
+   "nota": 4.8,
+   "quando": "2026-12-30T18:12:34-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Pet",
+   "titulo": "Tapete Higiênico 80x60 30un Pata Limpa Descartável Cachorro Pet Cão Fralda Manta Absorvente",
+   "preco": 54.9,
+   "preco_de": 99.9,
+   "desconto_pct": 45,
+   "nota": 4.6,
+   "quando": "2026-12-30T18:12:34-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Pet",
+   "titulo": "Tapete Higiênico 50 Unidades 60x45cm Com Gel Absorvente Fralda Manta Pet Cão Com Fitas Adesivas Anti Odor Atrativo Canino Branco para cachorro borda absorvente",
+   "preco": 42.9,
+   "preco_de": 74.9,
+   "desconto_pct": 42.7,
+   "nota": 4.5,
+   "quando": "2026-12-30T18:12:34-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Pet",
+   "titulo": "Tapete Higiênico Higienepet P/ Cães 60x60cm 30 Unidades Carvão Bamboo",
+   "preco": 39.9,
+   "preco_de": 68.9,
+   "desconto_pct": 42.1,
+   "nota": 4.8,
+   "quando": "2026-12-30T18:12:34-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Beleza e cuidados pessoais",
+   "titulo": "Cola Adesivo Elite Hs 10 3ml Com Anvisa Extensão De Cílios",
+   "preco": 53.9,
+   "preco_de": 90,
+   "desconto_pct": 40.1,
+   "nota": 4.8,
+   "quando": "2026-12-30T18:06:34-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Beleza e cuidados pessoais",
+   "titulo": "Cola Aurora Cherry Lash Adesivo Para Extensão De Cílios 3ml",
+   "preco": 59.97,
+   "preco_de": 99,
+   "desconto_pct": 39.4,
+   "nota": 4.9,
+   "quando": "2026-12-30T18:06:34-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Beleza e cuidados pessoais",
+   "titulo": "Cola Conceito Beleza Clear Para Extensão De Cílios",
+   "preco": 78.9,
+   "preco_de": 129.9,
+   "desconto_pct": 39.3,
+   "nota": 4.7,
+   "quando": "2026-12-30T18:06:34-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Beleza e cuidados pessoais",
+   "titulo": "Cola Adesivo Cherry Lash Legacy - 3g Para Extensão De Cílios",
+   "preco": 64.9,
+   "preco_de": 99.99,
+   "desconto_pct": 35.1,
+   "nota": 4.8,
+   "quando": "2026-12-30T18:06:34-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Beleza e cuidados pessoais",
+   "titulo": "Cola Adesivo Ôxe Beautify Pro Extensão De Cílios Com Anvisa",
+   "preco": 64.9,
+   "preco_de": 99.9,
+   "desconto_pct": 35,
+   "nota": 4.9,
+   "quando": "2026-12-30T18:06:34-03:00",
+   "com_link": true
+  },
   {
    "nicho": "Pet",
    "titulo": "Petisco Cremoso Wanpy churu de Frango para Gatos de Todas as Idades 350 g 25unid",
@@ -297,156 +457,6 @@
    "desconto_pct": 49.3,
    "nota": 4.7,
    "quando": "2026-12-30T06:04:46-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Tecnologia",
-   "titulo": "Suporte Duplo Braço Articulado Fixa Mesa Vesa Para Monitores",
-   "preco": 105,
-   "preco_de": 299,
-   "desconto_pct": 64.9,
-   "nota": 4.9,
-   "quando": "2026-12-29T18:17:12-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Tecnologia",
-   "titulo": "suporte monitor portatil Articulável 360° Para Pedestal Mesa Tablet iPad Pedestal Dobrável Articulado 4.7-17.3 Polegadas",
-   "preco": 129.46,
-   "preco_de": 299,
-   "desconto_pct": 56.7,
-   "nota": 5,
-   "quando": "2026-12-29T18:17:12-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Tecnologia",
-   "titulo": "Suporte Para Monitor de Mesa Articulado Dion Para Telas de 13\" a 27\" com Rotação 360° e Fixação Por Morsa",
-   "preco": 59.17,
-   "preco_de": 133,
-   "desconto_pct": 55.5,
-   "nota": 4.6,
-   "quando": "2026-12-29T18:17:12-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Tecnologia",
-   "titulo": "Suporte Para Monitor Ergonômico De 13 A 27 Brasforma Bm810 C Cor Preto",
-   "preco": 77.57,
-   "preco_de": 161.61,
-   "desconto_pct": 52,
-   "nota": 4.8,
-   "quando": "2026-12-29T18:17:12-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Tecnologia",
-   "titulo": "Suporte de Monitor braço articulado duplo ajustável Preto WK-MSP2",
-   "preco": 237.55,
-   "preco_de": 449.99,
-   "desconto_pct": 47.2,
-   "nota": 4.9,
-   "quando": "2026-12-29T18:17:12-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Pet",
-   "titulo": "Arranhador Gato Papelão Protetor Sofá Unhas Cama Antistress",
-   "preco": 19,
-   "preco_de": 34.99,
-   "desconto_pct": 45.7,
-   "nota": 4.6,
-   "quando": "2026-12-29T18:11:51-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Pet",
-   "titulo": "Kit 2x Arranhador Gato Papelão Protetor Sofá Contra Estresse",
-   "preco": 29.99,
-   "preco_de": 54.99,
-   "desconto_pct": 45.5,
-   "nota": 4.4,
-   "quando": "2026-12-29T18:11:51-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Pet",
-   "titulo": "Arranhador de Papelão para Gatos 42x24x5cm Horizontal Plano Brinquedo Antiestresse para Afiar Unhas Proteger Sofá Móveis Cortinas Ondulapel",
-   "preco": 22.9,
-   "preco_de": 39.9,
-   "desconto_pct": 42.6,
-   "nota": 4.9,
-   "quando": "2026-12-29T18:11:51-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Pet",
-   "titulo": "Arranhador De Papelão Para Gatos Brinquedo Antiestresse Pet",
-   "preco": 22.9,
-   "preco_de": 39.9,
-   "desconto_pct": 42.6,
-   "nota": 4.9,
-   "quando": "2026-12-29T18:11:51-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Pet",
-   "titulo": "Arranhador Dupla Face Papelão Antiestresse Pet Gato Ao Cubo Preto",
-   "preco": 20.89,
-   "preco_de": 33.24,
-   "desconto_pct": 37.2,
-   "nota": 4.6,
-   "quando": "2026-12-29T18:11:51-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Beleza e cuidados pessoais",
-   "titulo": "Hidrabene Protetor facial Solar FPS 70 Toque Seco Antissinais Clareia a pele 50g",
-   "preco": 28.11,
-   "preco_de": 59.9,
-   "desconto_pct": 53.1,
-   "nota": 4.8,
-   "quando": "2026-12-29T18:06:25-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Beleza e cuidados pessoais",
-   "titulo": "Protetor Solar Facial Needs Solar FPS 70 Controle de Oleosidade Toque Seco 40g",
-   "preco": 45.99,
-   "preco_de": 75.9,
-   "desconto_pct": 39.4,
-   "nota": 4.9,
-   "quando": "2026-12-29T18:06:25-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Beleza e cuidados pessoais",
-   "titulo": "Protetor Solar Facial Anti-idade Fps50 Sem Cor 40g La Roche-Posay",
-   "preco": 104.71,
-   "preco_de": 153.9,
-   "desconto_pct": 32,
-   "nota": 4.9,
-   "quando": "2026-12-29T18:06:25-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Beleza e cuidados pessoais",
-   "titulo": "Protetor Solar Facial Com Cor Universal Antioleosidade Darrow Actine FPS60, 40g",
-   "preco": 54.21,
-   "preco_de": 78.99,
-   "desconto_pct": 31.4,
-   "nota": 4.8,
-   "quando": "2026-12-29T18:06:25-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Beleza e cuidados pessoais",
-   "titulo": "Protetor Solar Facial Antioleosidade Darrow Actine FPS60 Sem Cor, 40g",
-   "preco": 54.6,
-   "preco_de": 78.99,
-   "desconto_pct": 30.9,
-   "nota": 4.8,
-   "quando": "2026-12-29T18:06:25-03:00",
    "com_link": true
   }
  ],
