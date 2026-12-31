@@ -7,6 +7,7 @@
   const AREA = {
     trabalho: 'Trabalho', estudos: 'Estudos', hobby: 'Hobby', dia: 'Dia', sono: 'Sonho', chat: 'Conversa', voce: 'Você', conhecimento: 'Conhecimento',
   };
+  const TURNO = { mercado: 'mercado', lovable: 'Lovable', projetos: 'projetos' }; // o assunto de cada turno de trabalho
   // [título, sobretítulo, descrição]
   const VISTA = {
     agora: ['THE BRAIN', 'Visão geral', 'Atividade, identidade e memória de um cérebro artificial que vive no meu PC.'],
@@ -165,10 +166,10 @@
     return cor(s.area); // pausa: hobby dentro do bloco da área
   }
   function rotulo(s) {
-    const area = s.area === 'trabalho' ? 'trabalho' : 'estudos';
+    const area = s.area === 'trabalho' ? (TURNO[s.assunto] || 'trabalho') : 'estudos';
     return {
       sono: 'Dormindo', acordar: 'Acordando: o que vou fazer hoje?', livre: 'Tempo livre',
-      foco: s.area === 'hobby' ? `Treinando (hobby) · parte ${s.n}/${s.total}` : `${s.area === 'trabalho' ? 'Trabalhando' : 'Estudando'} · foco ${s.n}/${s.total}`,
+      foco: s.area === 'hobby' ? `Treinando (hobby) · parte ${s.n}/${s.total}` : `${s.area === 'trabalho' ? (TURNO[s.assunto] ? `Trabalhando em ${TURNO[s.assunto]}` : 'Trabalhando') : 'Estudando'} · foco ${s.n}/${s.total}`,
       pausa: `Pausa do ${area}: hobby`, longa: `Pausa longa do ${area}: hobby`,
     }[s.tipo] || s.tipo;
   }
@@ -257,7 +258,7 @@
   function agenda() {
     const { segs, seg } = estadoAgora();
     if (!S.bloco && seg) S.bloco = seg.id;
-    $('agenda').innerHTML = segs.map((s) => `<button type="button" data-bloco="${esc(s.id)}" class="${s === seg ? 'atual' : ''}" aria-pressed="${s.id === S.bloco}" style="--c:${corSeg(s)}${['sono', 'livre'].includes(s.tipo) ? ';--ct:var(--sono-texto)' : ''}"><small>${hhmm(s.ini)}</small><b>${s.tipo}</b><span>${esc(s.area || (s.tipo === 'livre' ? 'livre' : 'sono'))}</span></button>`).join('');
+    $('agenda').innerHTML = segs.map((s) => `<button type="button" data-bloco="${esc(s.id)}" class="${s === seg ? 'atual' : ''}" aria-pressed="${s.id === S.bloco}" style="--c:${corSeg(s)}${['sono', 'livre'].includes(s.tipo) ? ';--ct:var(--sono-texto)' : ''}"><small>${hhmm(s.ini)}</small><b>${s.tipo}</b><span>${esc((s.area === 'trabalho' && s.assunto) || s.area || (s.tipo === 'livre' ? 'livre' : 'sono'))}</span></button>`).join('');
     blocoDetalhe();
   }
   function blocoDetalhe() {
@@ -285,12 +286,17 @@
     switch (l.t) {
       case 'dia':
         if (l.evento === 'acordar') return [c('var(--dia)'), `O que vou fazer hoje? (dia ${l.n})`, `<p>${esc(l.pensamento)}</p>${chips(l.itens.filter((i) => i.chave !== 'raiz'))}`];
-        if (l.evento === 'foco') return [c(cor(l.area)), l.area === 'hobby' ? 'Treino (hobby)' : `Foco de ${l.area === 'trabalho' ? 'trabalho' : 'estudos'}`,
+        if (l.evento === 'foco') return [c(cor(l.area)), l.area === 'hobby' ? 'Treino (hobby)' : `Foco de ${l.area === 'trabalho' ? (TURNO[l.assunto] || 'trabalho') : 'estudos'}`,
           l.itens.map((i) => (S.textos[i.id] && S.textos[i.id].texto ? `<p>${esc(S.textos[i.id].texto)}</p>` : '')).join('') + chips(l.itens)];
         if (l.evento === 'pausa') return [c('var(--hobby)'), 'Pausa: hobby', (l.itens[0] && S.textos[l.itens[0].id] ? `<p>${esc(S.textos[l.itens[0].id].texto)}</p>` : '') + chips(l.itens)];
         return null;
       case 'fila':
         return [c('var(--trabalho)'), `Pesquisa de mercado: ${esc(l.titulo)}`, `<p>Workflow <code>${esc(l.workflow)}</code> · fila da rodada ${l.rodada}: faltam ${l.restam} de ${l.total}.</p>`];
+      case 'projeto': {
+        const fez = { planejado: 'Planejou a melhoria de amanhã', desligado: 'Escreveu o pedido do dia', enviado: 'Enviou o pedido ao Lovable', incerto: 'Enviou o pedido ao Lovable',
+          aceito: 'Melhoria pronta no Lovable', retido: 'Deixou a melhoria para revisão' }[l.situacao] || 'Trabalhou num produto';
+        return [c('var(--trabalho)'), `${fez}: ${esc(l.nome)}`, `<p>${esc(l.titulo)}</p>`];
+      }
       case 'issue': {
         const tipo = { bug: 'um bug', feature: 'uma feature', melhoria: 'uma melhoria', tarefa: 'uma tarefa' }[l.categoria] || 'uma issue';
         const corpo = S.textos[l.id] && S.textos[l.id].texto ? `<p>${esc(S.textos[l.id].texto.split('\n').filter((x) => x && !x.startsWith('http')).slice(0, 3).join(' ')).slice(0, 400)}</p>` : '';
@@ -331,7 +337,7 @@
       default: return null;
     }
   }
-  const ICONE = { fila: 'scan-search', issue: 'circle-alert', reflexao: 'search', sono: 'moon', sonho: 'cloud-moon', noite: 'moon-star', adr: 'book-lock' };
+  const ICONE = { fila: 'scan-search', projeto: 'workflow', issue: 'circle-alert', reflexao: 'search', sono: 'moon', sonho: 'cloud-moon', noite: 'moon-star', adr: 'book-lock' };
   function iconeLinha(l) {
     if (l.t === 'dia') return { acordar: 'sun', pausa: 'coffee' }[l.evento] || (l.area === 'trabalho' ? 'workflow' : 'book-open');
     if (l.t === 'sono' && l.fase === 'acordado') return 'sun';
@@ -339,7 +345,7 @@
     return ICONE[l.t] || 'brain-circuit';
   }
   function seloLinha(l) {
-    const nome = l.t === 'dia' ? l.evento : l.t === 'nasceu' ? l.papel : { fila: 'pesquisa', reflexao: 'reflexão', morreu: 'poda' }[l.t] || l.t;
+    const nome = l.t === 'dia' ? l.evento : l.t === 'nasceu' ? l.papel : { fila: 'pesquisa', projeto: 'produto', reflexao: 'reflexão', morreu: 'poda' }[l.t] || l.t;
     return `${nome}${['foco', 'reflexão'].includes(nome) && AREA[l.area] ? ` · ${AREA[l.area]}` : ''}`.toUpperCase();
   }
   const eventos = (d) => (S.arquivos[d] || []).map((l) => [l, item(l)]).filter(([, x]) => x);
