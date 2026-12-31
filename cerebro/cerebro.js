@@ -391,6 +391,13 @@
           <div><dt>SONO PROFUNDO</dt><dd><strong>${n.profundo ? n.profundo.fortalecidas : 0}</strong><small>${n.profundo ? 'sinapses fortalecidas' : 'não aconteceu'}</small></dd></div>
           <div class="atencao"><dt>${icone('shield-alert')}CONSOLIDAÇÃO</dt><dd><strong>${viraram}</strong><small>de ${sorteio.length} sorteados viraram ADR</small></dd></div></dl>`;
       }
+      if (n.vivos) {
+        const { python: vp, ia: vi, mistura: vm } = n.vivos;
+        h += `<details><summary>Dados atualizados nesta noite: ${vp.rodaram} por Python, ${vi.rodaram} por IA</summary><ul>`
+          + vp.itens.map((x) => `<li>${esc(x.titulo)}: ${esc(x.texto)}${x.antes ? ` (antes ${esc(x.antes)})` : ''}</li>`).join('')
+          + vi.itens.map((x) => `<li>${esc(x.titulo)}: ${esc(x.resumo || 'nada mudou')}</li>`).join('')
+          + `</ul><p>Neurônios do cérebro: ${vm.estatico}% md, ${vm.python}% Python e ${vm.ia}% IA.</p></details>`;
+      }
       if (sorteio.length) {
         h += `<details><summary>Ver o sorteio de ADR desta noite</summary><table class="sorteio"><thead><tr><th>Neurônio</th><th class="num">Chance</th><th class="num">Sorte</th><th>Resultado</th></tr></thead><tbody>`
           + sorteio.slice(0, 8).map((x) => `<tr class="${x.virou ? 'virou' : ''}"><td>${esc(x.titulo)}</td><td class="num">${pct(x.chance)}</td><td class="num">${(x.sorte ?? 0).toFixed(2)}</td><td>${x.virou ? esc(x.codigo || 'ADR') : '—'}</td></tr>`).join('')
