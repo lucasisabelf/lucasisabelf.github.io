@@ -2,15 +2,55 @@
  "contrato": "painel-afiliados/v1",
  "publico": true,
  "exemplo": false,
- "atualizado_em": "2026-12-31T01:49:05-03:00",
+ "atualizado_em": "2026-12-31T07:11:07-03:00",
  "sem_leitura": [],
  "numeros": {
-  "aprovadas": 453,
+  "aprovadas": 473,
   "na_fila": 0,
-  "novas_7d": 133,
+  "novas_7d": 138,
   "pedidos_atendidos": 45
  },
  "movimento": [
+  {
+   "id": "R-191",
+   "tipo": "rodada",
+   "titulo": "Beleza e cuidados pessoais",
+   "quando": "2026-12-31T06:00:52-03:00",
+   "estado": "concluida",
+   "minutos": 6,
+   "novas": 5,
+   "tentativas": null
+  },
+  {
+   "id": "R-192",
+   "tipo": "rodada",
+   "titulo": "Moda feminina",
+   "quando": "2026-12-31T06:00:52-03:00",
+   "estado": "concluida",
+   "minutos": 11,
+   "novas": 5,
+   "tentativas": null
+  },
+  {
+   "id": "R-193",
+   "tipo": "rodada",
+   "titulo": "Pet",
+   "quando": "2026-12-31T06:00:52-03:00",
+   "estado": "concluida",
+   "minutos": 16,
+   "novas": 5,
+   "tentativas": null
+  },
+  {
+   "id": "R-194",
+   "tipo": "rodada",
+   "titulo": "Tecnologia",
+   "quando": "2026-12-31T06:00:52-03:00",
+   "estado": "concluida",
+   "minutos": 24,
+   "novas": 5,
+   "tentativas": null
+  },
   {
    "id": "R-185",
    "tipo": "rodada",
@@ -100,65 +140,243 @@
    "minutos": 16,
    "novas": 5,
    "tentativas": null
-  },
-  {
-   "id": "R-166",
-   "tipo": "rodada",
-   "titulo": "Beleza e cuidados pessoais",
-   "quando": "2026-12-29T11:06:10-03:00",
-   "estado": "concluida",
-   "minutos": 10,
-   "novas": 5,
-   "tentativas": null
-  },
-  {
-   "id": "R-167",
-   "tipo": "rodada",
-   "titulo": "Pet",
-   "quando": "2026-12-29T11:06:10-03:00",
-   "estado": "concluida",
-   "minutos": 16,
-   "novas": 5,
-   "tentativas": null
-  },
-  {
-   "id": "R-168",
-   "tipo": "rodada",
-   "titulo": "Tecnologia",
-   "quando": "2026-12-29T11:06:10-03:00",
-   "estado": "concluida",
-   "minutos": 22,
-   "novas": 5,
-   "tentativas": null
   }
  ],
  "nichos": [
   {
    "nome": "Pet",
    "estado": "em-dia",
-   "rodadas": 29,
+   "rodadas": 30,
    "termos": null,
-   "aprovadas": 173,
-   "ultima": "2026-12-30T18:12:34-03:00"
+   "aprovadas": 178,
+   "ultima": "2026-12-31T06:17:22-03:00"
   },
   {
    "nome": "Tecnologia",
    "estado": "em-dia",
-   "rodadas": 30,
+   "rodadas": 31,
    "termos": null,
-   "aprovadas": 171,
-   "ultima": "2026-12-30T18:18:59-03:00"
+   "aprovadas": 176,
+   "ultima": "2026-12-31T06:24:54-03:00"
   },
   {
    "nome": "Beleza e cuidados pessoais",
    "estado": "em-dia",
-   "rodadas": 22,
+   "rodadas": 23,
    "termos": null,
-   "aprovadas": 109,
-   "ultima": "2026-12-30T18:06:34-03:00"
+   "aprovadas": 114,
+   "ultima": "2026-12-31T06:06:30-03:00"
+  },
+  {
+   "nome": "Moda feminina",
+   "estado": "em-dia",
+   "rodadas": 1,
+   "termos": null,
+   "aprovadas": 5,
+   "ultima": "2026-12-31T06:11:49-03:00"
   }
  ],
  "ofertas": [
+  {
+   "nicho": "Tecnologia",
+   "titulo": "Headset Gamer Sem Fio Fallen Morcego Pro Wireless Bluetooth Com Som Imersivo Driver 53mm Cor Preto",
+   "preco": 501.9,
+   "preco_de": 986.68,
+   "desconto_pct": 49.1,
+   "nota": 4.9,
+   "quando": "2026-12-31T06:24:54-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Tecnologia",
+   "titulo": "Headset Gamer Fallen Morcego Pro Bluetooth e Wireless 2.4ghz 7.1 Branco e Preto",
+   "preco": 570.9,
+   "preco_de": 986.68,
+   "desconto_pct": 42.1,
+   "nota": 4.9,
+   "quando": "2026-12-31T06:24:54-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Tecnologia",
+   "titulo": "Headset Gamer H510-pro Zeus Pro Sem Fio Preto Redragon",
+   "preco": 289.98,
+   "preco_de": 489.66,
+   "desconto_pct": 40.8,
+   "nota": 4.9,
+   "quando": "2026-12-31T06:24:54-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Tecnologia",
+   "titulo": "Headset Gamer Astro A20 X Wireless Branco - 939-002252",
+   "preco": 906.66,
+   "preco_de": 1499,
+   "desconto_pct": 39.5,
+   "nota": 4.8,
+   "quando": "2026-12-31T06:24:54-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Tecnologia",
+   "titulo": "Headset Gamer Redragon Zeus Lite Preto Drivers 53mm com Microfone Removível",
+   "preco": 128.77,
+   "preco_de": 209,
+   "desconto_pct": 38.4,
+   "nota": 4.9,
+   "quando": "2026-12-31T06:24:54-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Pet",
+   "titulo": "Ração Origens Energy Power Filhote 15kg",
+   "preco": 179,
+   "preco_de": 299.9,
+   "desconto_pct": 40.3,
+   "nota": 4.8,
+   "quando": "2026-12-31T06:17:22-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Pet",
+   "titulo": "Alimento Quatree Super Premium Supreme Para Cão Filhote De Raça Média E Grande Sabor Frango E Batata Doce Em Saco De 10.1kg",
+   "preco": 170.67,
+   "preco_de": 284.46,
+   "desconto_pct": 40,
+   "nota": 4.9,
+   "quando": "2026-12-31T06:17:22-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Pet",
+   "titulo": "Ração Biofresh Filhotes Raças Pequenas E Mini 3,0kg",
+   "preco": 149.99,
+   "preco_de": 249.97,
+   "desconto_pct": 40,
+   "nota": 4.9,
+   "quando": "2026-12-31T06:17:22-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Pet",
+   "titulo": "Ração Seca Gran Plus Menu Seca Filhote Cão Sabor Carne e Arroz 15kg",
+   "preco": 169.9,
+   "preco_de": 275.39,
+   "desconto_pct": 38.3,
+   "nota": 4.8,
+   "quando": "2026-12-31T06:17:22-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Pet",
+   "titulo": "Ração Seca Fórmula Natural Pró Cães Filhotes Mini Pequeno Frango Batata Doce 2,5kg",
+   "preco": 65.29,
+   "preco_de": 99.98,
+   "desconto_pct": 34.7,
+   "nota": 4.9,
+   "quando": "2026-12-31T06:17:22-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Moda feminina",
+   "titulo": "Calça Jeans Feminina Wide Leg Reta Cintura Alta",
+   "preco": 52.9,
+   "preco_de": 129.9,
+   "desconto_pct": 59.3,
+   "nota": 4.7,
+   "quando": "2026-12-31T06:11:49-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Moda feminina",
+   "titulo": "Calça Jeans Wide Leg Feminina Pantalona Larga Cintura Alta",
+   "preco": 51.95,
+   "preco_de": 109.99,
+   "desconto_pct": 52.8,
+   "nota": 4.7,
+   "quando": "2026-12-31T06:11:49-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Moda feminina",
+   "titulo": "Calça Wide Leg Feminina Pantalona Cintura Alta Sarja Premium",
+   "preco": 49.9,
+   "preco_de": 99.9,
+   "desconto_pct": 50.1,
+   "nota": 4.6,
+   "quando": "2026-12-31T06:11:49-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Moda feminina",
+   "titulo": "Calça Jeans Flare Feminina Cintura Alta Com Elastano",
+   "preco": 69.99,
+   "preco_de": 139.99,
+   "desconto_pct": 50,
+   "nota": 4.7,
+   "quando": "2026-12-31T06:11:49-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Moda feminina",
+   "titulo": "Calça Jeans Used Feminina Cintura Alta Levanta Bumbum",
+   "preco": 34.45,
+   "preco_de": 68.9,
+   "desconto_pct": 50,
+   "nota": 4.6,
+   "quando": "2026-12-31T06:11:49-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Beleza e cuidados pessoais",
+   "titulo": "Cílios Postiços YSDO 3D em Mink Sintético: Pack com 10 Pares Naturais e Volumosos",
+   "preco": 32.89,
+   "preco_de": 69.99,
+   "desconto_pct": 53,
+   "nota": 4.9,
+   "quando": "2026-12-31T06:06:30-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Beleza e cuidados pessoais",
+   "titulo": "Cílios Mink Sintético YSDO MJ04 Autoadesivos Naturais p/ Maquiagem",
+   "preco": 28.49,
+   "preco_de": 59.99,
+   "desconto_pct": 52.5,
+   "nota": 4.6,
+   "quando": "2026-12-31T06:06:30-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Beleza e cuidados pessoais",
+   "titulo": "Kit Cílios Tufinhos Tufos Extensão De Pestanas 8-16m 40d",
+   "preco": 19.9,
+   "preco_de": 39.9,
+   "desconto_pct": 50.1,
+   "nota": 4.8,
+   "quando": "2026-12-31T06:06:30-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Beleza e cuidados pessoais",
+   "titulo": "Kit Cílios Tufinhos Tufos Extensão De Pestanas 8-16m 30d",
+   "preco": 19.9,
+   "preco_de": 39.9,
+   "desconto_pct": 50.1,
+   "nota": 4.8,
+   "quando": "2026-12-31T06:06:30-03:00",
+   "com_link": true
+  },
+  {
+   "nicho": "Beleza e cuidados pessoais",
+   "titulo": "Cílios de Mink Sintético YSDO: Extensão Natural com Efeito Olho de Gato, Pack de 10 Pares",
+   "preco": 34.99,
+   "preco_de": 69.99,
+   "desconto_pct": 50,
+   "nota": 4.8,
+   "quando": "2026-12-31T06:06:30-03:00",
+   "com_link": true
+  },
   {
    "nicho": "Tecnologia",
    "titulo": "Mouse Sem Fio Recarregável Bluetooth2.4g Gamer Ergonômico",
@@ -257,206 +475,6 @@
    "desconto_pct": 42.1,
    "nota": 4.8,
    "quando": "2026-12-30T18:12:34-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Beleza e cuidados pessoais",
-   "titulo": "Cola Adesivo Elite Hs 10 3ml Com Anvisa Extensão De Cílios",
-   "preco": 53.9,
-   "preco_de": 90,
-   "desconto_pct": 40.1,
-   "nota": 4.8,
-   "quando": "2026-12-30T18:06:34-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Beleza e cuidados pessoais",
-   "titulo": "Cola Aurora Cherry Lash Adesivo Para Extensão De Cílios 3ml",
-   "preco": 59.97,
-   "preco_de": 99,
-   "desconto_pct": 39.4,
-   "nota": 4.9,
-   "quando": "2026-12-30T18:06:34-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Beleza e cuidados pessoais",
-   "titulo": "Cola Conceito Beleza Clear Para Extensão De Cílios",
-   "preco": 78.9,
-   "preco_de": 129.9,
-   "desconto_pct": 39.3,
-   "nota": 4.7,
-   "quando": "2026-12-30T18:06:34-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Beleza e cuidados pessoais",
-   "titulo": "Cola Adesivo Cherry Lash Legacy - 3g Para Extensão De Cílios",
-   "preco": 64.9,
-   "preco_de": 99.99,
-   "desconto_pct": 35.1,
-   "nota": 4.8,
-   "quando": "2026-12-30T18:06:34-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Beleza e cuidados pessoais",
-   "titulo": "Cola Adesivo Ôxe Beautify Pro Extensão De Cílios Com Anvisa",
-   "preco": 64.9,
-   "preco_de": 99.9,
-   "desconto_pct": 35,
-   "nota": 4.9,
-   "quando": "2026-12-30T18:06:34-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Pet",
-   "titulo": "Petisco Cremoso Wanpy churu de Frango para Gatos de Todas as Idades 350 g 25unid",
-   "preco": 57.99,
-   "preco_de": 185.98,
-   "desconto_pct": 68.8,
-   "nota": 4.9,
-   "quando": "2026-12-30T06:19:25-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Pet",
-   "titulo": "Petisco Cremoso Wanpy Creamy Atum E Salmão Gatos 40x14g 560g",
-   "preco": 89.99,
-   "preco_de": 259.98,
-   "desconto_pct": 65.4,
-   "nota": 5,
-   "quando": "2026-12-30T06:19:25-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Pet",
-   "titulo": "Petisco Gato Cremoso Nutrisco Com Sabores Variados 6 Unidades de 56g",
-   "preco": 69.26,
-   "preco_de": 197.9,
-   "desconto_pct": 65,
-   "nota": 4.9,
-   "quando": "2026-12-30T06:19:25-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Pet",
-   "titulo": "Kit 25 Petisco Cremoso Wanpy Para Gatos Atum 14g",
-   "preco": 57.99,
-   "preco_de": 123.98,
-   "desconto_pct": 53.2,
-   "nota": 4.4,
-   "quando": "2026-12-30T06:19:25-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Pet",
-   "titulo": "Petisco Churu Atum Para Gatos Inaba Cremoso e Nutritivo 4 Tubos",
-   "preco": 27.9,
-   "preco_de": 46.5,
-   "desconto_pct": 40,
-   "nota": 4.9,
-   "quando": "2026-12-30T06:19:25-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Tecnologia",
-   "titulo": "Carregador Portátil 20000mah Turbo 20w Com Display",
-   "preco": 77.43,
-   "preco_de": 175.99,
-   "desconto_pct": 56,
-   "nota": 4.8,
-   "quando": "2026-12-30T06:14:44-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Tecnologia",
-   "titulo": "Carregador Portátil Power Bank Turbo i2GO 20000mah 20w Com Display Digital",
-   "preco": 169.9,
-   "preco_de": 329.9,
-   "desconto_pct": 48.5,
-   "nota": 4.9,
-   "quando": "2026-12-30T06:14:44-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Tecnologia",
-   "titulo": "Power Bank Skaiky 20000mAh 22.5W Carregador Bateria Portátil Turbo Carga Rápida 4 Cabos Embutidos Display LED iPhone Android 2 BANK-31 Preto",
-   "preco": 139.99,
-   "preco_de": 259.99,
-   "desconto_pct": 46.2,
-   "nota": 5,
-   "quando": "2026-12-30T06:14:44-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Tecnologia",
-   "titulo": "Power Bank Portátil JOYECOMM JOY-999 de 60.000mAh para Notebook e Celular Turbo",
-   "preco": 319,
-   "preco_de": 557.14,
-   "desconto_pct": 42.7,
-   "nota": 4.9,
-   "quando": "2026-12-30T06:14:44-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Tecnologia",
-   "titulo": "Power Bank 20000mah Portátil Cabo Embutido Rápida 22.5w Cor Branco",
-   "preco": 130.54,
-   "preco_de": 214,
-   "desconto_pct": 39,
-   "nota": 4.8,
-   "quando": "2026-12-30T06:14:44-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Beleza e cuidados pessoais",
-   "titulo": "Esmalte Unha Gel Polygel Manicure Pedicure Bmed Preto 39 15ml",
-   "preco": 19,
-   "preco_de": 39.9,
-   "desconto_pct": 52.4,
-   "nota": 4.7,
-   "quando": "2026-12-30T06:04:46-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Beleza e cuidados pessoais",
-   "titulo": "Esmalte Em Gel X&d Premium 15ml Alta Pigmentação XD21",
-   "preco": 19.79,
-   "preco_de": 39.99,
-   "desconto_pct": 50.5,
-   "nota": 4.7,
-   "quando": "2026-12-30T06:04:46-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Beleza e cuidados pessoais",
-   "titulo": "Esmalte Em Gel X&d Premium 15ml Alta Pigmentação XD02",
-   "preco": 19.99,
-   "preco_de": 39.39,
-   "desconto_pct": 49.3,
-   "nota": 4.7,
-   "quando": "2026-12-30T06:04:46-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Beleza e cuidados pessoais",
-   "titulo": "Esmalte Em Gel X&d Premium 15ml Alta Pigmentação XD04",
-   "preco": 19.99,
-   "preco_de": 39.39,
-   "desconto_pct": 49.3,
-   "nota": 4.7,
-   "quando": "2026-12-30T06:04:46-03:00",
-   "com_link": true
-  },
-  {
-   "nicho": "Beleza e cuidados pessoais",
-   "titulo": "Esmalte Em Gel X&d Premium 15ml Alta Pigmentação XD38",
-   "preco": 19.99,
-   "preco_de": 39.39,
-   "desconto_pct": 49.3,
-   "nota": 4.7,
-   "quando": "2026-12-30T06:04:46-03:00",
    "com_link": true
   }
  ],
