@@ -34,3 +34,4 @@
 {"t":"morreu","em":1798701737,"hora":"04:22","dia":14,"ids":["n592","n593","n588"],"motivo":"a vida acabou","titulos":{"n592":"Dividendos de tempo","n593":"Relógios particulares","n588":"A padaria do tempo"}}
 {"t":"morreu","em":1798701747,"hora":"04:22","dia":14,"ids":["n590"],"motivo":"a vida acabou","titulos":{"n590":"A régua particular"}}
 {"t":"morreu","em":1798701920,"hora":"04:25","dia":14,"ids":["n558"],"motivo":"a vida acabou","titulos":{"n558":"Revisei a paginação"}}
+{"t":"morreu","em":1798702715,"hora":"04:38","dia":14,"ids":["n564"],"motivo":"a vida acabou","titulos":{"n564":"Dúvida: Eu sei garantir paginação estável, com desempate por id ou cur"}}
