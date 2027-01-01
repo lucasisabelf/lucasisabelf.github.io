@@ -59,3 +59,5 @@
 {"t":"reflexao","em":1798801243,"hora":"08:00","dia":16,"n":16,"area":"trabalho","item":"n644","pergunta":"Eu devo remover os espaços extras na entrada da API ou dentro da função de busca?","sei":false,"porque":"Sei que falta testar a busca com espaços no início do nome, mas não tenho critérios registrados para decidir onde removê-los.","duvida":"n646","pesquisa":"n647","titulos":{"n644":"Retomei o código","n646":"Dúvida: Eu devo remover os espaços extras na entrada da API ou dentro","n647":"Normalização de espaços (trim) na API ou na função de busca"}}
 {"t":"pulso","em":1798801243,"hora":"08:00","dia":16,"sono":{"dormindo":false,"fase":"acordado","noite":15}}
 {"t":"morreu","em":1798803350,"hora":"08:35","dia":16,"ids":["n606","n605"],"motivo":"a vida acabou","titulos":{"n606":"Revisão do diff","n605":"Testes rodando"}}
+{"t":"morreu","em":1798803612,"hora":"08:40","dia":16,"ids":["n610"],"motivo":"a vida acabou","titulos":{"n610":"Commit da correção"}}
+{"t":"morreu","em":1798803623,"hora":"08:40","dia":16,"ids":["n609"],"motivo":"a vida acabou","titulos":{"n609":"Testes passaram"}}
