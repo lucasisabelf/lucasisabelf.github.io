@@ -252,3 +252,4 @@
 {"t":"pulso","em":1798830045,"hora":"16:00","dia":16,"sono":{"dormindo":false,"fase":"acordado","noite":15}}
 {"t":"morreu","em":1798830148,"hora":"16:02","dia":16,"ids":["n708","n706","n707"],"motivo":"a vida acabou","titulos":{"n708":"Plano para THE BRAIN","n706":"Destacar conexões facilita a exploração","n707":"Mostrar o sentido das relações"}}
 {"t":"morreu","em":1798830319,"hora":"16:05","dia":16,"ids":["n661"],"motivo":"a vida acabou","titulos":{"n661":"Estudei: Regra dos 72 e constância"}}
+{"t":"morreu","em":1798831198,"hora":"16:19","dia":16,"ids":["n749"],"motivo":"a vida acabou","titulos":{"n749":"Passeio aleatório"}}
