@@ -2,12 +2,12 @@
  "contrato": "medi-painel/v1",
  "publico": true,
  "exemplo": false,
- "lido_em": "2027-01-01T07:10-03:00",
+ "lido_em": "2027-01-02T07:10-03:00",
  "etapas": [
   {
    "id": "fila",
    "nome": "Na fila",
-   "total": 2801,
+   "total": 3062,
    "ou_mais": false,
    "avisos": [],
    "pecas": [
@@ -113,7 +113,7 @@
   {
    "id": "pronto",
    "nome": "Pronto",
-   "total": 16,
+   "total": 14,
    "ou_mais": false,
    "avisos": [],
    "pecas": [
@@ -121,11 +121,11 @@
      "id": "pronto-0",
      "nicho": "Tecnologia",
      "etapa": "pronto",
-     "quando": "2026-12-25T17:25-03:00",
+     "quando": "2027-01-01T20:58-03:00",
      "tema": null,
      "origem": null,
      "modelo": "mot-phonk-pausas-cortadas",
-     "duracao_s": 59,
+     "duracao_s": 40,
      "link": null,
      "titulo": "Vídeo em preparação"
     },
@@ -133,11 +133,11 @@
      "id": "pronto-1",
      "nicho": "Tecnologia",
      "etapa": "pronto",
-     "quando": "2026-12-25T17:45-03:00",
+     "quando": "2027-01-01T20:58-03:00",
      "tema": null,
      "origem": null,
      "modelo": "mot-caixa-dramatico",
-     "duracao_s": 53,
+     "duracao_s": 36,
      "link": null,
      "titulo": "Vídeo em preparação"
     },
@@ -145,7 +145,7 @@
      "id": "pronto-2",
      "nicho": "Tecnologia",
      "etapa": "pronto",
-     "quando": "2026-12-25T19:22-03:00",
+     "quando": "2027-01-01T20:58-03:00",
      "tema": null,
      "origem": null,
      "modelo": "mot-phonk-pausas-cortadas",
@@ -158,12 +158,48 @@
   {
    "id": "publicado",
    "nome": "Publicado",
-   "total": 90,
+   "total": 93,
    "ou_mais": false,
    "avisos": [],
    "pecas": [
     {
      "id": "publicado-0",
+     "nicho": "Tecnologia",
+     "etapa": "publicado",
+     "quando": "2027-01-02T06:00-03:00",
+     "tema": null,
+     "origem": null,
+     "modelo": null,
+     "duracao_s": null,
+     "link": "https://youtu.be/GgUpyhuzLWc",
+     "titulo": "A empresa pode exigir alertas de segurança após o turno? Nilo x Vasco"
+    },
+    {
+     "id": "publicado-1",
+     "nicho": "Tecnologia",
+     "etapa": "publicado",
+     "quando": "2027-01-01T15:00-03:00",
+     "tema": null,
+     "origem": null,
+     "modelo": null,
+     "duracao_s": null,
+     "link": "https://youtu.be/tRriFvMMcww",
+     "titulo": "VAR só pode ser usado em 4 situações: saiba quais são"
+    },
+    {
+     "id": "publicado-2",
+     "nicho": "Tecnologia",
+     "etapa": "publicado",
+     "quando": "2027-01-01T12:00-03:00",
+     "tema": null,
+     "origem": null,
+     "modelo": null,
+     "duracao_s": null,
+     "link": "https://youtu.be/aGzoj1kwbRY",
+     "titulo": "Por que a caixa-preta dos aviões é laranja e não preta?"
+    },
+    {
+     "id": "publicado-3",
      "nicho": "Tecnologia",
      "etapa": "publicado",
      "quando": "2027-01-01T06:00-03:00",
@@ -175,7 +211,7 @@
      "titulo": "Quem paga a requalificação? Nilo x Vasco"
     },
     {
-     "id": "publicado-1",
+     "id": "publicado-4",
      "nicho": "Tecnologia",
      "etapa": "publicado",
      "quando": "2026-12-31T22:00-03:00",
@@ -187,7 +223,7 @@
      "titulo": "O sistema de segurança que funciona à base de café e fofoca"
     },
     {
-     "id": "publicado-2",
+     "id": "publicado-5",
      "nicho": "Tecnologia",
      "etapa": "publicado",
      "quando": "2026-12-31T15:00-03:00",
@@ -199,7 +235,7 @@
      "titulo": "Por que prender foragidos do jeito tradicional custa tão caro"
     },
     {
-     "id": "publicado-3",
+     "id": "publicado-6",
      "nicho": "Tecnologia",
      "etapa": "publicado",
      "quando": "2026-12-31T12:00-03:00",
@@ -211,7 +247,7 @@
      "titulo": "As duas VPNs que eu uso e por que a VPN não engana o Tinder"
     },
     {
-     "id": "publicado-4",
+     "id": "publicado-7",
      "nicho": "Tecnologia",
      "etapa": "publicado",
      "quando": "2026-12-31T11:00-03:00",
@@ -221,42 +257,6 @@
      "duracao_s": null,
      "link": "https://youtu.be/4BXcpm5x_bA",
      "titulo": "Silêncio, gravando: os bastidores de um curso de dublagem"
-    },
-    {
-     "id": "publicado-5",
-     "nicho": "Tecnologia",
-     "etapa": "publicado",
-     "quando": "2026-12-31T09:00-03:00",
-     "tema": null,
-     "origem": null,
-     "modelo": null,
-     "duracao_s": null,
-     "link": "https://youtu.be/b7tok_Cst60",
-     "titulo": "Por que a maioria dos presos no Brasil é jovem, pobre e negra?"
-    },
-    {
-     "id": "publicado-6",
-     "nicho": "Tecnologia",
-     "etapa": "publicado",
-     "quando": "2026-12-31T03:00-03:00",
-     "tema": null,
-     "origem": null,
-     "modelo": null,
-     "duracao_s": null,
-     "link": "https://youtu.be/S3UHB-Yiiro",
-     "titulo": "Por que o cabo no fundo do rio não pode ser simplesmente jogado"
-    },
-    {
-     "id": "publicado-7",
-     "nicho": "Tecnologia",
-     "etapa": "publicado",
-     "quando": "2026-12-30T19:00-03:00",
-     "tema": null,
-     "origem": null,
-     "modelo": null,
-     "duracao_s": null,
-     "link": "https://youtu.be/agMGLzSRnXI",
-     "titulo": "O jogo que a Ubisoft matou e virou a gota d'água para os gamers"
     }
    ]
   }
@@ -266,72 +266,12 @@
   "avisos": [],
   "itens": [
    {
-    "quando": "2027-01-01T12:00-03:00",
+    "quando": "2027-01-02T12:00-03:00",
     "peca": {
      "id": "pronto-100",
      "nicho": "Tecnologia",
      "etapa": "pronto",
-     "quando": "2026-12-25T17:25-03:00",
-     "tema": null,
-     "origem": null,
-     "modelo": "mot-phonk-pausas-cortadas",
-     "duracao_s": 59,
-     "link": null,
-     "titulo": "Vídeo em preparação"
-    }
-   },
-   {
-    "quando": "2027-01-01T15:00-03:00",
-    "peca": {
-     "id": "pronto-101",
-     "nicho": "Tecnologia",
-     "etapa": "pronto",
-     "quando": "2026-12-25T17:45-03:00",
-     "tema": null,
-     "origem": null,
-     "modelo": "mot-caixa-dramatico",
-     "duracao_s": 53,
-     "link": null,
-     "titulo": "Vídeo em preparação"
-    }
-   },
-   {
-    "quando": "2027-01-01T22:00-03:00",
-    "peca": {
-     "id": "pronto-102",
-     "nicho": "Tecnologia",
-     "etapa": "pronto",
-     "quando": "2026-12-25T19:22-03:00",
-     "tema": null,
-     "origem": null,
-     "modelo": "mot-phonk-pausas-cortadas",
-     "duracao_s": 58,
-     "link": null,
-     "titulo": "Vídeo em preparação"
-    }
-   },
-   {
-    "quando": "2027-01-02T06:00-03:00",
-    "peca": {
-     "id": "pronto-103",
-     "nicho": "Tecnologia",
-     "etapa": "pronto",
-     "quando": "2026-12-25T19:52-03:00",
-     "tema": null,
-     "origem": null,
-     "modelo": "mot-caixa-dramatico",
-     "duracao_s": 41,
-     "link": null,
-     "titulo": "Vídeo em preparação"
-    }
-   },
-   {
-    "quando": "2027-01-02T12:00-03:00",
-    "peca": {
-     "id": "pronto-104",
-     "nicho": "Tecnologia",
-     "etapa": "pronto",
-     "quando": "2026-12-25T20:25-03:00",
+     "quando": "2027-01-01T20:58-03:00",
      "tema": null,
      "origem": null,
      "modelo": "mot-phonk-pausas-cortadas",
@@ -343,14 +283,74 @@
    {
     "quando": "2027-01-02T15:00-03:00",
     "peca": {
-     "id": "pronto-105",
+     "id": "pronto-101",
      "nicho": "Tecnologia",
      "etapa": "pronto",
-     "quando": "2026-12-25T21:02-03:00",
+     "quando": "2027-01-01T20:58-03:00",
      "tema": null,
      "origem": null,
      "modelo": "mot-caixa-dramatico",
      "duracao_s": 36,
+     "link": null,
+     "titulo": "Vídeo em preparação"
+    }
+   },
+   {
+    "quando": "2027-01-02T22:00-03:00",
+    "peca": {
+     "id": "pronto-102",
+     "nicho": "Tecnologia",
+     "etapa": "pronto",
+     "quando": "2027-01-01T20:58-03:00",
+     "tema": null,
+     "origem": null,
+     "modelo": "mot-phonk-pausas-cortadas",
+     "duracao_s": 58,
+     "link": null,
+     "titulo": "Vídeo em preparação"
+    }
+   },
+   {
+    "quando": "2027-01-03T06:00-03:00",
+    "peca": {
+     "id": "pronto-103",
+     "nicho": "Tecnologia",
+     "etapa": "pronto",
+     "quando": "2027-01-01T20:58-03:00",
+     "tema": null,
+     "origem": null,
+     "modelo": "mot-caixa-dramatico",
+     "duracao_s": 57,
+     "link": null,
+     "titulo": "Vídeo em preparação"
+    }
+   },
+   {
+    "quando": "2027-01-03T12:00-03:00",
+    "peca": {
+     "id": "pronto-104",
+     "nicho": "Tecnologia",
+     "etapa": "pronto",
+     "quando": "2027-01-01T20:58-03:00",
+     "tema": null,
+     "origem": null,
+     "modelo": "mot-phonk-pausas-cortadas",
+     "duracao_s": 43,
+     "link": null,
+     "titulo": "Vídeo em preparação"
+    }
+   },
+   {
+    "quando": "2027-01-03T15:00-03:00",
+    "peca": {
+     "id": "pronto-105",
+     "nicho": "Tecnologia",
+     "etapa": "pronto",
+     "quando": "2027-01-01T20:58-03:00",
+     "tema": null,
+     "origem": null,
+     "modelo": "mot-phonk-pausas-cortadas",
+     "duracao_s": 56,
      "link": null,
      "titulo": "Vídeo em preparação"
     }
@@ -360,6 +360,30 @@
  "ultimas": {
   "lido": true,
   "itens": [
+   {
+    "quando": "2027-01-02T06:00-03:00",
+    "titulo": "A empresa pode exigir alertas de segurança após o turno? Nilo x Vasco",
+    "nicho": "Tecnologia",
+    "situacao": "Publicado",
+    "motivo": null,
+    "link": "https://youtu.be/GgUpyhuzLWc"
+   },
+   {
+    "quando": "2027-01-01T15:00-03:00",
+    "titulo": "VAR só pode ser usado em 4 situações: saiba quais são",
+    "nicho": "Tecnologia",
+    "situacao": "Publicado",
+    "motivo": null,
+    "link": "https://youtu.be/tRriFvMMcww"
+   },
+   {
+    "quando": "2027-01-01T12:00-03:00",
+    "titulo": "Por que a caixa-preta dos aviões é laranja e não preta?",
+    "nicho": "Tecnologia",
+    "situacao": "Publicado",
+    "motivo": null,
+    "link": "https://youtu.be/aGzoj1kwbRY"
+   },
    {
     "quando": "2027-01-01T06:00-03:00",
     "titulo": "Quem paga a requalificação? Nilo x Vasco",
@@ -423,14 +447,6 @@
     "situacao": "Publicado",
     "motivo": null,
     "link": "https://youtu.be/agMGLzSRnXI"
-   },
-   {
-    "quando": "2026-12-30T15:00-03:00",
-    "titulo": "Como impedir que golpistas abram contas bancárias no seu CPF",
-    "nicho": "Tecnologia",
-    "situacao": "Publicado",
-    "motivo": null,
-    "link": "https://youtu.be/Xdrm1Q9zqYU"
    }
   ]
  },
