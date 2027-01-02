@@ -233,3 +233,5 @@
 {"t":"pulso","em":1798920960,"hora":"17:16","dia":17,"sono":{"dormindo":false,"fase":"acordado","noite":16}}
 {"t":"morreu","em":1798920969,"hora":"17:16","dia":17,"ids":["n767"],"motivo":"a vida acabou","titulos":{"n767":"Dúvida: Eu sei identificar quais investimentos da minha carteira estão"}}
 {"t":"morreu","em":1798921884,"hora":"17:31","dia":17,"ids":["n783","n781","n784","n782"],"motivo":"a vida acabou","titulos":{"n783":"Cota individual de US$ 500","n781":"Custo e cota na mesma tela","n784":"Plano para Fronteira · Paraguai","n782":"Simulação antes de pagar"}}
+{"t":"morreu","em":1798922542,"hora":"17:42","dia":17,"ids":["n762"],"motivo":"a vida acabou","titulos":{"n762":"Dúvida: Como eu conto as séries de supino no volume semanal de tríceps"}}
+{"t":"morreu","em":1798922553,"hora":"17:42","dia":17,"ids":["n763"],"motivo":"a vida acabou","titulos":{"n763":"Como contar séries de supino no volume semanal de tríceps"}}
